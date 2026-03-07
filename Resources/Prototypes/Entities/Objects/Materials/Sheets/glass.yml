@@ -13,7 +13,7 @@
     damageModifierSet: Glass
 
 - type: entity
-  parent: SheetGlassBase
+  parent: [SheetGlassBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetGlass
   suffix: Full
   components:
@@ -62,6 +62,8 @@
           ShardGlass:
             min: 1
             max: 1
+  - type: QuickConstructable # DEN quick construction
+    category: Glass
 
 - type: entity
   parent: SheetGlass
@@ -86,7 +88,7 @@
     count: 1
 
 - type: entity
-  parent: SheetGlassBase
+  parent: [SheetGlassBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetRGlass
   name: reinforced glass
   description: A reinforced sheet of glass.
@@ -141,6 +143,8 @@
         Quantity: 4.5
       - ReagentId: Carbon
         Quantity: 0.5
+  - type: QuickConstructable # DEN quick construction
+    category: ReinforcedGlass
 
 - type: entity
   parent: SheetRGlass
@@ -155,7 +159,7 @@
     count: 1
 
 - type: entity
-  parent: SheetGlassBase
+  parent: [SheetGlassBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetPGlass
   name: plasma glass
   description: A sheet of translucent plasma.
@@ -213,6 +217,8 @@
         Quantity: 10
       - ReagentId: Plasma
         Quantity: 10
+  - type: QuickConstructable # DEN quick construction
+    category: PlasmaGlass
 
 - type: entity
   parent: SheetPGlass
@@ -227,7 +233,7 @@
     count: 1
 
 - type: entity
-  parent: SheetPGlass
+  parent: [SheetPGlass, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetRPGlass
   name: reinforced plasma glass
   description: A reinforced sheet of translucent plasma.
@@ -265,6 +271,8 @@
         Quantity: 4.5
       - ReagentId: Carbon
         Quantity: 0.5
+  - type: QuickConstructable # DEN quick construction
+    category: ReinforcedPlasmaGlass
 
 - type: entity
   parent: SheetRPGlass
@@ -451,7 +459,7 @@
     count: 1
 
 - type: entity
-  parent: SheetGlassBase
+  parent: [SheetGlassBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetUGlass
   name: uranium glass
   description: A sheet of uranium glass.
@@ -505,6 +513,8 @@
         Quantity: 10
       - ReagentId: Uranium
         Quantity: 10
+  - type: QuickConstructable # DEN quick construction
+    category: UraniumGlass
 
 - type: entity
   parent: SheetUGlass
@@ -530,7 +540,7 @@
       canReact: false
 
 - type: entity
-  parent: SheetUGlass
+  parent: [SheetUGlass, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetRUGlass
   name: reinforced uranium glass
   description: A reinforced sheet of uranium.
@@ -567,6 +577,8 @@
         Quantity: 4.5
       - ReagentId: Carbon
         Quantity: 0.5
+  - type: QuickConstructable # DEN quick construction
+    category: ReinforcedUraniumGlass
 
 - type: entity
   parent: SheetRUGlass
@@ -581,7 +593,7 @@
     count: 1
 
 - type: entity
-  parent: SheetGlassBase
+  parent: [SheetGlassBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetClockworkGlass
   name: clockwork glass
   description: A sheet of brass-hardened glass, primarily used by clockwork enthusiasts and remnants of Ratvarian cults.
@@ -631,6 +643,8 @@
         Quantity: 10
       - ReagentId: Brass
         Quantity: 10
+  - type: QuickConstructable # DEN quick construction
+    category: ClockworkGlass
 
 - type: entity
   parent: SheetClockworkGlass
