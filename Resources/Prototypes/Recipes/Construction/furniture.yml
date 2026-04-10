@@ -73,6 +73,9 @@
 - type: construction
   parent: BaseChair
   id: ChairComfy
+  name: construction-recipe-comfy-chair-gray #Starlight
+  graph: Seat
+  startNode: start
   targetNode: chairComfy
 
 - type: construction
