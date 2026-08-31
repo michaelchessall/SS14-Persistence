@@ -19,13 +19,13 @@ public abstract partial class SharedDeviceLinkSystem : EntitySystem
     [Dependency] private IGameTiming _gameTiming = default!;
     [Dependency] protected readonly PersistentIdentifierSystem Pid = default!;
 
-    [Dependency] private EntityQuery<DeviceLinkSinkComponent> _deviceLinkSinkQuery = default!;
-
-    public const string InvokedPort = "link_port";
+    [Dependency] protected EntityQuery<DeviceLinkSinkComponent> DeviceLinkSinkQuery = default!;
+    [Dependency] protected EntityQuery<DeviceLinkSourceComponent> DeviceLinkSourceQuery = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
     {
+        base.Initialize();
         SubscribeLocalEvent<DeviceLinkSourceComponent, ComponentStartup>(OnSourceStartup);
         SubscribeLocalEvent<DeviceLinkSourceComponent, ComponentRemove>(OnSourceRemoved);
         SubscribeLocalEvent<DeviceLinkSinkComponent, ComponentRemove>(OnSinkRemoved);
@@ -92,7 +92,7 @@ public abstract partial class SharedDeviceLinkSystem : EntitySystem
         {
             if (!Pid.TryResolveId(source, sinkId, out var sinkEnt))
                 continue;
-            if (_deviceLinkSinkQuery.TryGetComponent(sinkEnt, out var sink))
+            if (DeviceLinkSinkQuery.TryGetComponent(sinkEnt, out var sink))
                 RemoveSinkFromSourceInternal(source, sinkEnt, source, sink);
             else
                 Log.Error($"Device source {ToPrettyString(source)} links to invalid entity: {ToPrettyString(sinkEnt.Owner)}");
@@ -558,12 +558,21 @@ public abstract partial class SharedDeviceLinkSystem : EntitySystem
     /// Sends a network payload directed at the sink entity.
     /// Just raises a <see cref="SignalReceivedEvent"/> without data if the source or the sink doesn't have a <see cref="DeviceNetworkComponent"/>
     /// </summary>
-    /// <param name="uid">The source uid that invokes the port</param>
+    /// <param name="ent">The source uid that invokes the port</param>
+    /// <param name="port">The port to invoke</param>
+    public virtual void InvokePort(Entity<DeviceLinkSourceComponent?> ent, string port)
+    {
+        // NOOP on client for the moment.
+    }
+
+    /// <summary>
+    /// Sends a network payload directed at the sink entity.
+    /// Just raises a <see cref="SignalReceivedEvent"/> without data if the source or the sink doesn't have a <see cref="DeviceNetworkComponent"/>
+    /// </summary>
+    /// <param name="ent">The source entity that invokes the port</param>
     /// <param name="port">The port to invoke</param>
     /// <param name="data">Optional data to send along</param>
-    /// <param name="sourceComponent"></param>
-    public virtual void InvokePort(EntityUid uid, string port, NetworkPayload? data = null,
-        DeviceLinkSourceComponent? sourceComponent = null)
+    public virtual void InvokePort<T>(Entity<DeviceLinkSourceComponent?> ent, string port, ref T data) where T : ISignalNetworkPayload
     {
         // NOOP on client for the moment.
     }

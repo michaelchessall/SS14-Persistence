@@ -1,64 +1,63 @@
-using Content.Server.Administration.Logs;
+using Content.Server.CrewAssignments.Systems;
 using Content.Server.DeviceNetwork.Systems;
-using Content.Shared.Database;
-using Content.Shared.DeviceNetwork;
+using Content.Server.Station.Systems;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.DeviceNetwork.Systems;
 using Content.Shared.TurretController;
 using Content.Shared.Turrets;
+using Content.Shared.CrewAssignments.Components;
+using Content.Shared.Station;
+using Content.Shared.Station.Components;
 using Robust.Server.GameObjects;
 using System.Linq;
-using Content.Shared.Station;
-using Content.Shared.CrewAssignments.Components;
-using Content.Server.Station.Systems;
-using Content.Server.CrewAssignments.Systems;
-using Content.Shared.Station.Components;
-using System.Diagnostics;
-using Content.Shared.Cargo.Events;
+using Content.Server.Administration.Logs;
+using Content.Shared.Database;
 
 namespace Content.Server.TurretController;
 
 /// <inheritdoc/>
 public sealed partial class DeployableTurretControllerSystem : SharedDeployableTurretControllerSystem
 {
-    [Dependency] private readonly UserInterfaceSystem _userInterfaceSystem = default!;
-    [Dependency] private readonly DeviceNetworkSystem _deviceNetwork = default!;
-    [Dependency] private readonly IAdminLogManager _adminLogger = default!;
-    [Dependency] private readonly SharedStationSystem _station = default!;
-
-    /// Keys for the device network. See <see cref="DeviceNetworkConstants"/> for further examples.
-    public const string CmdSetArmamemtState = "set_armament_state";
-    public const string CmdSetAccessExemptions = "set_access_exemption";
+    [Dependency] private UserInterfaceSystem _userInterfaceSystem = default!;
+    [Dependency] private DeviceNetworkSystem _deviceNetwork = default!;
+    [Dependency] private DeviceListSystem _deviceList = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedStationSystem _station = default!;
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<DeployableTurretControllerComponent, BoundUIOpenedEvent>(OnBUIOpened);
-        SubscribeLocalEvent<DeployableTurretControllerComponent, DeviceListUpdateEvent>(OnDeviceListUpdate);
-        SubscribeLocalEvent<DeployableTurretControllerComponent, DeviceNetworkPacketEvent>(OnPacketReceived);
-        SubscribeLocalEvent<DeployableTurretControllerComponent, ComponentStartup>(TurretControllerStartup);
+
+        SubscribeLocalEvent<DeployableTurretControllerComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<StationGridAddedEvent>(OnStationGridAdded);
         SubscribeLocalEvent<StationGridRemovedEvent>(OnStationGridRemoved);
         SubscribeLocalEvent<StationCreateAssignment>(OnAssignmentCreate);
         SubscribeLocalEvent<StationDeleteAssignment>(OnAssignmentDelete);
         SubscribeLocalEvent<StationRenameAssignment>(OnAssignmentRename);
-
-
-
     }
-    private void TurretControllerStartup(Entity<DeployableTurretControllerComponent> ent, ref ComponentStartup args) => UpdateNewStationGridAccess(ent);
+
+    private void OnStartup(Entity<DeployableTurretControllerComponent> ent, ref ComponentStartup args)
+    {
+        UpdateNewStationGridAccess(ent);
+    }
+
     private void OnStationGridAdded(StationGridAddedEvent args) => CheckGridClaimChange(args.GridId);
+
     private void OnStationGridRemoved(StationGridRemovedEvent args) => CheckGridClaimChange(args.GridId);
+
     private void OnAssignmentCreate(StationCreateAssignment args) => CheckStationAssignmentChange(args.StationId);
+
     private void OnAssignmentDelete(StationDeleteAssignment args) => CheckStationAssignmentChange(args.StationId);
+
     private void OnAssignmentRename(StationRenameAssignment args) => CheckStationAssignmentChange(args.StationId);
 
     private void UpdateNewStationGridAccess(Entity<DeployableTurretControllerComponent> ent)
     {
         ent.Comp.AccessAssignments.Clear();
-        var stationUID = _station.GetOwningStation(ent).GetValueOrDefault();
-        if (TryComp<CrewAssignmentsComponent>(stationUID, out var crewAssignments) && crewAssignments != null)
+        ent.Comp.AssignmentIdtoString.Clear();
+        var station = _station.GetOwningStation(ent);
+        if (station != null && TryComp<CrewAssignmentsComponent>(station.Value, out var crewAssignments))
         {
             foreach (var crewAssignment in crewAssignments.CrewAssignments)
             {
@@ -66,15 +65,28 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
                 ent.Comp.AssignmentIdtoString[crewAssignment.Value.ID] = crewAssignment.Value.Name;
             }
         }
+
         Dirty(ent);
     }
+
+    [SubscribeLocalEvent]
     private void OnBUIOpened(Entity<DeployableTurretControllerComponent> ent, ref BoundUIOpenedEvent args)
     {
         UpdateNewStationGridAccess(ent);
-        UpdateUIState(ent);
 
+        if (!TryComp<DeviceNetworkComponent>(ent, out var deviceNetwork))
+            return;
+
+        var payload = new TurretControllerRequestPayload();
+        foreach (var (address, _) in _deviceList.GetDeviceList(ent.Owner))
+        {
+            _deviceNetwork.SendPacket((ent.Owner, deviceNetwork), address, ref payload);
+        }
+
+        UpdateUIState(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnDeviceListUpdate(Entity<DeployableTurretControllerComponent> ent, ref DeviceListUpdateEvent args)
     {
         if (!TryComp<DeviceNetworkComponent>(ent, out var deviceNetwork))
@@ -84,10 +96,7 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
         var turretsToAdd = args.Devices.Except(args.OldDevices);
 
         // Request data from newly linked devices
-        var payload = new NetworkPayload
-        {
-            [DeviceNetworkConstants.Command] = DeviceNetworkConstants.CmdUpdatedState,
-        };
+        var payload = new TurretControllerRequestPayload();
 
         foreach (var turretUid in turretsToAdd)
         {
@@ -97,7 +106,7 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             if (!TryComp<DeviceNetworkComponent>(turretUid, out var turretDeviceNetwork))
                 continue;
 
-            _deviceNetwork.QueuePacket(ent, turretDeviceNetwork.Address, payload, device: deviceNetwork);
+            _deviceNetwork.SendPacket((ent.Owner, deviceNetwork), turretDeviceNetwork.Address, ref payload);
         }
 
         // Remove newly unlinked devices
@@ -117,21 +126,16 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             UpdateUIState(ent);
     }
 
-    private void OnPacketReceived(Entity<DeployableTurretControllerComponent> ent, ref DeviceNetworkPacketEvent args)
+    [SubscribeLocalEvent]
+    private void OnPacketReceived(Entity<DeployableTurretControllerComponent> ent, ref DeviceNetworkPacketEvent<TurretStatePayload> args)
     {
-        if (!args.Data.TryGetValue(DeviceNetworkConstants.Command, out string? command))
-            return;
-
         if (!TryComp<DeviceNetworkComponent>(ent, out var deviceNetwork) || deviceNetwork.ReceiveFrequency != args.Frequency)
             return;
 
         // If an update was received from a turret, connect to it and update the UI
-        if (command == DeviceNetworkConstants.CmdUpdatedState &&
-            args.Data.TryGetValue(command, out DeployableTurretState updatedState))
-        {
-            ent.Comp.LinkedTurrets[args.SenderAddress] = updatedState;
-            UpdateUIState(ent);
-        }
+
+        ent.Comp.LinkedTurrets[args.SenderAddress] = args.Data.State;
+        UpdateUIState(ent);
     }
 
     protected override void ChangeArmamentSetting(Entity<DeployableTurretControllerComponent> ent, int armamentState, EntityUid? user = null)
@@ -142,15 +146,14 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             return;
 
         // Update linked turrets' armament statuses
-        var payload = new NetworkPayload
+        var payload = new TurretControllerSetArmamentPayload
         {
-            [DeviceNetworkConstants.Command] = CmdSetArmamemtState,
-            [CmdSetArmamemtState] = armamentState,
+            ArmamentState = armamentState,
         };
 
         _adminLogger.Add(LogType.ItemConfigure, LogImpact.Medium, $"{ToPrettyString(user)} set {ToPrettyString(ent)} to {armamentState}");
 
-        _deviceNetwork.QueuePacket(ent, null, payload, device: device);
+        _deviceNetwork.SendPacket((ent.Owner, device), null, ref payload);
     }
 
     protected override void ChangeExemptAccessAssignments(
@@ -166,11 +169,10 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             !TryComp<TurretTargetSettingsComponent>(ent, out var turretTargetingSettings))
             return;
 
-        // Update linked turrets' target selection assignment exemptions
-        var payload = new NetworkPayload
+        // Update linked turrets' target selection exemptions
+        var payload = new TurretControllerSetAccessAssignmentPayload
         {
-            [DeviceNetworkConstants.Command] = CmdSetAccessExemptions,
-            [CmdSetAccessExemptions] = turretTargetingSettings.ExemptAccessAssignments,
+            AccessAssignments = turretTargetingSettings.ExemptAccessAssignments,
         };
 
         foreach (var exemption in exemptions)
@@ -178,35 +180,33 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             _adminLogger.Add(LogType.ItemConfigure, LogImpact.Medium, $"{ToPrettyString(user)} set {ToPrettyString(ent)} authorization of {exemption} to {enabled}");
         }
 
-        _deviceNetwork.QueuePacket(ent, null, payload, device: device);
+        _deviceNetwork.SendPacket((ent.Owner, device), null, ref payload);
     }
 
     protected override void ChangeExemptAccessName(
         Entity<DeployableTurretControllerComponent> ent,
         HashSet<string> exemptions,
-        bool enabled,
+        bool delete,
         EntityUid? user = null
     )
     {
-        base.ChangeExemptAccessName(ent, exemptions, enabled, user);
+        base.ChangeExemptAccessName(ent, exemptions, delete, user);
 
         if (!TryComp<DeviceNetworkComponent>(ent, out var device) ||
             !TryComp<TurretTargetSettingsComponent>(ent, out var turretTargetingSettings))
             return;
 
-        // Update linked turrets' target selection personal name exemptions
-        var payload = new NetworkPayload
+        var payload = new TurretControllerSetAccessNamePayload
         {
-            [DeviceNetworkConstants.Command] = CmdSetAccessExemptions,
-            [CmdSetAccessExemptions] = turretTargetingSettings.ExemptAccessNames,
+            AccessNames = turretTargetingSettings.ExemptAccessNames,
         };
 
         foreach (var exemption in exemptions)
         {
-            _adminLogger.Add(LogType.ItemConfigure, LogImpact.Medium, $"{ToPrettyString(user)} set {ToPrettyString(ent)} authorization of {exemption} to {enabled}");
+            _adminLogger.Add(LogType.ItemConfigure, LogImpact.Medium, $"{ToPrettyString(user)} set {ToPrettyString(ent)} authorization of {exemption} to {delete}");
         }
 
-        _deviceNetwork.QueuePacket(ent, null, payload, device: device);
+        _deviceNetwork.SendPacket((ent.Owner, device), null, ref payload);
     }
 
     protected override void ClearExemptAccessAssignments(Entity<DeployableTurretControllerComponent> ent)
@@ -217,13 +217,11 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             !TryComp<TurretTargetSettingsComponent>(ent, out var turretTargetingSettings))
             return;
 
-        // Update linked turrets' cleared target selection exemptions
-        var payload = new NetworkPayload
+        var payload = new TurretControllerSetAccessAssignmentPayload
         {
-            [DeviceNetworkConstants.Command] = CmdSetAccessExemptions,
-            [CmdSetAccessExemptions] = turretTargetingSettings.ExemptAccessAssignments,
+            AccessAssignments = turretTargetingSettings.ExemptAccessAssignments,
         };
-        _deviceNetwork.QueuePacket(ent, null, payload, device: device);
+        _deviceNetwork.SendPacket((ent.Owner, device), null, ref payload);
     }
 
     protected override void ClearExemptAccessNames(Entity<DeployableTurretControllerComponent> ent)
@@ -234,13 +232,40 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
             !TryComp<TurretTargetSettingsComponent>(ent, out var turretTargetingSettings))
             return;
 
-         // Update linked turrets' cleared target selection exemptions
-        var payload = new NetworkPayload
+        var payload = new TurretControllerSetAccessNamePayload
         {
-            [DeviceNetworkConstants.Command] = CmdSetAccessExemptions,
-            [CmdSetAccessExemptions] = turretTargetingSettings.ExemptAccessNames,
+            AccessNames = turretTargetingSettings.ExemptAccessNames,
         };
-        _deviceNetwork.QueuePacket(ent, null, payload, device: device);
+        _deviceNetwork.SendPacket((ent.Owner, device), null, ref payload);
+    }
+
+    private void CheckGridClaimChange(EntityUid grid)
+    {
+        var query = EntityQueryEnumerator<DeployableTurretControllerComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            if (Transform(uid).ParentUid != grid)
+                continue;
+
+            var ent = new Entity<DeployableTurretControllerComponent>(uid, component);
+            ClearExemptAccessAssignments(ent);
+            ClearExemptAccessNames(ent);
+            UpdateNewStationGridAccess(ent);
+        }
+    }
+
+    private void CheckStationAssignmentChange(EntityUid station)
+    {
+        var query = EntityQueryEnumerator<DeployableTurretControllerComponent>();
+        while (query.MoveNext(out var uid, out var component))
+        {
+            if (_station.GetOwningStation(uid) != station)
+                continue;
+
+            var ent = new Entity<DeployableTurretControllerComponent>(uid, component);
+            ClearExemptAccessAssignments(ent);
+            UpdateNewStationGridAccess(ent);
+        }
     }
 
     private void UpdateUIState(Entity<DeployableTurretControllerComponent> ent)
@@ -256,40 +281,5 @@ public sealed partial class DeployableTurretControllerSystem : SharedDeployableT
 
         var uiState = new DeployableTurretControllerBoundInterfaceState(turretStates);
         _userInterfaceSystem.SetUiState(ent.Owner, DeployableTurretControllerUiKey.Key, uiState);
-    }
-
-    private void CheckGridClaimChange(EntityUid grid)
-    {
-        Log.Info("detects claim unclaim");
-        var queries = EntityQueryEnumerator<DeployableTurretControllerComponent>();
-        while (queries.MoveNext(out var turretControllerUid, out var turretControllerComponent))
-        {
-            var turretControllerGrid = Transform(turretControllerUid).ParentUid;
-            if (turretControllerGrid == grid)
-            {
-                turretControllerComponent.AccessAssignments.Clear();
-                //turretControllerComponent.AccessNames.Clear();
-                var turretControllerEntity = new Entity<DeployableTurretControllerComponent>(turretControllerUid, turretControllerComponent);
-                ClearExemptAccessAssignments(turretControllerEntity);
-                ClearExemptAccessNames(turretControllerEntity);
-                UpdateNewStationGridAccess(turretControllerEntity);
-            }
-        }
-    }
-
-    private void CheckStationAssignmentChange(EntityUid station)
-    {
-        var queries = EntityQueryEnumerator<DeployableTurretControllerComponent>();
-        while (queries.MoveNext(out var turretControllerUid, out var turretControllerComponent))
-        {
-            var turretControllerStationUID = _station.GetOwningStation(turretControllerUid);
-            if (turretControllerStationUID == station)
-            {
-                turretControllerComponent.AccessAssignments.Clear();
-                var turretControllerEntity = new Entity<DeployableTurretControllerComponent>(turretControllerUid, turretControllerComponent);
-                ClearExemptAccessAssignments(turretControllerEntity);
-                UpdateNewStationGridAccess(turretControllerEntity);
-            }
-        }
     }
 }

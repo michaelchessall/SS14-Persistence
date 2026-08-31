@@ -1,12 +1,32 @@
-using Content.Shared.Atmos.Monitor.Components;
+using Content.Shared.DeviceNetwork;
+using Content.Shared.DeviceNetwork.Systems;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Atmos.Monitor;
 
-[Serializable, NetSerializable]
-public sealed class AtmosSensorData : IAtmosDeviceData
+/// <summary>
+/// Contains <see cref="AtmosMonitorData"/>.
+/// </summary>
+public partial record struct AtmosMonitorDataPayload : INetworkPayload
 {
-    public AtmosSensorData(float pressure, float temperature, float totalMoles, AtmosAlarmType alarmState, Dictionary<Gas, float> gases, AtmosAlarmThreshold pressureThreshold, AtmosAlarmThreshold temperatureThreshold, Dictionary<Gas, AtmosAlarmThreshold> gasThresholds, string name)
+    [DataField]
+    public AtmosMonitorData Data;
+}
+
+[Serializable, NetSerializable]
+public sealed partial class AtmosMonitorData : BaseAtmosDeviceData
+{
+    public AtmosMonitorData()
+    {
+    }
+
+    public override void RaisePayload(EntityUid uid, string address, SharedDeviceNetworkSystem deviceNetSys)
+    {
+        var payload = new AtmosMonitorDataPayload { Data = this };
+        deviceNetSys.SendPacket(uid, address, ref payload);
+    }
+
+    public AtmosMonitorData(float pressure, float temperature, float totalMoles, AtmosAlarmType alarmState, Dictionary<Gas, float> gases, AtmosAlarmThreshold pressureThreshold, AtmosAlarmThreshold temperatureThreshold, Dictionary<Gas, AtmosAlarmThreshold> gasThresholds, string name)
     {
         Pressure = pressure;
         Temperature = temperature;
@@ -18,10 +38,6 @@ public sealed class AtmosSensorData : IAtmosDeviceData
         GasThresholds = gasThresholds;
         Name = name;
     }
-
-    public bool Enabled { get; set; }
-    public bool Dirty { get; set; }
-    public bool IgnoreAlarms { get; set; }
 
     /// Most fields are readonly, because it's data that's meant to be transmitted.
 
@@ -44,10 +60,9 @@ public sealed class AtmosSensorData : IAtmosDeviceData
     /// <summary>
     ///     Current number of gases on this sensor.
     /// </summary>
-    public Dictionary<Gas, float> Gases { get; }
+    public Dictionary<Gas, float> Gases { get; } = new();
 
-    public AtmosAlarmThreshold PressureThreshold { get; }
-    public AtmosAlarmThreshold TemperatureThreshold { get; }
-    public Dictionary<Gas, AtmosAlarmThreshold> GasThresholds { get; }
-    public string Name { get; set; } = "";
+    public AtmosAlarmThreshold PressureThreshold { get; } = new();
+    public AtmosAlarmThreshold TemperatureThreshold { get; } = new();
+    public Dictionary<Gas, AtmosAlarmThreshold> GasThresholds { get; } = new();
 }

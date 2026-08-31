@@ -2,7 +2,6 @@ using System.Linq;
 using Content.Server._Persistence14.DeviceLinking.Components;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
-using Content.Shared.DeviceNetwork;
 using Content.Shared.Sound.Components;
 using Content.Shared.Trigger.Components.Effects;
 using Robust.Shared.Audio;
@@ -17,27 +16,17 @@ namespace Content.Server._Persistence14.DeviceLinking.Systems;
 /// is given one device-link sink port per distinct sound it can make, and a signal on any of those ports
 /// plays the matching sound. Pull the activator back out and the ports (and their links) go away.
 /// </summary>
-public sealed class PlushieSoundActivatorSystem : EntitySystem
+public sealed partial class PlushieSoundActivatorSystem : EntitySystem
 {
     [Dependency] private readonly SharedDeviceLinkSystem _deviceLink = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
 
     /// <summary>
     /// Prefix for the sink port prototypes. Ports are named PlushieSound1, PlushieSound2, ...
     /// </summary>
     private const string PortPrefix = "PlushieSound";
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<PlushieSoundActivatorComponent, EntGotInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<PlushieSoundActivatorComponent, EntGotRemovedFromContainerMessage>(OnRemoved);
-
-        SubscribeLocalEvent<PlushieSoundLinkComponent, SignalReceivedEvent>(OnSignalReceived);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInserted(Entity<PlushieSoundActivatorComponent> ent, ref EntGotInsertedIntoContainerMessage args)
     {
         var plushie = args.Container.Owner;
@@ -57,7 +46,7 @@ public sealed class PlushieSoundActivatorSystem : EntitySystem
         for (var i = 0; i < count; i++)
         {
             var portId = $"{PortPrefix}{i + 1}";
-            if (!_proto.HasIndex<SinkPortPrototype>(portId))
+            if (!ProtoMan.HasIndex<SinkPortPrototype>(portId))
                 break; // Ran out of defined port prototypes.
 
             link.PortSounds[portId] = sounds[i];
@@ -72,6 +61,7 @@ public sealed class PlushieSoundActivatorSystem : EntitySystem
         ent.Comp.LinkedPlushie = plushie;
     }
 
+    [SubscribeLocalEvent]
     private void OnRemoved(Entity<PlushieSoundActivatorComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
         ent.Comp.LinkedPlushie = null;
@@ -96,18 +86,16 @@ public sealed class PlushieSoundActivatorSystem : EntitySystem
         RemComp<PlushieSoundLinkComponent>(plushie);
     }
 
+    [SubscribeLocalEvent]
     private void OnSignalReceived(Entity<PlushieSoundLinkComponent> ent, ref SignalReceivedEvent args)
     {
-        if (!ent.Comp.PortSounds.TryGetValue(args.Port, out var sound))
-            return;
+        PlaySound(ent, args.Port, SignalState.Momentary);
+    }
 
-        // Ignore the falling edge of toggle-style sources so we only play once per activation.
-        var state = SignalState.Momentary;
-        args.Data?.TryGetValue(DeviceNetworkConstants.LogicState, out state);
-        if (state == SignalState.Low)
-            return;
-
-        _audio.PlayPvs(sound, ent.Owner);
+    [SubscribeLocalEvent]
+    private void OnSignalReceived(Entity<PlushieSoundLinkComponent> ent, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        PlaySound(ent, args.Port, args.Data.State);
     }
 
     /// <summary>
@@ -156,7 +144,7 @@ public sealed class PlushieSoundActivatorSystem : EntitySystem
                 yield return path;
                 break;
             case SoundCollectionSpecifier collection when collection.Collection != null
-                && _proto.TryIndex<SoundCollectionPrototype>(collection.Collection, out var proto):
+                && ProtoMan.TryIndex<SoundCollectionPrototype>(collection.Collection, out var proto):
                 foreach (var file in proto.PickFiles)
                     yield return new SoundPathSpecifier(file, collection.Params);
                 break;
@@ -174,5 +162,17 @@ public sealed class PlushieSoundActivatorSystem : EntitySystem
             SoundCollectionSpecifier collection => "collection:" + collection.Collection,
             _ => sound.ToString() ?? sound.GetHashCode().ToString(),
         };
+    }
+
+    private void PlaySound(Entity<PlushieSoundLinkComponent> ent, string port, SignalState state)
+    {
+        if (!ent.Comp.PortSounds.TryGetValue(port, out var sound))
+            return;
+
+        // Ignore the falling edge of toggle-style sources so we only play once per activation.
+        if (state == SignalState.Low)
+            return;
+
+        _audio.PlayPvs(sound, ent.Owner);
     }
 }
