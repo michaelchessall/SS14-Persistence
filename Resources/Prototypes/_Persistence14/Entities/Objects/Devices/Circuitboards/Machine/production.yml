@@ -28,3 +28,20 @@
     stackRequirements:
       Manipulator: 2
       Glass: 1
+
+# tisway
+- type: entity
+  id: ModularSuitFabricatorMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: modular suit fabricator machine board
+  components:
+  - type: Sprite
+    state: science
+  - type: MachineBoard
+    prototype: ModularSuitFabricator
+    stackRequirements:
+      Steel: 4
+      Glass: 5
+  - type: GuideHelp
+    guides:
+    - Robotics
