@@ -225,4 +225,11 @@ Entries:
   id: 29
   time: '2026-11-25T20:29:13.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1034
+- author: Varen
+  changes:
+  - message: Fixed clientside memleak from spraypainters
+    type: Fix
+  id: 30
+  time: '2026-11-28T21:12:14.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1046
 Order: 0
