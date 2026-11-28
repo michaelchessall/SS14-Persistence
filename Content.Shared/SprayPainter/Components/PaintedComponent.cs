@@ -7,7 +7,7 @@ namespace Content.Shared.SprayPainter.Components;
 /// Used to mark an entity that has been repainted.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState, AutoGenerateComponentPause]
+[AutoGenerateComponentState(true), AutoGenerateComponentPause] // Persistence Edit: Copy paint variant appearance
 public sealed partial class PaintedComponent : Component
 {
     /// <summary>
