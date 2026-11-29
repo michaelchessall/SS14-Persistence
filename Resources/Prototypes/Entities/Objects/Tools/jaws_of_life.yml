@@ -9,7 +9,11 @@
     - JawsOfLife
   - type: Sprite
     sprite: Objects/Tools/jaws_of_life.rsi
-    state: jaws_pry
+    layers:
+    - state: jaws_pry
+    - state: cover # Persi change - Jaws use powercells
+      visible: false
+      map: [ "cover" ]
   - type: Item
     size: Normal
   - type: Clothing
@@ -22,7 +26,7 @@
   - type: Tool
     qualities:
       - Prying
-    powerUsage: 5 #Persi change - Using tools consumes power =]
+    powerUsage: 2.5 #Persi change - Using tools consumes power =]
     useSound: !type:SoundPathSpecifier
       path: /Audio/Items/jaws_pry.ogg
       params:
@@ -69,6 +73,7 @@
     soundHit:
       collection: MetalThud
   # PERSI CHANGES - Start
+  - type: Appearance
   - type: PhysicalComposition
     materialComposition:
       Steel: 500
@@ -84,6 +89,13 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
+  - type: ItemMapper
+    containerWhitelist: [cell_slot]
+    mapLayers:
+      cover:
+        whitelist:
+          components:
+          - PowerCell
   - type: Upgradeable
     chooseOneUpgrades:
       ToolSpeedGreen : 0
