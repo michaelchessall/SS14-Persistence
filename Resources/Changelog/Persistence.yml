@@ -295,4 +295,11 @@ Entries:
   id: 37
   time: '2026-11-29T18:46:16.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1045
+- author: Beridot
+  changes:
+  - message: Added Disposal unit (and pipes) to the HCD!
+    type: Add
+  id: 38
+  time: '2026-11-29T18:47:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1047
 Order: 0
