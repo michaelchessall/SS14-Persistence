@@ -254,4 +254,11 @@ Entries:
   id: 32
   time: '2026-11-29T18:06:17.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1050
+- author: JetBalrog
+  changes:
+  - message: Added a banner for the HIVE faction. More player faction content is good.
+    type: Add
+  id: 33
+  time: '2026-11-29T18:12:00.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1048
 Order: 0
