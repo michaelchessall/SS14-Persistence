@@ -270,4 +270,11 @@ Entries:
   id: 34
   time: '2026-11-29T18:26:39.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1031
+- author: Cluckers1
+  changes:
+  - message: Leviathan hardsuit now available via shadow import. Same stats & price as juggernaut suit.
+    type: Add
+  id: 35
+  time: '2026-11-29T18:39:18.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1042
 Order: 0
