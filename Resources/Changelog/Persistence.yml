@@ -247,4 +247,11 @@ Entries:
   id: 31
   time: '2026-11-29T14:28:26.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
+- author: nathan736
+  changes:
+  - message: Singularity fields now work correctly
+    type: Fix
+  id: 32
+  time: '2026-11-29T18:06:17.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1050
 Order: 0
