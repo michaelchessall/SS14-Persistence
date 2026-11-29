@@ -261,4 +261,13 @@ Entries:
   id: 33
   time: '2026-11-29T18:12:00.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1048
+- author: JoulesMango
+  changes:
+  - message: Can shoot over girders
+    type: Add
+  - message: Girder and reinforced girder textures
+    type: Tweak
+  id: 34
+  time: '2026-11-29T18:26:39.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1031
 Order: 0
