@@ -302,4 +302,11 @@ Entries:
   id: 38
   time: '2026-11-29T18:47:13.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1047
+- author: JoulesMango
+  changes:
+  - message: Wall leaks
+    type: Add
+  id: 39
+  time: '2026-11-29T18:59:15.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/928
 Order: 0
