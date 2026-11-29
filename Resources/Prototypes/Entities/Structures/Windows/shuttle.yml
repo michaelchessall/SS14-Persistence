@@ -56,7 +56,7 @@
     messages: WindowMessages
   - type: StaticPrice
     price: 150
-  - type: StructureLeak
+  - type: StructureLeak # Persistence
     messages: StructureLeakMessages
 
 - type: entity

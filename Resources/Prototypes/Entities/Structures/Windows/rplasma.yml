@@ -56,7 +56,7 @@
       sprite: Structures/Windows/cracks.rsi
   - type: StaticPrice
     price: 132
-  - type: StructureLeak
+  - type: StructureLeak # Persistence
     messages: StructureLeakMessages
 
 - type: entity

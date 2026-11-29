@@ -109,7 +109,7 @@
     price: 50
   - type: RadiationBlocker
     resistance: 1
-  - type: StructureLeak
+  - type: StructureLeak # Persistence
     messages: StructureLeakMessages
 
 - type: entity

@@ -97,7 +97,7 @@
   - type: StaticPrice
     price: 100
   - type: BlockWeather
-  - type: StructureLeak
+  - type: StructureLeak # Persistence
     messages: StructureLeakMessages
 
 - type: entity
@@ -118,7 +118,7 @@
   - type: Occluder
   - type: StaticPrice
     price: 70
-  - type: StructureLeak
+  - type: StructureLeak # Persistence
     messages: StructureLeakMessages
 
 - type: entity
