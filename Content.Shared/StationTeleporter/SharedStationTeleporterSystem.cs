@@ -195,15 +195,21 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     {
         if (ent.Comp.LastLink == PersistentIdentifierSystem.EmptyId ||
             !Pid.TryResolveId<StationTeleporterComponent>(ent.Comp.LastLink, out var target) ||
-            Power.IsPowered(ent.Owner) || Power.IsPowered(target.Owner) ||
-            Link.GetLink(ent.Owner, out _) || Link.GetLink(target.Owner, out _))
+            !Power.IsPowered(ent.Owner) ||
+            !Power.IsPowered(target.Owner) ||
+            Link.GetLink(ent.Owner, out _) ||
+            Link.GetLink(target.Owner, out _))
             return false;
 
-        Link.TryLink(ent, target);
+        if (!Link.TryLink(ent, target))
+            return false;
+
         _appearance.SetData(ent, LinkedEntityVisuals.HasAnyLinks, false);
         _appearance.SetData(ent, LinkedEntityVisuals.HasAnyLinks, true);
+
         return true;
     }
+
 
     protected void RefreshVisuals(Entity<StationTeleporterComponent> ent)
     {
@@ -224,31 +230,67 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
     private void VerifyTeleporterState(Entity<StationTeleporterConsoleComponent> console)
     {
-        var teleporters = new List<(Entity<StationTeleporterComponent> teleporter, Entity<TeleporterChipComponent> chip)>();
+        var teleporters = new Dictionary<EntityUid,
+            (Entity<StationTeleporterComponent> Teleporter,
+             Entity<TeleporterChipComponent> Chip,
+             bool InRange)>();
+
         if (_container.TryGetContainer(console, console.Comp.ChipStorageName, out var container))
         {
             foreach (var entity in container.ContainedEntities)
             {
                 if (!TryComp<TeleporterChipComponent>(entity, out var chipComp) ||
-                    !Pid.TryResolveId<StationTeleporterComponent>(chipComp.ConnectedTeleporter, out var connected) ||
-                    !Link.GetLink(connected, out _)) // I don't care about non-connected portals.
+                    !Pid.TryResolveId<StationTeleporterComponent>(chipComp.ConnectedTeleporter, out var connected))
                     continue;
 
-                teleporters.Add((connected, (entity, chipComp)));
+                var inRange = IsInRange(
+                    console.Owner,
+                    connected.Owner,
+                    chipComp.MaxConnectDistance);
+
+                teleporters[connected.Owner] =
+                    (connected, (entity, chipComp), inRange);
             }
         }
 
-        var consoleCoords = _transform.GetWorldPosition(console.Owner);
-
-        foreach (var (teleporter, chip) in teleporters)
+        foreach (var (uid, entry) in teleporters)
         {
-            var teleporterCoords = _transform.GetWorldPosition(teleporter);
-            var sqrDist = (consoleCoords - teleporterCoords).LengthSquared();
-            if (!Link.GetLink(teleporter.Owner, out var link) || !Pid.TryResolveId(link.Value, out var linkEnt) ||
-                sqrDist <= chip.Comp.MaxConnectDistance * chip.Comp.MaxConnectDistance)
+            // Unlink teleporters that have exceeded their console connection range.
+            if (!entry.InRange)
+            {
+                if (Link.GetLink(uid, out var link) &&
+                    Pid.TryResolveId(link.Value, out var linkedEnt))
+                {
+                    Link.TryUnlink(uid, linkedEnt.Owner);
+                }
+
+                continue;
+            }
+
+            // Already linked; nothing to restore.
+            if (Link.GetLink(uid, out _) ||
+                entry.Teleporter.Comp.LastLink == PersistentIdentifierSystem.EmptyId ||
+                !Pid.TryResolveId<StationTeleporterComponent>(
+                    entry.Teleporter.Comp.LastLink,
+                    out var target))
+            {
+                continue;
+            }
+
+            // Don't restore a pair if its other teleporter is still outside
+            // the console's connection range.
+            var targetInRange = teleporters.TryGetValue(target.Owner, out var targetEntry)
+                ? targetEntry.InRange
+                : IsInRange(
+                    console.Owner,
+                    target.Owner,
+                    entry.Chip.Comp.MaxConnectDistance);
+
+            if (!targetInRange)
                 continue;
 
-            Link.TryUnlink(teleporter, linkEnt.Owner);
+            TryRestoreLink(entry.Teleporter);
         }
     }
+
 }

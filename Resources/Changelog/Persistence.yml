@@ -225,4 +225,95 @@ Entries:
   id: 29
   time: '2026-11-25T20:29:13.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1034
+- author: Varen
+  changes:
+  - message: Fixed clientside memleak from spraypainters
+    type: Fix
+  id: 30
+  time: '2026-11-28T21:12:14.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1046
+- author: nathan736
+  changes:
+  - message: fixed CL entry's to be correct; the following were merged wrong
+    type: Fix
+  - message: Salvage Magnets now create a tractor beam guiding you to the spawned grids Feat @Zetaplx
+    type: Add
+  - message: 'fixed climbing breaking saving system feat: @Zetaplx'
+    type: Fix
+  - message: Admins may now mute players from LOOC chat @Zetaplx
+    type: Add
+  - message: Added rename button to Book Publisher. Feat @SeniorCaution
+    type: Add
+  id: 31
+  time: '2026-11-29T14:28:26.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
+- author: nathan736
+  changes:
+  - message: Singularity fields now work correctly
+    type: Fix
+  id: 32
+  time: '2026-11-29T18:06:17.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1050
+- author: JetBalrog
+  changes:
+  - message: Added a banner for the HIVE faction. More player faction content is good.
+    type: Add
+  id: 33
+  time: '2026-11-29T18:12:00.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1048
+- author: JoulesMango
+  changes:
+  - message: Can shoot over girders
+    type: Add
+  - message: Girder and reinforced girder textures
+    type: Tweak
+  id: 34
+  time: '2026-11-29T18:26:39.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1031
+- author: Cluckers1
+  changes:
+  - message: Leviathan hardsuit now available via shadow import. Same stats & price as juggernaut suit.
+    type: Add
+  id: 35
+  time: '2026-11-29T18:39:18.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1042
+- author: Beridot
+  changes:
+  - message: Sheep now only make 30 cotton max.
+    type: Tweak
+  - message: Chickens now make fertilized eggs faster!
+    type: Tweak
+  id: 36
+  time: '2026-11-29T18:40:22.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1043
+- author: Cluckers1
+  changes:
+  - message: Gave non person slimes space immunity.
+    type: Tweak
+  - message: Watchers and slimes have been added to the salv magnet mob pool.
+    type: Add
+  id: 37
+  time: '2026-11-29T18:46:16.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1045
+- author: Beridot
+  changes:
+  - message: Added Disposal unit (and pipes) to the HCD!
+    type: Add
+  id: 38
+  time: '2026-11-29T18:47:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1047
+- author: JoulesMango
+  changes:
+  - message: Wall leaks
+    type: Add
+  id: 39
+  time: '2026-11-29T18:59:15.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/928
+- author: nathan736
+  changes:
+  - message: Teleporters should now be more resilient machines to fluctuations and changes in locations , loss of power no longer bricks their ability to regain connection,
+    type: Fix
+  id: 40
+  time: '2026-11-29T20:01:40.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1052
 Order: 0
