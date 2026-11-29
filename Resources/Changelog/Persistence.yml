@@ -277,4 +277,13 @@ Entries:
   id: 35
   time: '2026-11-29T18:39:18.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1042
+- author: Beridot
+  changes:
+  - message: Sheep now only make 30 cotton max.
+    type: Tweak
+  - message: Chickens now make fertilized eggs faster!
+    type: Tweak
+  id: 36
+  time: '2026-11-29T18:40:22.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1043
 Order: 0
