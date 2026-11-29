@@ -19,3 +19,14 @@
   placementMode: SnapgridCenter
   canRotate: false
   canBuildInImpassable: true
+
+- type: construction
+  id: BannerHIVE
+  graph: BannerGraph
+  startNode: start
+  targetNode: bannerHIVE
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
