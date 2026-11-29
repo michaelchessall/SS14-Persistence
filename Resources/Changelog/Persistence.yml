@@ -286,4 +286,13 @@ Entries:
   id: 36
   time: '2026-11-29T18:40:22.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1043
+- author: Cluckers1
+  changes:
+  - message: Gave non person slimes space immunity.
+    type: Tweak
+  - message: Watchers and slimes have been added to the salv magnet mob pool.
+    type: Add
+  id: 37
+  time: '2026-11-29T18:46:16.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1045
 Order: 0
