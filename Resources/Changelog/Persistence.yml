@@ -232,4 +232,19 @@ Entries:
   id: 30
   time: '2026-11-28T21:12:14.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1046
+- author: nathan736
+  changes:
+  - message: fixed CL entry's to be correct; the following were merged wrong
+    type: Fix
+  - message: Salvage Magnets now create a tractor beam guiding you to the spawned grids Feat @Zetaplx
+    type: Add
+  - message: 'fixed climbing breaking saving system feat: @Zetaplx'
+    type: Fix
+  - message: Admins may now mute players from LOOC chat @Zetaplx
+    type: Add
+  - message: Added rename button to Book Publisher. Feat @SeniorCaution
+    type: Add
+  id: 31
+  time: '2026-11-29T14:28:26.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
 Order: 0

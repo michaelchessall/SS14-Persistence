@@ -1787,5 +1787,14 @@ Entries:
   id: 240
   time: '2026-11-27T22:57:10.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1030
+- author: nathan736
+  changes:
+  - message: Added admin smites for muting players from LOOC chat for 10 minutes, 1 hour, and permanently @Zetaplx
+    type: Add
+  - message: Added admin smite to remove LOOC mute from a player @Zetaplx
+    type: Add
+  id: 241
+  time: '2026-11-29T14:28:26.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
 Name: Admin
 Order: 3
