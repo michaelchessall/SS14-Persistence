@@ -97,15 +97,47 @@
     constructionPrototype: LightSmallFixture
 
 - type: chalkCategory
-  id: ChalkCategoryElectrical
-  name: chalk-category-electrical
+  id: ChalkCategoryUtility #Persistence: changing this to 'utility', cause the cable terminal was lonely :c
+  name: chalk-category-utility
   mode: Construction
-  icon: /Textures/_Persistence14/Interface/Radial/HCD/cable_terminal.png
+  icon: /Textures/_Persistence14/Interface/Radial/HCD/utilities.png
   entries:
   - name: chalk-entry-cable-terminal
     icon: /Textures/_Persistence14/Interface/Radial/HCD/cable_terminal.png
     constructionPrototype: CableTerminal
-
+  - name: chalk-entry-disposals-unit
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_unit.png
+    constructionPrototype: DisposalUnit
+  - name: chalk-entry-conveyor-belt
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/conveyor_belt.png
+    constructionPrototype: ConveyorBelt
+  - name: chalk-entry-disposals-pipe
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_pipe.png
+    constructionPrototype: DisposalPipe
+  - name: chalk-entry-disposals-bend
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_bend.png
+    constructionPrototype: DisposalBend
+  - name: chalk-entry-disposals-junction
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_junction.png
+    constructionPrototype: DisposalJunction
+  - name: chalk-entry-disposals-xjunction
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_xjunction.png
+    constructionPrototype: DisposalXJunction
+  - name: chalk-entry-disposals-yjunciton
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_yjunction.png
+    constructionPrototype: DisposalYJunction
+  - name: chalk-entry-disposals-tagger
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_tagger.png
+    constructionPrototype: DisposalTagger
+  - name: chalk-entry-disposals-router
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_router.png
+    constructionPrototype: DisposalRouter
+  - name: chalk-entry-disposals-trunk
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/disposal_trunk.png
+    constructionPrototype: DisposalTrunk
+  - name: chalk-entry-mailing-unit
+    icon: /Textures/_Persistence14/Interface/Radial/HCD/mailing_unit.png
+    constructionPrototype: MailingUnit
 # piping
 # Persistence: Piping section's icons have been heavily modified from the source
 - type: chalkCategory
