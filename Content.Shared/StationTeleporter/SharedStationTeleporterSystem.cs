@@ -35,7 +35,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
 
     [Dependency] private EntityQuery<LabelComponent> _labelQuery = default!;
-
+    private bool _refreshingConsoles;
     public override void Initialize()
     {
         base.Initialize();
@@ -51,11 +51,24 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
     protected void RefreshAllConsoles()
     {
-        var query = EntityQueryEnumerator<StationTeleporterConsoleComponent>();
-        while (query.MoveNext(out var uid, out var console))
+        // Prevent recursive refreshes caused by Link.TryLink / Link.TryUnlink.
+        if (_refreshingConsoles)
+            return;
+
+        _refreshingConsoles = true;
+
+        try
         {
-            VerifyTeleporterState((uid, console));
-            UpdateUserInterface((uid, console));
+            var query = EntityQueryEnumerator<StationTeleporterConsoleComponent>();
+            while (query.MoveNext(out var uid, out var console))
+            {
+                VerifyTeleporterState((uid, console));
+                UpdateUserInterface((uid, console));
+            }
+        }
+        finally
+        {
+            _refreshingConsoles = false;
         }
     }
 
@@ -76,10 +89,17 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         TryComp<StationTeleporterComponent>(teleporter.Value, out var stationTeleporterComponent);
 
         if (Link.GetLink(teleporter.Value, out var linkedTeleporter) && Pid.TryResolveId(linkedTeleporter.Value, out var linkedEnt))
-        //If the pressed teleporter is linked to another - cut this connection.
         {
+            // Clear both saved references BEFORE unlinking.
+            // TryUnlink raises LinkedEntityChangedEvent immediately,
+            // which can trigger automatic link restoration.
+            if (stationTeleporterComponent != null)
+                stationTeleporterComponent.LastLink = PersistentIdentifierSystem.EmptyId;
+
+            if (TryComp<StationTeleporterComponent>(linkedEnt.Owner, out var linkedTeleporterComponent))
+                linkedTeleporterComponent.LastLink = PersistentIdentifierSystem.EmptyId;
+
             Link.TryUnlink(teleporter.Value, linkedEnt.Owner);
-            stationTeleporterComponent?.LastLink = PersistentIdentifierSystem.EmptyId;
         }
         else //If the pressed teleporter is not connected to anything...
         {
