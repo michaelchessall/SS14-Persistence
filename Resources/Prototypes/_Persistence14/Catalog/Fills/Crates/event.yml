@@ -1,0 +1,46 @@
+- type: entity
+  parent: CrateEngineering
+  id: CrateEmergencyPowerUranium
+  name: emergency uranium power supply crate
+  description: All you need to retrofit your shuttle to run on uranium power
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SheetUranium
+          amount: 4
+        - id: FlatpackGeneratorSuperPacman
+
+- type: entity
+  parent: CrateEngineering
+  id: CrateEmergencyPowerSolar
+  name: emergency solar power supply crate
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: SolarAssemblyFlatpack
+          amount: 25
+        - id: SheetGlass
+        - id: SolarTrackerElectronics
+        - id: FlatpackSolarControlComputer
+
+- type: entity
+  parent: BaseFlatpack
+  id: FlatpackGeneratorSuperPacman
+  name: S.U.P.E.R.P.A.C.M.A.N. generator flatpack
+  description: A flatpack used to deploy a S.U.P.E.R.P.A.C.M.A.N. generator.
+  components:
+  - type: Flatpack
+    entity: PortableGeneratorSuperPacman
+
+- type: entity
+  parent: BaseFlatpack
+  id: FlatpackSolarControlComputer
+  name: solar control computer flatpack
+  description: A flatpack used to deploy a solar control computer.
+  components:
+  - type: Flatpack
+    entity: ComputerSolarControl
