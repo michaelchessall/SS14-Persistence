@@ -43,6 +43,18 @@ public sealed class StationTeleporterConsoleBoundUserInterface(EntityUid owner, 
         }
     }
 
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        base.ReceiveMessage(message);
+
+        switch (message)
+        {
+            case StationTeleporterGridsMessage grids:
+                _menu?.SetRemoteGrids(grids.Grids);
+                break;
+        }
+    }
+
     public void SendTeleporterLinkChangeMessage(NetEntity? teleporter, NetEntity? chip)
     {
         SendMessage(new StationTeleporterClickMessage(teleporter, chip));
