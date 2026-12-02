@@ -274,6 +274,17 @@
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
+  id: WeaponAntiqueLaser
+  result: WeaponAntiqueLaser
+  materials:
+    Steel: 1500
+    Glass: 1000
+    Gold: 500
+    Uranium: 300
+  unlockUses: 1
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
   id: WeaponLaserCannon
   result: WeaponLaserCannon
   materials:
