@@ -17,7 +17,7 @@
   parent: BaseElectronics
   id: ThrusterWallmountCircuitboard
   name: wallmount thruster electronics
-  description: An electronics board used in station maps.
+  description: An electronics board used in wallmount thrusters.
   components:
   - type: Item
     storedRotation: 0
