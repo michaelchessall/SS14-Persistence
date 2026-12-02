@@ -180,10 +180,12 @@ public sealed partial class StationTeleporterConsoleWindow : FancyWindow
                     UpdateTeleportersTable();
                 };
             }
-
-            // Both ends are map positions sent by the server, so the link is drawn across stations.
-            if (teleporter.WorldPosition is { } linkStart && teleporter.LinkWorldPosition is { } linkEnd)
+            // Draw the connection between linked teleporters.
+            if (teleporter.WorldPosition is { } linkStart &&
+                teleporter.LinkWorldPosition is { } linkEnd)
+            {
                 NavMap.AddTeleporterLink(linkStart, linkEnd);
+            }
         }
     }
 
