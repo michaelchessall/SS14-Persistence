@@ -14,4 +14,12 @@ namespace Content.Shared._Persistence14.ModularSuitFabrication.Components;
 [Access(typeof(SharedModularSuitFabricatorSystem))]
 public sealed partial class ModularSuitFabricatorComponent : Component
 {
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public string SlotId = "modular_suit_slot";
+}
+
+[Serializable, NetSerializable]
+public enum ModularSuitFabricatorUIKey : byte
+{
+    Key
 }

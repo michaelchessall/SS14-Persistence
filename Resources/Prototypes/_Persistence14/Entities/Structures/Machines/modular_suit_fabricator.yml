@@ -16,6 +16,7 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: Machine
     board: ModularSuitFabricatorMachineCircuitboard
+  - type: ModularSuitFabricator
   - type: MaterialStorage
     whitelist:
       tags:
@@ -26,3 +27,11 @@
   - type: GuideHelp
     guides:
     - Robotics
+  - type: Appearance
+  - type: ActivatableUI
+    key: enum.ModularSuitFabricatorUIKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.ModularSuitFabricatorUIKey.Key:
+        type: ModularSuitFabricatorBoundUserInterface
