@@ -316,4 +316,13 @@ Entries:
   id: 40
   time: '2026-11-29T20:01:40.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1052
+- author: Zetaplx
+  changes:
+  - message: Cable junctions now render at the proper draw depth
+    type: Fix
+  - message: Fixed bug where nearby unpowered cables would shut down extension cable devices
+    type: Fix
+  id: 41
+  time: '2026-12-02T00:33:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1058
 Order: 0
