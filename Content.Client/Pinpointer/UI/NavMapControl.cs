@@ -330,6 +330,8 @@ public partial class NavMapControl : MapGridControl
             }
         }
 
+        DrawRemoteGridFloors(handle, offset);
+
         // Draw region overlays
         if (_grid != null)
         {
@@ -390,8 +392,9 @@ public partial class NavMapControl : MapGridControl
             if (rects.Count > 0)
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, wallsRGB);
         }
-        // Draw remote station grids.
-        DrawRemoteGrids(handle, offset, wallsRGB);
+
+        DrawRemoteGridWalls(handle, offset, wallsRGB);
+
         // Invoke post wall drawing action
         if (PostWallDrawingAction != null)
             PostWallDrawingAction.Invoke(handle);
@@ -458,6 +461,8 @@ public partial class NavMapControl : MapGridControl
                 handle.DrawRect(new UIBox2(position - textDimensions / 2 - rectBuffer, position + textDimensions / 2 + rectBuffer), BackgroundColor);
                 handle.DrawString(font, position - textDimensions / 2, beacon.Text, beacon.Color);
             }
+
+            DrawRemoteGridBeacons(handle, font, rectBuffer, _transformSystem.GetInvWorldMatrix(Xform), offset);
         }
     }
     private Vector2 RemoteToScreen(
@@ -549,11 +554,11 @@ public partial class NavMapControl : MapGridControl
                 color);
         }
     }
-    private void DrawRemoteGrids(DrawingHandleScreen handle, Vector2 offset, Color wallsRGB)
+    private void DrawRemoteGridFloors(DrawingHandleScreen handle, Vector2 offset)
     {
         if (Xform == null)
             return;
-        //
+
         var inverse = _transformSystem.GetInvWorldMatrix(Xform);
         var floorVerts = new Vector2[4];
 
@@ -562,32 +567,54 @@ public partial class NavMapControl : MapGridControl
             if (remoteGrid.TileSize <= 0)
                 continue;
 
-            var tileSize = remoteGrid.TileSize;
+            foreach (var chunk in remoteGrid.Chunks)
+            {
+                for (var i = 0; i < SharedNavMapSystem.ArraySize; i++)
+                {
+                    if ((chunk.TileData[i] & SharedNavMapSystem.FloorMask) == 0)
+                        continue;
+
+                    var relativeTile = SharedNavMapSystem.GetTileFromIndex(i);
+                    var tileIndex = chunk.Origin * SharedNavMapSystem.ChunkSize + relativeTile;
+                    var tile = new Vector2(tileIndex.X * remoteGrid.TileSize, tileIndex.Y * remoteGrid.TileSize);
+
+                    floorVerts[0] = RemoteToScreen(remoteGrid, tile, inverse, offset);
+                    floorVerts[1] = RemoteToScreen(remoteGrid, tile + new Vector2(remoteGrid.TileSize, 0), inverse, offset);
+                    floorVerts[2] = RemoteToScreen(remoteGrid, tile + new Vector2(remoteGrid.TileSize), inverse, offset);
+                    floorVerts[3] = RemoteToScreen(remoteGrid, tile + new Vector2(0, remoteGrid.TileSize), inverse, offset);
+
+                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, floorVerts, TileColor);
+                }
+            }
+        }
+    }
+
+    private void DrawRemoteGridWalls(DrawingHandleScreen handle, Vector2 offset, Color wallsRGB)
+    {
+        if (Xform == null)
+            return;
+
+        var inverse = _transformSystem.GetInvWorldMatrix(Xform);
+
+        foreach (var remoteGrid in _remoteGrids)
+        {
+            if (remoteGrid.TileSize <= 0)
+                continue;
 
             foreach (var chunk in remoteGrid.Chunks)
             {
                 for (var i = 0; i < SharedNavMapSystem.ArraySize; i++)
                 {
                     var data = chunk.TileData[i];
+                    var wallData = (data & SharedNavMapSystem.WallMask) >> (int)NavMapChunkType.Wall;
+                    var airlockData = (data & SharedNavMapSystem.AirlockMask) >> (int)NavMapChunkType.Airlock;
 
-                    if (data == 0)
+                    if (wallData == 0 && airlockData == 0)
                         continue;
 
                     var relativeTile = SharedNavMapSystem.GetTileFromIndex(i);
                     var tileIndex = chunk.Origin * SharedNavMapSystem.ChunkSize + relativeTile;
-                    var tile = new Vector2(tileIndex.X * tileSize, tileIndex.Y * tileSize);
-
-                    floorVerts[0] = RemoteToScreen(remoteGrid, tile, inverse, offset);
-                    floorVerts[1] = RemoteToScreen(remoteGrid, tile + new Vector2(tileSize, 0), inverse, offset);
-                    floorVerts[2] = RemoteToScreen(remoteGrid, tile + new Vector2(tileSize, tileSize), inverse, offset);
-                    floorVerts[3] = RemoteToScreen(remoteGrid, tile + new Vector2(0, tileSize), inverse, offset);
-
-                    handle.DrawPrimitives(
-                        DrawPrimitiveTopology.TriangleFan,
-                        floorVerts,
-                        TileColor);
-
-                    var wallData = (data & SharedNavMapSystem.WallMask) >> (int)NavMapChunkType.Wall;
+                    var tile = new Vector2(tileIndex.X * remoteGrid.TileSize, tileIndex.Y * remoteGrid.TileSize);
 
                     if (wallData != 0)
                     {
@@ -596,8 +623,6 @@ public partial class NavMapControl : MapGridControl
                             tile, wallData, wallsRGB, false);
                     }
 
-                    var airlockData = (data & SharedNavMapSystem.AirlockMask) >> (int)NavMapChunkType.Airlock;
-
                     if (airlockData != 0)
                     {
                         DrawRemoteDirectionalRects(
@@ -605,6 +630,27 @@ public partial class NavMapControl : MapGridControl
                             tile, airlockData, wallsRGB, true);
                     }
                 }
+            }
+        }
+    }
+
+    private void DrawRemoteGridBeacons(
+        DrawingHandleScreen handle,
+        VectorFont font,
+        Vector2 rectBuffer,
+        Matrix3x2 inverse,
+        Vector2 offset)
+    {
+        foreach (var remoteGrid in _remoteGrids)
+        {
+            foreach (var beacon in remoteGrid.Beacons)
+            {
+                var position = RemoteToScreen(remoteGrid, beacon.Position, inverse, offset);
+                var textDimensions = handle.GetDimensions(font, beacon.Text, 1f);
+                handle.DrawRect(
+                    new UIBox2(position - textDimensions / 2 - rectBuffer, position + textDimensions / 2 + rectBuffer),
+                    BackgroundColor);
+                handle.DrawString(font, position - textDimensions / 2, beacon.Text, beacon.Color);
             }
         }
     }

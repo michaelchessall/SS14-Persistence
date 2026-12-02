@@ -1,3 +1,4 @@
+using Content.Server.Pinpointer;
 using Content.Shared.Pinpointer;
 using Content.Shared.StationTeleporter;
 using Content.Shared.StationTeleporter.Components;
@@ -17,7 +18,7 @@ public sealed partial class StationTeleporterSystem
 {
     [Dependency] private SharedTransformSystem _xforms = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
-    [Dependency] private EntityQuery<NavMapComponent> _navMapQuery = default!;
+    [Dependency] private NavMapSystem _navMapSystem = default!;
     [Dependency] private EntityQuery<MapGridComponent> _mapGridQuery = default!;
 
     /// <summary>
@@ -94,15 +95,16 @@ public sealed partial class StationTeleporterSystem
                 !seen.Add(gridUid.Value))
                 return;
 
-            // Stations have a nav map, other grids (e.g. an unused ship) may not; there is nothing to draw for those.
-            if (!_navMapQuery.TryComp(gridUid.Value, out var navMap) ||
-                !_mapGridQuery.TryComp(gridUid.Value, out var mapGrid))
+            // There is nothing to draw for grids that aren't map grids.
+            if (!_mapGridQuery.TryComp(gridUid.Value, out var mapGrid))
                 return;
 
             // A different map can't be shown alongside the console's.
             if (_xforms.GetMapId(gridUid.Value) != consoleMap)
                 return;
 
+            // Ensure the map exists before reading it. Newly-created maps are populated from the grid's current tiles.
+            var navMap = _navMapSystem.EnsureNavMap(gridUid.Value);
             var (position, rotation) = _xforms.GetWorldPositionRotation(gridUid.Value);
 
             // Copy the arrays: serialization happens later in the tick, and the originals can change in between.
@@ -110,13 +112,16 @@ public sealed partial class StationTeleporterSystem
             foreach (var chunk in navMap.Chunks.Values)
                 chunks.Add(new StationTeleporterGridChunk(chunk.Origin, (int[])chunk.TileData.Clone()));
 
+            var beacons = new List<SharedNavMapSystem.NavMapBeacon>(navMap.Beacons.Values);
+
             result.Add(new StationTeleporterGridData(
                 GetNetEntity(gridUid.Value),
                 MetaData(gridUid.Value).EntityName,
                 position,
                 rotation,
                 mapGrid.TileSize,
-                chunks));
+                chunks,
+                beacons));
         }
     }
 
@@ -129,6 +134,14 @@ public sealed partial class StationTeleporterSystem
             hash.Add(grid.Grid);
             hash.Add(grid.Name);
             hash.Add(grid.TileSize);
+
+            foreach (var beacon in grid.Beacons)
+            {
+                hash.Add(beacon.NetEnt);
+                hash.Add(beacon.Color);
+                hash.Add(beacon.Text);
+                hash.Add(beacon.Position);
+            }
 
             // Rounded, so that a grid drifting a few centimeters doesn't cause a resend of everything.
             hash.Add((int)MathF.Round(grid.WorldPosition.X));

@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Pinpointer;
 using Content.Shared.StationTeleporter.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
@@ -88,7 +89,8 @@ public sealed class StationTeleporterGridData(
     Vector2 worldPosition,
     Angle worldRotation,
     int tileSize,
-    List<StationTeleporterGridChunk> chunks)
+    List<StationTeleporterGridChunk> chunks,
+    List<SharedNavMapSystem.NavMapBeacon> beacons)
 {
     public NetEntity Grid = grid;
     public string Name = name;
@@ -104,6 +106,7 @@ public sealed class StationTeleporterGridData(
     public Angle WorldRotation = worldRotation;
     public int TileSize = tileSize;
     public List<StationTeleporterGridChunk> Chunks = chunks;
+    public List<SharedNavMapSystem.NavMapBeacon> Beacons = beacons;
 }
 
 /// <summary>

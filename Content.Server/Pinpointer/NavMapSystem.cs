@@ -64,6 +64,27 @@ public sealed partial class NavMapSystem : SharedNavMapSystem
         RefreshGrid(ev.GridId, comp, Comp<MapGridComponent>(ev.GridId));
     }
 
+    /// <summary>
+    /// Ensures a grid has populated nav-map data, initializing it from its current tiles when necessary.
+    /// </summary>
+    public NavMapComponent EnsureNavMap(EntityUid uid)
+    {
+        var component = EnsureComp<NavMapComponent>(uid);
+
+        foreach (var chunk in component.Chunks.Values)
+        {
+            foreach (var tileData in chunk.TileData)
+            {
+                if ((tileData & FloorMask) != 0)
+                    return component;
+            }
+        }
+
+        // The component may have been added before the grid had tiles, leaving beacon data but no floor chunks.
+        RefreshGrid(uid, component, _gridQuery.GetComponent(uid));
+        return component;
+    }
+
     #region: Grid change event handling
 
     private void OnNavMapSplit(ref GridSplitEvent args)
