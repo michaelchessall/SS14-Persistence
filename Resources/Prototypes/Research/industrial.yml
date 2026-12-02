@@ -227,13 +227,15 @@
     state: icon
   discipline: Industrial
   tier: 2
-  cost: 27500
+  cost: 30000
   recipeUnlocks:
     Miningsuit: 2
     Engineeringsuit: 2
+    WaffleCoEngisuit: 2
     Atmossuit: 2
     AtmosFireSuit: 2
     AtmosFireHelmet: 2
+    WaffleCoAtmossuit: 2
     ExtendedEmergencyOxygenTank: 2
     ExtendedEmergencyNitrogenTank: 2
   technologyPrerequisites:
@@ -256,6 +258,21 @@
   - AdvancedPowercells
 
 - type: technology
+  id: LuxuryDepartmentalEquipment
+  name: research-technology-luxury-departmental-equipment
+  icon:
+    sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
+    state: icon
+  discipline: Industrial
+  tier: 3
+  cost: 50000
+  recipeUnlocks:
+    HandheldCrewMonitorEmpty: 2
+    ClothingBeltChiefEngineer: 1
+    ClothingBeltSheathFilled: 1
+    ClothingShoesBootsMagAdv: 1
+
+- type: technology
   id: LuxuryEVA
   name: research-technology-luxury-eva
   icon:
@@ -269,6 +286,7 @@
     Researchdirectorsuit: 1
     Chiefmedicalsuit: 1
     Chiefengineersuit: 1
+    WaffleCoElitesuit: 1
     Captainsuit: 1
     ClothingHandsGlovesCaptain: 1
   technologyPrerequisites:

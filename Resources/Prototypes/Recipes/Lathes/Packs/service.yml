@@ -96,6 +96,7 @@
   - SynthesizerInstrument
   - PushHorn
   - PlushieSoundActivator # _Persistence14 content
+  - ClothingBeltSheathFilled
 
 - type: latheRecipePack
   id: ServiceBoards
