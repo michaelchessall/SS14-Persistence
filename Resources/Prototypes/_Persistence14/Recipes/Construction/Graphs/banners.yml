@@ -265,6 +265,17 @@
         - material: FloorCarpetPurple
           amount: 1
           doAfter: 1
+      - to: bannerHIVE
+        steps:
+        - material: Titanium
+          amount: 1
+        - material: TitaniumRod
+          amount: 2
+        - material: FloorCarpetRed
+          amount: 1
+        - material: FloorCarpetBlack
+          amount: 2
+          doAfter: 4
 
     - node: bannerNT
       entity: BannerNanotrasen
@@ -523,6 +534,20 @@
           amount: 1
         - !type:GivePrototype
           prototype: FloorCarpetItemPurple
+          amount: 1
+        steps:
+        - tool: Cutting
+          doAfter: 1
+    - node: bannerHIVE
+      entity: BannerHIVE
+      edges:
+      - to: start
+        completed:
+        - !type:GivePrototype
+          prototype: FloorCarpetItemBlack
+          amount: 2
+        - !type:GivePrototype
+          prototype: FloorCarpetItemRed
           amount: 1
         steps:
         - tool: Cutting

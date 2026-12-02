@@ -1773,5 +1773,28 @@ Entries:
   id: 238
   time: '2026-11-21T01:08:27.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1008
+- author: stinkiestdog
+  changes:
+  - message: Manual SSD indicators wont get stuck on disconnected characters after a save/load.
+    type: Fix
+  id: 239
+  time: '2026-11-27T05:51:05.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1041
+- author: Zetaplx
+  changes:
+  - message: Max Entropy Multiplier and Entropy Expansion Coefficient available as CVars
+    type: Tweak
+  id: 240
+  time: '2026-11-27T22:57:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1030
+- author: nathan736
+  changes:
+  - message: Added admin smites for muting players from LOOC chat for 10 minutes, 1 hour, and permanently @Zetaplx
+    type: Add
+  - message: Added admin smite to remove LOOC mute from a player @Zetaplx
+    type: Add
+  id: 241
+  time: '2026-11-29T14:28:26.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
 Name: Admin
 Order: 3
