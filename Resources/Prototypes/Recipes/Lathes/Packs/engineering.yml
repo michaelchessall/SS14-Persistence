@@ -25,6 +25,7 @@
   - ClothingHeadHatHardhatYellowEmpty
   - AccessConfigurator
   - GridConfigurator
+  - DoorRemoteCustom # Persistence: add door remote
   - ToolboxMechanical
   - VoiceSensorCopper
   - SignallerCopper
@@ -114,6 +115,8 @@
   - JawsOfLife
   - Fulton
   - FultonBeacon
+  - ClothingShoesBootsMagAdv
+  - ClothingBeltChiefEngineer
 
 - type: latheRecipePack
   id: AtmosTools

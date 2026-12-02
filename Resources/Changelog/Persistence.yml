@@ -325,4 +325,23 @@ Entries:
   id: 41
   time: '2026-12-02T00:33:06.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1058
+- author: Cluckers1
+  changes:
+  - message: Added MedTek to cargo market
+    type: Add
+  - message: Added door remote to autolathe
+    type: Add
+  - message: Added adv mag boots, captain sabre, CE belt and handheld crew monitor as a tier 3 industrial research
+    type: Add
+  - message: Added Hyposprays as a tier 3 civ research
+    type: Add
+  - message: added waffle co hardsuits to respective researches
+    type: Add
+  - message: Removed all head lockers from markets
+    type: Remove
+  - message: Changed syndi hypospray to match the regular one
+    type: Tweak
+  id: 42
+  time: '2026-12-02T19:53:48.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1063
 Order: 0
