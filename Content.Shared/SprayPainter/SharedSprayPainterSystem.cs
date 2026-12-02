@@ -5,11 +5,13 @@ using Content.Shared.Database;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Item; // Persistence Edit: Copy paint variant appearance
 using Content.Shared.Popups;
 using Content.Shared.SprayPainter.Components;
 using Content.Shared.SprayPainter.Prototypes;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Prototypes; // Persistence Edit: Copy paint variant appearance
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using System.Linq;
@@ -89,8 +91,23 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
     private void OnCompStart(Entity<PaintedComponent> ent, ref ComponentStartup args)
     {
         if (ent.Comp.PaintProto != null && ent.Comp.PaintProto != "")
+        {
             Appearance.SetData(ent, PaintableVisuals.Prototype, ent.Comp.PaintProto);
+            CopyItemAppearance(ent, ent.Comp.PaintProto); // Persistence Edit: Copy paint variant appearance
+        }
     }
+
+    // Persistence Edit: Copy paint variant appearance
+    private void CopyItemAppearance(EntityUid uid, string protoId)
+    {
+        if (!HasComp<ItemComponent>(uid)
+            || !ProtoMan.TryIndex<EntityPrototype>(protoId, out var variant)
+            || !variant.TryComp(out AppearanceComponent? appearance, Factory))
+            return;
+
+        Appearance.AppendData(appearance, uid);
+    }
+
     private void OnPainterDoAfter(Entity<SprayPainterComponent> ent, ref SprayPainterDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled)
@@ -103,6 +120,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
             return;
 
         Appearance.SetData(target, PaintableVisuals.Prototype, args.Prototype);
+        CopyItemAppearance(target, args.Prototype); // Persistence Edit: Copy paint variant appearance
         Audio.PlayPredicted(ent.Comp.SpraySound, ent, args.Args.User);
         Charges.TryUseCharges(new Entity<LimitedChargesComponent?>(ent, EnsureComp<LimitedChargesComponent>(ent)), args.Cost);
 

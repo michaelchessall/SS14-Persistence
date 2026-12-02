@@ -75,3 +75,16 @@
   - type: Construction
     graph: BannerGraph
     node: bannerAegis
+
+- type: entity
+  id: BannerHIVE
+  parent: BannerBase
+  name: H.I.V.E. banner
+  description: A sinister banner bearing the insignia of the Heavy Infantry for Violence and Exploration. It depicts beastly fangs caked in fresh blood. The banner is reinforced with titanium fittings.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Structures/Decoration/banner.rsi
+    state: banner_hive
+  - type: Construction
+    graph: BannerGraph
+    node: bannerHIVE
