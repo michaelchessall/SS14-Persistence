@@ -344,4 +344,11 @@ Entries:
   id: 42
   time: '2026-12-02T19:53:48.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1063
+- author: Zetaplx
+  changes:
+  - message: Uninitialized grids should now power up correctly
+    type: Fix
+  id: 43
+  time: '2026-12-03T22:54:19.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1065
 Order: 0
