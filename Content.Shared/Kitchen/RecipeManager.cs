@@ -23,14 +23,16 @@ public sealed partial class RecipeManager : EntitySystem
 
     private void ReloadRecipes()
     {
-        Recipes = ProtoMan
+        var temp = ProtoMan
             .EnumeratePrototypes<FoodRecipePrototype>()
-            .GroupBy(i => i.CookingDevice)
-            .ToDictionary( // Persi14: Convert to new type
-                group => group.Key,
-                group => group.Where(x => !x.SecretRecipe)
-                    .OrderByDescending(x => x.IngredientCount())
-                    .ToList()
-            );
+            .SelectMany(i => i.CookingDevices, (proto, device) => new { proto, device })
+            .OrderByDescending(x => x.proto.IngredientCount());
+
+        foreach (var item in temp)
+        {
+            if (!Recipes.ContainsKey(item.device))
+                Recipes[item.device] = [];
+            Recipes[item.device].Add(item.proto);
+        }
     }
 }

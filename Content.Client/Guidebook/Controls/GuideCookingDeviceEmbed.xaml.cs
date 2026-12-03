@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Message;
 using Content.Client.UserInterface.ControlExtensions;
@@ -183,11 +184,32 @@ public sealed partial class GuideCookingDeviceEmbed : PanelContainer, IDocumentT
 
     private void GenerateDeviceView(FoodRecipePrototype recipe) // Persi14: Cooking Refactor
     {
-        var entity = _prototype.Index<EntityPrototype>(recipe.CookingDevice);
-        var embed = new GuideEntityEmbed(recipe.CookingDevice, true, false);
+        var embed = new GuideEntityEmbed(recipe.CookingDevices[0], true, false);
         embed.Scale = new Vector2(2, 2); // Why isn't this a param??
 
         DeviceContainer.AddChild(embed);
+
+        if (recipe.CookingDevices.Length <= 1 )
+            return;
+
+        var extradevices = new PanelContainer();
+
+        var msg = new FormattedMessage();
+        msg.AddMarkupOrThrow(Loc.GetString("guidebook-microwave-other-devices-header"));
+        var label = new RichTextLabel();
+        label.SetMessage(msg); // Why is this not a self returning function. Sigh
+
+        extradevices.AddChild(label);
+
+        foreach (var device in recipe.CookingDevices.AsSpan(1))
+        {
+            embed = new GuideEntityEmbed(recipe.CookingDevices[0], true, false);
+            embed.Scale = new Vector2(2, 2); // Why isn't this a param??
+
+            extradevices.AddChild(embed);
+        }
+
+        DeviceContainer.AddChild(extradevices);
     }
 
     private void GenerateControl(FoodRecipePrototype recipe)

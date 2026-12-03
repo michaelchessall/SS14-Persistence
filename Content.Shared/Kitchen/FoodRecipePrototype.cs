@@ -18,7 +18,7 @@ namespace Content.Shared.Kitchen
         private string _name = string.Empty;
 
         [DataField]
-        public EntProtoId CookingDevice = "KitchenMicrowave"; // Persi14: Cooking Rework
+        public EntProtoId[] CookingDevices = ["KitchenMicrowave"]; // Persi14: Cooking Rework
 
         [DataField]
         public string Group = "Other";

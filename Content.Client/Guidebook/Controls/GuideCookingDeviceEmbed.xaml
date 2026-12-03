@@ -27,6 +27,7 @@
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="DeviceContainer"> <!-- Persi14 -
                 Cooking Refactor -->
                     <RichTextLabel Text="{Loc 'guidebook-microwave-cook-device-header'}" />
+
                 </BoxContainer>
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True">
                    <Label Text="{Loc 'guidebook-microwave-cook-time-header'}"/>
