@@ -365,4 +365,11 @@ Entries:
   id: 45
   time: '2026-12-03T23:07:06.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1066
+- author: Cluckers1
+  changes:
+  - message: Added personal cryopod boards to the cargo market
+    type: Add
+  id: 46
+  time: '2026-12-03T23:08:08.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1064
 Order: 0
