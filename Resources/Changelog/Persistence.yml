@@ -358,4 +358,11 @@ Entries:
   id: 44
   time: '2026-12-03T23:05:36.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1067
+- author: Zetaplx
+  changes:
+  - message: Personal Cryopods are BACK as a T3 industrial research
+    type: Add
+  id: 45
+  time: '2026-12-03T23:07:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1066
 Order: 0
