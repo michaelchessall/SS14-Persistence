@@ -45,10 +45,38 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         SubscribeLocalEvent<StationTeleporterComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<StationTeleporterComponent, LinkedEntityChangedEvent>(OnLinkedChanged);
         SubscribeLocalEvent<StationTeleporterComponent, InteractUsingEvent>(OnInteractUsing);
-
+        SubscribeLocalEvent<TeleporterChipComponent, EntGotRemovedFromContainerMessage>(OnChipRemoved);
         SubscribeLocalEvent<TeleporterChipComponent, ExaminedEvent>(OnChipExamined);
     }
+    private void OnChipRemoved(Entity<TeleporterChipComponent> chip, ref EntGotRemovedFromContainerMessage args)
+    {
+        if (!Pid.TryResolveId<StationTeleporterComponent>(chip.Comp.ConnectedTeleporter, out var teleporter))
+            return;
 
+        // Clear saved link references to prevent automatic restoration.
+        if (Pid.TryResolveId<StationTeleporterComponent>(teleporter.Comp.LastLink, out var partner))
+        {
+            partner.Comp.LastLink = PersistentIdentifierSystem.EmptyId;
+            Dirty(partner);
+        }
+
+        teleporter.Comp.LastLink = PersistentIdentifierSystem.EmptyId;
+        Dirty(teleporter);
+
+        // Immediately unlink.
+        if (Link.GetLink(teleporter.Owner, out var linked) &&
+            Pid.TryResolveId(linked.Value, out var linkedEnt))
+        {
+            if (TryComp<StationTeleporterComponent>(linkedEnt.Owner, out var linkedComp))
+            {
+                linkedComp.LastLink = PersistentIdentifierSystem.EmptyId;
+            }
+
+            Link.TryUnlink(teleporter.Owner, linkedEnt.Owner);
+        }
+
+        RefreshAllConsoles();
+    }
     protected void RefreshAllConsoles()
     {
         // Prevent recursive refreshes caused by Link.TryLink / Link.TryUnlink.
@@ -108,7 +136,9 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
             else //If we have selected teleporter - tie them together
             {
-                if (ent.Comp.SelectedTeleporter != teleporter.Value && canConnect)
+                if (ent.Comp.SelectedTeleporter != teleporter.Value && canConnect &&
+                    IsTeleporterInRange(teleporter.Value) &&
+                    IsTeleporterInRange(ent.Comp.SelectedTeleporter.Value))
                     LinkTeleporters(ent, teleporter.Value, ent.Comp.SelectedTeleporter.Value);
 
                 ent.Comp.SelectedTeleporter = null;
@@ -215,6 +245,10 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     {
         if (ent.Comp.LastLink == PersistentIdentifierSystem.EmptyId ||
             !Pid.TryResolveId<StationTeleporterComponent>(ent.Comp.LastLink, out var target) ||
+            // Both sides must remember each other, so a stale partner can't be reconnected.
+            target.Comp.LastLink.TargetId != Pid.EnsureId(ent.Owner) ||
+            !IsTeleporterInRange(ent.Owner) ||
+            !IsTeleporterInRange(target.Owner) ||
             !Power.IsPowered(ent.Owner) ||
             !Power.IsPowered(target.Owner) ||
             Link.GetLink(ent.Owner, out _) ||
@@ -247,70 +281,53 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
         return (consoleCoords.Position - targetCoords.Position).LengthSquared() <= range * range;
     }
+    private bool IsTeleporterInRange(EntityUid teleporter)
+    {
+        var query = EntityQueryEnumerator<StationTeleporterConsoleComponent>();
+
+        while (query.MoveNext(out var consoleUid, out var console))
+        {
+            if (!_container.TryGetContainer(consoleUid, console.ChipStorageName, out var container))
+                continue;
+
+            foreach (var entity in container.ContainedEntities)
+            {
+                if (!TryComp<TeleporterChipComponent>(entity, out var chip) ||
+                    !Pid.TryResolveId<StationTeleporterComponent>(chip.ConnectedTeleporter, out var connected) ||
+                    connected.Owner != teleporter)
+                    continue;
+
+                if (IsInRange(consoleUid, teleporter, chip.MaxConnectDistance))
+                    return true;
+            }
+        }
+
+        return false;
+    }
 
     private void VerifyTeleporterState(Entity<StationTeleporterConsoleComponent> console)
     {
-        var teleporters = new Dictionary<EntityUid,
-            (Entity<StationTeleporterComponent> Teleporter,
-             Entity<TeleporterChipComponent> Chip,
-             bool InRange)>();
+        if (!_container.TryGetContainer(console, console.Comp.ChipStorageName, out var container))
+            return;
 
-        if (_container.TryGetContainer(console, console.Comp.ChipStorageName, out var container))
+        foreach (var entity in container.ContainedEntities)
         {
-            foreach (var entity in container.ContainedEntities)
+            if (!TryComp<TeleporterChipComponent>(entity, out var chip) ||
+                !Pid.TryResolveId<StationTeleporterComponent>(chip.ConnectedTeleporter, out var teleporter))
+                continue;
+
+            if (IsTeleporterInRange(teleporter.Owner))
             {
-                if (!TryComp<TeleporterChipComponent>(entity, out var chipComp) ||
-                    !Pid.TryResolveId<StationTeleporterComponent>(chipComp.ConnectedTeleporter, out var connected))
-                    continue;
-
-                var inRange = IsInRange(
-                    console.Owner,
-                    connected.Owner,
-                    chipComp.MaxConnectDistance);
-
-                teleporters[connected.Owner] =
-                    (connected, (entity, chipComp), inRange);
-            }
-        }
-
-        foreach (var (uid, entry) in teleporters)
-        {
-            // Unlink teleporters that have exceeded their console connection range.
-            if (!entry.InRange)
-            {
-                if (Link.GetLink(uid, out var link) &&
-                    Pid.TryResolveId(link.Value, out var linkedEnt))
-                {
-                    Link.TryUnlink(uid, linkedEnt.Owner);
-                }
-
+                TryRestoreLink(teleporter);
                 continue;
             }
 
-            // Already linked; nothing to restore.
-            if (Link.GetLink(uid, out _) ||
-                entry.Teleporter.Comp.LastLink == PersistentIdentifierSystem.EmptyId ||
-                !Pid.TryResolveId<StationTeleporterComponent>(
-                    entry.Teleporter.Comp.LastLink,
-                    out var target))
+            // Unlink teleporters that have exceeded every console's connection range.
+            if (Link.GetLink(teleporter.Owner, out var link) &&
+                Pid.TryResolveId(link.Value, out var linkedEnt))
             {
-                continue;
+                Link.TryUnlink(teleporter.Owner, linkedEnt.Owner);
             }
-
-            // Don't restore a pair if its other teleporter is still outside
-            // the console's connection range.
-            var targetInRange = teleporters.TryGetValue(target.Owner, out var targetEntry)
-                ? targetEntry.InRange
-                : IsInRange(
-                    console.Owner,
-                    target.Owner,
-                    entry.Chip.Comp.MaxConnectDistance);
-
-            if (!targetInRange)
-                continue;
-
-            TryRestoreLink(entry.Teleporter);
         }
     }
-
 }
