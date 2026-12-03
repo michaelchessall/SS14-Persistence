@@ -351,4 +351,11 @@ Entries:
   id: 43
   time: '2026-12-03T22:54:19.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1065
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Certain atmospheric conditions no longer prevent plants from exuding gasses.
+    type: Fix
+  id: 44
+  time: '2026-12-03T23:05:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1067
 Order: 0
