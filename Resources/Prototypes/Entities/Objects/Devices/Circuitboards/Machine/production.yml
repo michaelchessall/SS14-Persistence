@@ -1505,7 +1505,23 @@
   - type: Sprite
     state: supply
   - type: MachineBoard
-    prototype: SalvageMagnet
+    prototype: SalvageMagnetAnchored
+    stackRequirements:
+      Manipulator: 4
+      Steel: 5
+      CableHV: 5
+      Cable: 2
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: ATMMachineCircuitBoard
+  name: ATM Bank machine board
+  description: A machine printed circuit board for an ATM Bank.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: ComputerBankATM
     stackRequirements:
       Manipulator: 4
       Steel: 5
