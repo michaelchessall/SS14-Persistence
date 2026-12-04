@@ -379,4 +379,11 @@ Entries:
   id: 47
   time: '2026-12-04T04:59:55.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1069
+- author: Cluckers1
+  changes:
+  - message: Nerfed Zeds and Watchers slightly, added extra flesh to flesh monstors.
+    type: Tweak
+  id: 48
+  time: '2026-12-04T06:27:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1068
 Order: 0
