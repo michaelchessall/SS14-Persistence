@@ -393,4 +393,11 @@ Entries:
   id: 49
   time: '2026-12-04T09:05:11.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1070
+- author: Beridot
+  changes:
+  - message: Fixed the mailing unit UI, they were blank before.
+    type: Fix
+  id: 50
+  time: '2026-12-04T20:25:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1073
 Order: 0
