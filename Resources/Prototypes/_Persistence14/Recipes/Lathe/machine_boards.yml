@@ -1,0 +1,7 @@
+
+# tisway
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseResearchMachineRecipeCategory ]
+  id: ModularSuitFabricatorMachineCircuitboard
+  result: ModularSuitFabricatorMachineCircuitboard
+  unlockUses: 4

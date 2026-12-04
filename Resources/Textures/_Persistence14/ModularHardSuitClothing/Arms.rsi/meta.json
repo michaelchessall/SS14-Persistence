@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "idk WIP",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+  {
+            "name": "ModularHardsuitArmsLeft0"
+        },
+        {
+            "name": "ModularHardsuitArmsRight0"
+        },
+        {
+            "name": "ModularHardsuitArmsLeft1"
+        },
+        {
+            "name": "ModularHardsuitArmsRight1"
+        }
+  ]
+}
+
