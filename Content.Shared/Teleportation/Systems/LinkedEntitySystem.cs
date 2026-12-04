@@ -4,6 +4,7 @@ using Content.Shared._Persistence14.PersistentIdentifier;
 using Content.Shared._Persistence14.PersistentIdentifier.Reference;
 using Content.Shared.Teleportation.Components;
 using Robust.Shared.Configuration;
+using Robust.Shared.Network;
 
 namespace Content.Shared.Teleportation.Systems;
 
@@ -16,6 +17,7 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private PersistentIdentifierSystem _pid = default!;
+    [Dependency] private INetManager _net = default!;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -27,13 +29,23 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 
     private void OnLinkShutdown(EntityUid uid, LinkedEntityComponent component, ComponentShutdown args)
     {
-        // Remove any links to this entity when deleted.
+        // PVS can shut down networked components on clients.
+        // Never sever persistent links because an entity temporarily left client visibility.
+        if (!_net.IsServer)
+            return;
+
+        // Remove any links to this entity when it is actually deleted server-side.
         foreach (var entPid in component.LinkedEntities.ToArray())
         {
             if (!_pid.TryResolveId(entPid, out var ent))
+            {
                 component.LinkedEntities.Remove(entPid);
+                continue;
+            }
 
-            if (!Deleted(ent) && LifeStage(ent) < EntityLifeStage.Terminating && TryComp<LinkedEntityComponent>(ent, out var link))
+            if (!Deleted(ent) &&
+                LifeStage(ent) < EntityLifeStage.Terminating &&
+                TryComp<LinkedEntityComponent>(ent, out var link))
             {
                 TrySever((ent, link), uid);
             }
@@ -115,20 +127,29 @@ public sealed partial class LinkedEntitySystem : EntitySystem
     /// <param name="secondLink">Resolve comp</param>
     /// <returns>Whether unlinking was successful (e.g. they both were actually linked to one another)</returns>
     public bool TryUnlink(EntityUid first, EntityUid second,
-        LinkedEntityComponent? firstLink = null, LinkedEntityComponent? secondLink = null)
+     LinkedEntityComponent? firstLink = null, LinkedEntityComponent? secondLink = null)
     {
-        if (!Resolve(first, ref firstLink))
+        if (!Resolve(first, ref firstLink) || !Resolve(second, ref secondLink))
             return false;
 
-        if (!Resolve(second, ref secondLink))
+        // Resolve both IDs before modifying either link.
+        if (!_pid.TryGetId(first, out var firstId) ||
+            !_pid.TryGetId(second, out var secondId))
             return false;
+
         var firstHadLinks = firstLink.LinkedEntities.Count > 0;
         var secondHadLinks = secondLink.LinkedEntities.Count > 0;
-        var success = _pid.TryGetId(first, out var firstId) && secondLink.LinkedEntities.Remove(firstId) &&
-                      _pid.TryGetId(second, out var secondId) && firstLink.LinkedEntities.Remove(secondId);
 
-        _appearance.SetData(first, LinkedEntityVisuals.HasAnyLinks, firstLink.LinkedEntities.Any());
-        _appearance.SetData(second, LinkedEntityVisuals.HasAnyLinks, secondLink.LinkedEntities.Any());
+        // Remove independently so a one-sided/inconsistent link can be repaired.
+        var removedFromFirst = firstLink.LinkedEntities.Remove(secondId);
+        var removedFromSecond = secondLink.LinkedEntities.Remove(firstId);
+
+        // Nothing was actually removed: do not dirty, raise events, or play sounds.
+        if (!removedFromFirst && !removedFromSecond)
+            return false;
+
+        _appearance.SetData(first, LinkedEntityVisuals.HasAnyLinks, firstLink.LinkedEntities.Count > 0);
+        _appearance.SetData(second, LinkedEntityVisuals.HasAnyLinks, secondLink.LinkedEntities.Count > 0);
 
         Dirty(first, firstLink);
         Dirty(second, secondLink);
@@ -145,7 +166,7 @@ public sealed partial class LinkedEntitySystem : EntitySystem
         if (secondLink.LinkedEntities.Count == 0 && secondLink.DeleteOnEmptyLinks)
             QueueDel(second);
 
-        return success;
+        return true;
     }
 
     /// <summary>

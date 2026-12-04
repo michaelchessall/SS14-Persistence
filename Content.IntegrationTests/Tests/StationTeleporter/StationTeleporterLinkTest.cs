@@ -210,9 +210,10 @@ public sealed class StationTeleporterLinkTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(SComp<StationTeleporterComponent>(t[0]).LastLink.TargetId,
-                Is.EqualTo(PersistentIdentifierSystem.EmptyId.TargetId));
+                Is.EqualTo(PersistentIdentifierSystem.EmptyId));
+
             Assert.That(SComp<StationTeleporterComponent>(t[1]).LastLink.TargetId,
-                Is.EqualTo(PersistentIdentifierSystem.EmptyId.TargetId));
+                Is.EqualTo(PersistentIdentifierSystem.EmptyId));
         });
     }
 

@@ -14,6 +14,7 @@ using Content.Shared.Timing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 
 namespace Content.Shared.StationTeleporter;
 
@@ -35,6 +36,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     [Dependency] protected PersistentIdentifierSystem Pid = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private INetManager _net = default!;
+
 
     [Dependency] private EntityQuery<LabelComponent> _labelQuery = default!;
     private bool _refreshingConsoles;
@@ -237,14 +239,14 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
             _appearance.SetData(ent, TeleporterPortalVisuals.Color, ent.Comp.PortalColor);
             _ambient.SetAmbience(ent, true);
 
-            if (!args.HadLinks)
+            if (!args.HadLinks && _net.IsServer)
                 _audio.PlayPvs(ent.Comp.LinkSound, xform.Coordinates);
         }
         else
         {
             _ambient.SetAmbience(ent, false);
 
-            if (args.HadLinks)
+            if (args.HadLinks && _net.IsServer)
                 _audio.PlayPvs(ent.Comp.UnlinkSound, xform.Coordinates);
         }
 

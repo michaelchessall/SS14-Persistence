@@ -18,7 +18,6 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Robust.Shared.Prototypes;
 using Content.Shared._Persistence14.PersistentIdentifier;
-
 namespace Content.Shared.Teleportation.Systems;
 
 /// <summary>
@@ -39,7 +38,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private PersistentIdentifierSystem _pid = default!;
     [Dependency] private LinkedEntitySystem _link = default!;
-
+    [Dependency] private ISharedPlayerManager _playerManager = default!;
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
     private static readonly ProtoId<TagPrototype> ShowTraverseVerbTag = "AllowPortalTraversal";
@@ -256,6 +255,11 @@ public abstract partial class SharedPortalSystem : EntitySystem
         if (!playSound)
             return;
 
+        // Additional sound specifically for the player being teleported.
+        if (_playerManager.TryGetSessionByEntity(subject, out var session))
+        {
+            _audio.PlayGlobal(departureSound, session);
+        }
         _audio.PlayPredicted(departureSound, ent, subject);
         _audio.PlayPredicted(arrivalSound, subject, subject);
     }
