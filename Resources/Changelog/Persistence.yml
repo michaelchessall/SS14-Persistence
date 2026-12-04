@@ -386,4 +386,11 @@ Entries:
   id: 48
   time: '2026-12-04T06:27:13.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1068
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Wallmount thrusters can be properly constructed, and have the correct amount of thrust.
+    type: Fix
+  id: 49
+  time: '2026-12-04T09:05:11.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1070
 Order: 0
