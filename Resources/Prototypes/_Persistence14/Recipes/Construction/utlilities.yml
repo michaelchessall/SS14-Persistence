@@ -13,3 +13,13 @@
   graph: CargoPalletGraph
   startNode: start
   targetNode: pallet
+
+- type: construction
+  parent: BaseUtilityWallmount
+  id: WallmountThrusterRecipe
+  graph: WallmountThrusterGraph
+  targetNode: WallmountThrusterNode
+  category: construction-category-machines
+  conditions:
+  - !type:WallmountCondition
+    reversed: true

@@ -118,7 +118,7 @@
   - ShuttleConsoleCircuitboard
   - RadarConsoleCircuitboard
   - ThrusterMachineCircuitboard
-  - ThrusterWallmountCircuitboard
+  - ThrusterWallmountCircuitboard # Persistence
   - GyroscopeMachineCircuitboard
-  - GyroscopeFloorMachineCircuitboard
+  - GyroscopeFloorMachineCircuitboard # Persistence
   - MiniGravityGeneratorCircuitboard
