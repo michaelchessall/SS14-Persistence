@@ -86,7 +86,7 @@
   id: ShuttlecraftRestockSmall
   name: research-technology-shuttlecraft-restock-small
   icon:
-    sprite: _Persistence14//Textures/Structures/Shuttles/wallmount_thruster.rsi
+    sprite: /Textures/_Persistence14/Structures/Shuttles/wallmount_thruster.rsi
     state: icon
   discipline: Industrial
   tier: 2
