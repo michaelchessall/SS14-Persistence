@@ -99,14 +99,15 @@ public sealed class TeleporterRowControl : PanelContainer
 
 
         // Link/Unlink button
+        // Link/Unlink button
         var buttonLoc = "teleporter-console-user-interface-start-connection";
 
-        if (!teleporter.Powered)
+        if (linked)
+            buttonLoc = "teleporter-console-user-interface-cut-connection";
+        else if (!teleporter.Powered)
             buttonLoc = "teleporter-console-user-interface-no-power";
         else if (!teleporter.CanConnect)
             buttonLoc = "teleporter-console-user-interface-connection-oor";
-        else if (linked)
-            buttonLoc = "teleporter-console-user-interface-cut-connection";
 
         LinkButton = new TeleporterButton
         {
@@ -115,15 +116,17 @@ public sealed class TeleporterRowControl : PanelContainer
             Coordinates = coordinates,
             HorizontalAlignment = HAlignment.Right,
             SetWidth = 200f,
-            Disabled = !teleporter.Powered || !teleporter.CanConnect,
+
+            // Existing links can always be manually removed.
+            Disabled = !linked && (!teleporter.Powered || !teleporter.CanConnect),
         };
         rightBox.AddChild(LinkButton);
     }
-}
 
-public sealed class TeleporterButton : Button
-{
-    public int IndexInTable;
-    public NetEntity TeleporterUid;
-    public EntityCoordinates? Coordinates;
+    public sealed class TeleporterButton : Button
+    {
+        public int IndexInTable;
+        public NetEntity TeleporterUid;
+        public EntityCoordinates? Coordinates;
+    }
 }
