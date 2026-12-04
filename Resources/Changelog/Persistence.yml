@@ -372,4 +372,11 @@ Entries:
   id: 46
   time: '2026-12-03T23:08:08.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1064
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Newly mutated rainbow cannabis should no longer have glitched sprites. This change might not apply to existing rainbow cannabis plants and seeds.
+    type: Fix
+  id: 47
+  time: '2026-12-04T04:59:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1069
 Order: 0
