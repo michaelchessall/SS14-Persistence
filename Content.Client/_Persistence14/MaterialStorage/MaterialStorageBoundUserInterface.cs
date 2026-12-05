@@ -3,12 +3,12 @@ using Robust.Client.UserInterface;
 
 namespace Content.Client._Persistence14.MaterialStorage;
 
-public sealed partial class MaterialStorageBoundUserInterface : BoundUserInterface
+public sealed partial class MaterialStorageMenuBoundUserInterface : BoundUserInterface
 {
     [ViewVariables]
     private MaterialStorageWindow? _window;
 
-    public MaterialStorageBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey) { }
+    public MaterialStorageMenuBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey) { }
 
     protected override void Open()
     {
