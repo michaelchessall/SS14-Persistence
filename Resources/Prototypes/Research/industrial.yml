@@ -269,8 +269,11 @@
   recipeUnlocks:
     HandheldCrewMonitorEmpty: 2
     ClothingBeltChiefEngineer: 1
-    ClothingBeltSheathFilled: 1
+    CaptainSabre: 1
     ClothingShoesBootsMagAdv: 1
+    ClothingHandsKnuckleDustersQM: 1
+    ClothingOuterArmorCaptainCarapace: 1
+    ClothingOuterCoatHoSTrench: 1
 
 - type: technology
   id: LuxuryEVA

@@ -330,16 +330,13 @@
     Steel: 50
 
 - type: latheRecipe
-  id: ClothingBeltSheathFilled
-  result: ClothingBeltSheathFilled
+  id: ClothingBeltSheath
+  result: ClothingBeltSheath
   completetime: 2
   materials:
     Cloth: 100
-    Steel: 50
-    Silver: 50
-    Titanium: 50
-    Gold: 50
-  unlockUses: 1
+    Duratherad: 50
+
 
 - type: latheRecipe
   id: ClothingBeltChiefEngineer

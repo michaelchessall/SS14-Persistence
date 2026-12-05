@@ -172,6 +172,10 @@
   - WeaponXrayCannon
   - WeaponTemperatureGun
   - RiotLaserShield
+  - CaptainSabre
+  - ClothingHandsKnuckleDustersQM
+  - ClothingOuterArmorCaptainCarapace
+  - ClothingOuterCoatHoSTrench
 
 
 - type: latheRecipePack
