@@ -1,6 +1,6 @@
 ﻿- type: entity
   name: gas analyzer
-  parent: BaseItem
+  parent: [ BaseItem, BaseHandheldComputer ] #Persi change
   id: GasAnalyzer
   description: A hand-held environmental scanner which reports current gas levels.
   components:
@@ -8,12 +8,16 @@
     sprite: Objects/Specific/Atmos/gasanalyzer.rsi
     layers:
       - state: icon
+      - state: working
+        visible: false
         map: ["analyzer"]
+      - state: battery # Persi change - Jaws use powercells
+        visible: false
+        map: [ "battery" ]
   - type: GasAnalyzer
   - type: ActivatableUI
     inHandsOnly: true
     singleUser: true
-    requireActiveHand: false
     key: enum.GasAnalyzerUiKey.Key
   - type: UserInterface
     interfaces:
@@ -24,8 +28,8 @@
     visuals:
         enum.GasAnalyzerVisuals.Enabled:
           enabled:
-            True: { state: working }
-            False: { state: icon }
+            True: { state: working, visible: true } # persi change
+            False: { state: working, visible: false }
   - type: StaticPrice
     price: 80
   - type: PhysicalComposition
@@ -38,3 +42,26 @@
     - PipeNetworks
     - Pipes
     - GasCanisters
+  # PERSI CHANGE - Start
+  - type: PowerCellDraw
+    drawRate: 1
+  - type: ToggleCellDraw
+  - type: ItemMapper
+    containerWhitelist: [cell_slot]
+    mapLayers:
+      battery:
+        whitelist:
+          components:
+          - PowerCell
+  - type: ActivatableUIRequiresPowerCell
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot {}
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+  # PERSI CHANGE - Finish

@@ -1,12 +1,15 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from baystation at https://github.com/Baystation12/Baystation12/commit/ded74aff42136a7953c551a2a94cebc81f62f9fb, Inhand sprites by TiniestShark (github)",
+  "copyright": "Taken from baystation at https://github.com/Baystation12/Baystation12/commit/ded74aff42136a7953c551a2a94cebc81f62f9fb, Inhand sprites by TiniestShark (github), battery & working sprite modified by JoulesMango(Github)",
   "size": {
     "x": 32,
     "y": 32
   },
   "states": [
+    {
+      "name": "battery"
+    },
     {
       "name": "icon"
     },
