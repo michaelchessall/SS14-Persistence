@@ -1,8 +1,9 @@
 - type: entity
   parent: [ BaseMachinePowered, StructureHealthMachineStrong, ConstructibleMachine ]
-  id: Recycler
+  id: RecyclerBase
   name: recycler
   description: A large crushing machine used to recycle small items inefficiently. There are lights on the side.
+  abstract: true
   components:
   - type: AmbientSound
     enabled: false
@@ -65,7 +66,6 @@
     arrows:
     - offset: 0, -1.35
     - offset: 0, 0
-
   - type: CollideMaterialReclaimer
   - type: MaterialReclaimer
     enabled: false
@@ -132,3 +132,21 @@
   - type: Speech
     speechVerb: Robotic
     speechSounds: SyndieBorg
+  
+  
+
+- type: entity
+  id: Recycler
+  parent: RecyclerBase
+  components:
+  - type: OreSiloClient
+  - type: AccessReader
+  - type: ActivatableUIRequiresAccess
+  - type: UserInterface
+    interfaces: 
+      enum.MaterialStorageUiKey.Storage: 
+        type: MaterialStorageBoundUserInterface
+  - type: ActivatableUI
+    key: enum.MaterialStorageUiKey.Storage
+  - type: MaterialReclaimer
+    ejectContents: false
