@@ -411,4 +411,11 @@ Entries:
   id: 51
   time: '2026-12-05T00:38:10.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1071
+- author: Nitro2030ce
+  changes:
+  - message: recycler storage ui takeover
+    type: Fix
+  id: 52
+  time: '2026-12-05T23:45:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1075
 Order: 0
