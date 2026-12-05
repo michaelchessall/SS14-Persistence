@@ -26,6 +26,14 @@
   - AccessConfigurator
   - GridConfigurator
   - DoorRemoteCustom # Persistence: add door remote
+  - DrinkVacuumFlask # Persistence: add flasks
+  - DrinkLithiumFlask # Persistence: add flasks
+  - DrinkFlaskBar # Persistence: add flasks
+  - DrinkFlask # Persistence: add flasks
+  - DrinkHosFlask # Persistence: add flasks
+  - DrinkDetFlask # Persistence: add flasks
+  - DrinkShinyFlask # Persistence: add flasks
+  - DrinkFlaskOld # Persistence: add flasks
   - ToolboxMechanical
   - VoiceSensorCopper
   - SignallerCopper
@@ -117,6 +125,7 @@
   - FultonBeacon
   - ClothingShoesBootsMagAdv
   - ClothingBeltChiefEngineer
+  - BoxFolderQmClipboard
 
 - type: latheRecipePack
   id: AtmosTools
