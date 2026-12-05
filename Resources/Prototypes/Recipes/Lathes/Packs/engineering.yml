@@ -125,6 +125,7 @@
   - FultonBeacon
   - ClothingShoesBootsMagAdv
   - ClothingBeltChiefEngineer
+  - BoxFolderQmClipboard
 
 - type: latheRecipePack
   id: AtmosTools

@@ -254,6 +254,18 @@
   unlockUses: 1
 
 - type: latheRecipe
+  id: BoxFolderQmClipboard
+  result: BoxFolderQmClipboard
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+    Glass: 400
+    Plasma: 400
+    Uranium: 400
+  unlockUses: 1
+
+- type: latheRecipe
   id: ClothingShoesBootsJump
   result: ClothingShoesBootsJump
   completetime: 2

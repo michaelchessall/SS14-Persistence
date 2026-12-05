@@ -274,6 +274,7 @@
     ClothingHandsKnuckleDustersQM: 1
     ClothingOuterArmorCaptainCarapace: 1
     ClothingOuterCoatHoSTrench: 1
+    BoxFolderQmClipboard: 1
 
 - type: technology
   id: LuxuryEVA
