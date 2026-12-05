@@ -335,7 +335,7 @@
   completetime: 2
   materials:
     Cloth: 100
-    Duratherad: 50
+    Durathread: 50
 
 
 - type: latheRecipe
