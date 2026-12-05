@@ -400,4 +400,15 @@ Entries:
   id: 50
   time: '2026-12-04T20:25:21.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1073
+- author: Zetaplx
+  changes:
+  - message: Drains no longer delete their contents
+    type: Tweak
+  - message: Drains can be drained into a beaker or other container by interacting with the drain
+    type: Tweak
+  - message: Plungers can now flush a drain at any volume, deleting all contents.
+    type: Tweak
+  id: 51
+  time: '2026-12-05T00:38:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1071
 Order: 0
