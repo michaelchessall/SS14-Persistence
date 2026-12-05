@@ -145,7 +145,7 @@
   - type: UserInterface
     interfaces: 
       enum.MaterialStorageUiKey.Storage: 
-        type: MaterialStorageBoundUserInterface
+        type: MaterialStorageMenuBoundUserInterface
   - type: ActivatableUI
     key: enum.MaterialStorageUiKey.Storage
   - type: MaterialReclaimer
