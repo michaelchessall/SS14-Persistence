@@ -266,11 +266,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
             return;
 
         // Additional sound specifically for the player being teleported.
-        if (_playerManager.TryGetSessionByEntity(subject, out var session))
-        {
-            _audio.PlayGlobal(departureSound, session);
-        }
-        _audio.PlayPredicted(departureSound, ent, subject);
+  
+        _audio.PlayPredicted(departureSound, ent, subject); //  todo: fix traveler sound here  i hate this and could not get it to work properly
         _audio.PlayPredicted(arrivalSound, subject, subject);
     }
 
