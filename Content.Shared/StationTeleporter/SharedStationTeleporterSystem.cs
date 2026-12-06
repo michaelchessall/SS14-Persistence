@@ -65,13 +65,11 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
             partner.Comp.LastLink = PersistentIdentifierSystem.EmptyId;
             partner.Comp.LinkConsole = PersistentIdentifierSystem.EmptyId;
             partner.Comp.LinkRange = 0f;
-            Dirty(partner);
         }
 
         teleporter.Comp.LastLink = PersistentIdentifierSystem.EmptyId;
         teleporter.Comp.LinkConsole = PersistentIdentifierSystem.EmptyId;
         teleporter.Comp.LinkRange = 0f;
-        Dirty(teleporter);
 
         // Immediately unlink.
         if (Link.GetLink(teleporter.Owner, out var linked) &&
@@ -82,7 +80,6 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
                 linkedComp.LastLink = PersistentIdentifierSystem.EmptyId;
                 linkedComp.LinkConsole = PersistentIdentifierSystem.EmptyId;
                 linkedComp.LinkRange = 0f;
-                Dirty(linkedEnt);
             }
 
             Link.TryUnlink(teleporter.Owner, linkedEnt.Owner);
@@ -241,7 +238,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
             _appearance.SetData(ent, TeleporterPortalVisuals.Color, ent.Comp.PortalColor);
             _ambient.SetAmbience(ent, true);
 
-            if (!args.HadLinks && _net.IsServer)
+            if (!args.HadLinks && _net.IsServer && !TerminatingOrDeleted(xform.Coordinates.EntityId))
                 _audio.PlayPvs(ent.Comp.LinkSound, xform.Coordinates);
         }
         else

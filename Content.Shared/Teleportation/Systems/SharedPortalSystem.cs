@@ -45,6 +45,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
     private static readonly ProtoId<TagPrototype> PreventCollisionTag = "PreventPortalCollision";
 
     private const int MaxRandomTeleportAttempts = 20;
+    private const float PortalTimeoutDuration = 1f;
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -142,11 +143,15 @@ public abstract partial class SharedPortalSystem : EntitySystem
                 return; // TODO: It would make more sense to pick another...
             }
 
+            // If the target is another portal, prevent immediately teleporting back.
             if (HasComp<PortalComponent>(targetEnt.Owner))
             {
-                // if target is a portal, signal that they shouldn't be immediately teleported back
                 var timeout = EnsureComp<PortalTimeoutComponent>(subject);
+
                 timeout.EnteredPortal = ent;
+                timeout.TimeRemaining = PortalTimeoutDuration;
+                timeout.HasExitedPortal = false;
+
                 Dirty(subject, timeout);
             }
 
@@ -169,10 +174,15 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
-        // if they came from a different portal, remove the timeout
+        if (!_netMan.IsServer)
+            return;
+
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
         {
-            RemCompDeferred<PortalTimeoutComponent>(subject);
+            timeout.HasExitedPortal = true;
+
+            if (timeout.TimeRemaining <= 0f)
+                RemCompDeferred<PortalTimeoutComponent>(subject);
         }
     }
 
@@ -293,5 +303,23 @@ public abstract partial class SharedPortalSystem : EntitySystem
     protected virtual void LogTeleport(EntityUid portal, EntityUid subject, EntityCoordinates source,
         EntityCoordinates target)
     {
+    }
+    public override void Update(float frameTime)
+    {
+        if (!_netMan.IsServer)
+            return;
+
+        var query = EntityQueryEnumerator<PortalTimeoutComponent>();
+
+        while (query.MoveNext(out var uid, out var timeout))
+        {
+            if (timeout.TimeRemaining <= 0f)
+                continue;
+
+            timeout.TimeRemaining -= frameTime;
+
+            if (timeout.TimeRemaining <= 0f && timeout.HasExitedPortal)
+                RemCompDeferred<PortalTimeoutComponent>(uid);
+        }
     }
 }
