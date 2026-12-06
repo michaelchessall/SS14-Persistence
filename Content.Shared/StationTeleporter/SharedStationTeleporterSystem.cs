@@ -149,9 +149,11 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
             else //If we have selected teleporter - tie them together
             {
                 if (ent.Comp.SelectedTeleporter != teleporter.Value && canConnect &&
-                    IsTeleporterInRange(teleporter.Value) &&
-                    IsTeleporterInRange(ent.Comp.SelectedTeleporter.Value))
+                    IsValidTeleporterRange(teleporter.Value) &&
+                    IsValidTeleporterRange(ent.Comp.SelectedTeleporter.Value))
+                {
                     LinkTeleporters(ent, teleporter.Value, ent.Comp.SelectedTeleporter.Value);
+                }
 
                 ent.Comp.SelectedTeleporter = null;
             }
@@ -332,6 +334,15 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         }
 
         return false;
+    }
+
+    private bool IsValidTeleporterRange(EntityUid teleporter)
+    {
+        // Hand teleporter portals aren't registered through individual TeleporterChipComponents.
+        if (!HasComp<StationTeleporterComponent>(teleporter))
+            return true;
+
+        return IsTeleporterInRange(teleporter);
     }
 
     /// <summary>

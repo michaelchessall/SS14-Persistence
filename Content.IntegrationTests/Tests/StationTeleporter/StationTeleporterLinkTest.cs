@@ -127,7 +127,12 @@ public sealed class StationTeleporterLinkTest : GameTest
     public async Task PowerCycleRestoresLink()
     {
         var (console, t) = await Setup(1, 2);
-        await Server.WaitPost(() => Link(console, t[0], t[1]));
+        await Server.WaitPost(() =>
+        {
+            AddChip(console, t[0]);
+            AddChip(console, t[1]);
+            Link(console, t[0], t[1]);
+        });
         await AssertLinked(t[0], t[1], true);
 
         await SetPower(t[0], false);
@@ -144,6 +149,8 @@ public sealed class StationTeleporterLinkTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
+            AddChip(console, t[0]);
+            AddChip(console, t[1]);
             Link(console, t[0], t[1]);
 
             var ev = new PostInitEvent();
@@ -162,7 +169,13 @@ public sealed class StationTeleporterLinkTest : GameTest
     public async Task OldPartnerDoesNotReconnect()
     {
         var (console, t) = await Setup(1, 2, 3);
-        await Server.WaitPost(() => Link(console, t[0], t[1]));
+        await Server.WaitPost(() =>
+        {
+            AddChip(console, t[0]);
+            AddChip(console, t[1]);
+            AddChip(console, t[2]);
+            Link(console, t[0], t[1]);
+        });
 
         await SetPower(t[1], false);
         await Server.WaitPost(() => Link(console, t[0], t[2]));
@@ -245,7 +258,12 @@ public sealed class StationTeleporterLinkTest : GameTest
     public async Task DestroyedConsoleCutsLink()
     {
         var (console, t) = await Setup(1, 2);
-        await Server.WaitPost(() => Link(console, t[0], t[1]));
+        await Server.WaitPost(() =>
+        {
+            AddChip(console, t[0]);
+            AddChip(console, t[1]);
+            Link(console, t[0], t[1]);
+        });
 
         await Server.WaitPost(() => SEntMan.DeleteEntity(console));
         await RunSeconds(2);
