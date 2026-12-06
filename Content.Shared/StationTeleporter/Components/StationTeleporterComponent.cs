@@ -41,6 +41,18 @@ public sealed partial class StationTeleporterComponent : Component
     public PersistentEntityReference LastLink;
 
     /// <summary>
+    /// The console that made the current link. Both ends must stay within their own <see cref="LinkRange"/> of it.
+    /// </summary>
+    [DataField]
+    public PersistentEntityReference LinkConsole;
+
+    /// <summary>
+    /// The range of this teleporter's chip when the link was made, saved so that removing chips can't remove the limit.
+    /// </summary>
+    [DataField]
+    public float LinkRange;
+
+    /// <summary>
     /// Used for coloring from AppearanceChanged
     /// </summary>
     [DataField]

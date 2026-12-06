@@ -1,7 +1,12 @@
+using System.Linq;
+using System.Numerics;
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
+using Content.Shared.Atmos;
 using Content.Shared.Input;
 using Content.Shared.Pinpointer;
+using Content.Shared.StationTeleporter;
+using JetBrains.Annotations;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -14,12 +19,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
-using System.Numerics;
-using JetBrains.Annotations;
-using Content.Shared.Atmos;
-using System.Linq;
 using Robust.Shared.Utility;
-
 namespace Content.Client.Pinpointer.UI;
 
 /// <summary>
@@ -49,7 +49,15 @@ public partial class NavMapControl : MapGridControl
     public List<(Vector2, Vector2)> TileRects = new();
     public List<(Vector2[], Color)> TilePolygons = new();
     public List<NavMapRegionOverlay> RegionOverlays = new();
+    private readonly List<StationTeleporterGridData> _remoteGrids = new();
 
+    public IReadOnlyList<StationTeleporterGridData> RemoteGrids => _remoteGrids;
+
+    public void SetRemoteGrids(List<StationTeleporterGridData> grids)
+    {
+        _remoteGrids.Clear();
+        _remoteGrids.AddRange(grids);
+    }
     // Default colors
     public Color WallColor = new(102, 217, 102);
     public Color TileColor = new(30, 67, 30);
@@ -322,6 +330,8 @@ public partial class NavMapControl : MapGridControl
             }
         }
 
+        DrawRemoteGridFloors(handle, offset);
+
         // Draw region overlays
         if (_grid != null)
         {
@@ -382,6 +392,8 @@ public partial class NavMapControl : MapGridControl
             if (rects.Count > 0)
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, wallsRGB);
         }
+
+        DrawRemoteGridWalls(handle, offset, wallsRGB);
 
         // Invoke post wall drawing action
         if (PostWallDrawingAction != null)
@@ -449,9 +461,199 @@ public partial class NavMapControl : MapGridControl
                 handle.DrawRect(new UIBox2(position - textDimensions / 2 - rectBuffer, position + textDimensions / 2 + rectBuffer), BackgroundColor);
                 handle.DrawString(font, position - textDimensions / 2, beacon.Text, beacon.Color);
             }
+
+            DrawRemoteGridBeacons(handle, font, rectBuffer, _transformSystem.GetInvWorldMatrix(Xform), offset);
+        }
+    }
+    private Vector2 RemoteToScreen(
+    StationTeleporterGridData remoteGrid,
+    Vector2 remotePosition,
+    Matrix3x2 inverse,
+    Vector2 offset)
+    {
+        // Convert remote grid-local coordinates into map/world coordinates.
+        var worldPosition = remoteGrid.WorldRotation.RotateVec(remotePosition)
+                            + remoteGrid.WorldPosition;
+
+        // Convert world coordinates into the console's local grid coordinates.
+        var localPosition = Vector2.Transform(worldPosition, inverse) - offset;
+
+        // Match the normal NavMapControl drawing convention.
+        return ScalePosition(new Vector2(localPosition.X, -localPosition.Y));
+    }
+    private void DrawRemoteDirectionalRects(
+    DrawingHandleScreen handle,
+    StationTeleporterGridData remoteGrid,
+    Matrix3x2 inverse,
+    Vector2 offset,
+    Vector2 tile,
+    int directionData,
+    Color color,
+    bool airlock)
+    {
+        var leftTop = airlock
+            ? new Vector2(-0.5f + FullWallInstep, 0.5f - FullWallInstep - ThinDoorThickness)
+            : new Vector2(-0.5f, 0.5f - ThinWallThickness);
+
+        var rightBottom = airlock
+            ? new Vector2(0.5f - FullWallInstep, 0.5f - FullWallInstep)
+            : new Vector2(0.5f, 0.5f);
+
+        for (var i = 0; i < SharedNavMapSystem.Directions; i++)
+        {
+            var dirMask = 1 << i;
+
+            if ((directionData & dirMask) == 0)
+                continue;
+
+            // Match the existing NavMapControl tile positioning.
+            var tilePosition = new Vector2(tile.X + 0.5f, -tile.Y - 0.5f);
+            var angle = -((AtmosDirection)dirMask).ToAngle();
+
+            var a = angle.RotateVec(leftTop) + tilePosition;
+            var b = angle.RotateVec(new Vector2(rightBottom.X, leftTop.Y)) + tilePosition;
+            var c = angle.RotateVec(rightBottom) + tilePosition;
+            var d = angle.RotateVec(new Vector2(leftTop.X, rightBottom.Y)) + tilePosition;
+
+            // These points use nav-map coordinates (Y inverted).
+            // Convert them back to grid-local coordinates for RemoteToScreen.
+            Vector2 ToGridLocal(Vector2 point) => new(point.X, -point.Y);
+
+            handle.DrawLine(
+                RemoteToScreen(remoteGrid, ToGridLocal(a), inverse, offset),
+                RemoteToScreen(remoteGrid, ToGridLocal(b), inverse, offset),
+                color);
+
+            handle.DrawLine(
+                RemoteToScreen(remoteGrid, ToGridLocal(b), inverse, offset),
+                RemoteToScreen(remoteGrid, ToGridLocal(c), inverse, offset),
+                color);
+
+            handle.DrawLine(
+                RemoteToScreen(remoteGrid, ToGridLocal(c), inverse, offset),
+                RemoteToScreen(remoteGrid, ToGridLocal(d), inverse, offset),
+                color);
+
+            handle.DrawLine(
+                RemoteToScreen(remoteGrid, ToGridLocal(d), inverse, offset),
+                RemoteToScreen(remoteGrid, ToGridLocal(a), inverse, offset),
+                color);
+
+            if (!airlock)
+                continue;
+
+            var centerTop = angle.RotateVec(
+                new Vector2(0f, 0.5f - FullWallInstep - ThinDoorThickness)) + tilePosition;
+
+            var centerBottom = angle.RotateVec(
+                new Vector2(0f, 0.5f - FullWallInstep)) + tilePosition;
+
+            handle.DrawLine(
+                RemoteToScreen(remoteGrid, ToGridLocal(centerTop), inverse, offset),
+                RemoteToScreen(remoteGrid, ToGridLocal(centerBottom), inverse, offset),
+                color);
+        }
+    }
+    private void DrawRemoteGridFloors(DrawingHandleScreen handle, Vector2 offset)
+    {
+        if (Xform == null)
+            return;
+
+        var inverse = _transformSystem.GetInvWorldMatrix(Xform);
+        var floorVerts = new Vector2[4];
+
+        foreach (var remoteGrid in _remoteGrids)
+        {
+            if (remoteGrid.TileSize <= 0)
+                continue;
+
+            foreach (var chunk in remoteGrid.Chunks)
+            {
+                for (var i = 0; i < SharedNavMapSystem.ArraySize; i++)
+                {
+                    if ((chunk.TileData[i] & SharedNavMapSystem.FloorMask) == 0)
+                        continue;
+
+                    var relativeTile = SharedNavMapSystem.GetTileFromIndex(i);
+                    var tileIndex = chunk.Origin * SharedNavMapSystem.ChunkSize + relativeTile;
+                    var tile = new Vector2(tileIndex.X * remoteGrid.TileSize, tileIndex.Y * remoteGrid.TileSize);
+
+                    floorVerts[0] = RemoteToScreen(remoteGrid, tile, inverse, offset);
+                    floorVerts[1] = RemoteToScreen(remoteGrid, tile + new Vector2(remoteGrid.TileSize, 0), inverse, offset);
+                    floorVerts[2] = RemoteToScreen(remoteGrid, tile + new Vector2(remoteGrid.TileSize), inverse, offset);
+                    floorVerts[3] = RemoteToScreen(remoteGrid, tile + new Vector2(0, remoteGrid.TileSize), inverse, offset);
+
+                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, floorVerts, TileColor);
+                }
+            }
         }
     }
 
+    private void DrawRemoteGridWalls(DrawingHandleScreen handle, Vector2 offset, Color wallsRGB)
+    {
+        if (Xform == null)
+            return;
+
+        var inverse = _transformSystem.GetInvWorldMatrix(Xform);
+
+        foreach (var remoteGrid in _remoteGrids)
+        {
+            if (remoteGrid.TileSize <= 0)
+                continue;
+
+            foreach (var chunk in remoteGrid.Chunks)
+            {
+                for (var i = 0; i < SharedNavMapSystem.ArraySize; i++)
+                {
+                    var data = chunk.TileData[i];
+                    var wallData = (data & SharedNavMapSystem.WallMask) >> (int)NavMapChunkType.Wall;
+                    var airlockData = (data & SharedNavMapSystem.AirlockMask) >> (int)NavMapChunkType.Airlock;
+
+                    if (wallData == 0 && airlockData == 0)
+                        continue;
+
+                    var relativeTile = SharedNavMapSystem.GetTileFromIndex(i);
+                    var tileIndex = chunk.Origin * SharedNavMapSystem.ChunkSize + relativeTile;
+                    var tile = new Vector2(tileIndex.X * remoteGrid.TileSize, tileIndex.Y * remoteGrid.TileSize);
+
+                    if (wallData != 0)
+                    {
+                        DrawRemoteDirectionalRects(
+                            handle, remoteGrid, inverse, offset,
+                            tile, wallData, wallsRGB, false);
+                    }
+
+                    if (airlockData != 0)
+                    {
+                        DrawRemoteDirectionalRects(
+                            handle, remoteGrid, inverse, offset,
+                            tile, airlockData, wallsRGB, true);
+                    }
+                }
+            }
+        }
+    }
+
+    private void DrawRemoteGridBeacons(
+        DrawingHandleScreen handle,
+        VectorFont font,
+        Vector2 rectBuffer,
+        Matrix3x2 inverse,
+        Vector2 offset)
+    {
+        foreach (var remoteGrid in _remoteGrids)
+        {
+            foreach (var beacon in remoteGrid.Beacons)
+            {
+                var position = RemoteToScreen(remoteGrid, beacon.Position, inverse, offset);
+                var textDimensions = handle.GetDimensions(font, beacon.Text, 1f);
+                handle.DrawRect(
+                    new UIBox2(position - textDimensions / 2 - rectBuffer, position + textDimensions / 2 + rectBuffer),
+                    BackgroundColor);
+                handle.DrawString(font, position - textDimensions / 2, beacon.Text, beacon.Color);
+            }
+        }
+    }
     protected override void FrameUpdate(FrameEventArgs args)
     {
         // Update the timer
@@ -666,19 +868,28 @@ public partial class NavMapControl : MapGridControl
     {
         var leftTop = new Vector2(-0.5f + FullWallInstep, 0.5f - FullWallInstep - ThinDoorThickness);
         var rightBottom = new Vector2(0.5f - FullWallInstep, 0.5f - FullWallInstep);
-        var centreTop = new Vector2(0f, 0.5f - FullWallInstep - ThinDoorThickness);
-        var centreBottom = new Vector2(0f, 0.5f - FullWallInstep);
 
         for (var i = 0; i < SharedNavMapSystem.Directions; i++)
         {
             var dirMask = 1 << i;
+
             if ((tileData & dirMask) == 0)
                 continue;
 
             var tilePosition = new Vector2(tile.X + 0.5f, -tile.Y - 0.5f);
             var angle = -((AtmosDirection)dirMask).ToAngle();
-            TileRects.Add((angle.RotateVec(leftTop) + tilePosition, angle.RotateVec(rightBottom) + tilePosition));
-            TileLines.Add((angle.RotateVec(centreTop) + tilePosition, angle.RotateVec(centreBottom) + tilePosition));
+
+            var centerTop = angle.RotateVec(
+                new Vector2(0f, 0.5f - FullWallInstep - ThinDoorThickness)) + tilePosition;
+
+            var centerBottom = angle.RotateVec(
+                new Vector2(0f, 0.5f - FullWallInstep)) + tilePosition;
+
+            TileRects.Add((
+                angle.RotateVec(leftTop) + tilePosition,
+                angle.RotateVec(rightBottom) + tilePosition));
+
+            TileLines.Add((centerTop, centerBottom));
         }
     }
 
