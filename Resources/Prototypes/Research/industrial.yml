@@ -172,6 +172,7 @@
     GyroscopeFloorMachineCircuitboard: 2 # Persistence
     MiniGravityGeneratorCircuitboard: 1
     StationAnchorCircuitboard: 1
+    ComputerIFFCircuitboard: 1 # Persistence
 
 - type: technology
   id: AdvancedAtmospherics
