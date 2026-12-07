@@ -88,6 +88,18 @@
     Plastic: 800
     Glass: 400
 
+#Persistence 14 door remotes
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DoorRemoteCustom
+  result: DoorRemoteCustom
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+    Glass: 400
+
 - type: latheRecipe
   parent: BaseToolRecipe
   id: Wrench

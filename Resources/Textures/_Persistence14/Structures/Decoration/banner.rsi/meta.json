@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "banner_sl, banner_nexus, and banner_aegis sprited and banner_wd edited by JetBalrog (Discord/Github) | banner_foe edited Holy Luna Lux | banner_preg edited by TylerBack (Discord)",
+  "copyright": "banner_sl and banner_aegis sprited; banner_wd and banner_nexus edited by JetBalrog (Discord/Github) | banner_foe and banner_hive edited Holy Luna Lux | banner_preg edited by TylerBack (Discord)",
   "size": {
     "x": 32,
     "y": 32
@@ -24,6 +24,9 @@
     },
 	{
 	  "name": "banner_aegis"
+	},
+	{
+	  "name": "banner_hive"
 	}
   ]
 }
