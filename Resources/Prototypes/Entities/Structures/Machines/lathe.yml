@@ -138,6 +138,7 @@
     - ToolsStatic
     - PartsStatic
     - AtmosStatic
+    - FlasksStatic
     - CablesStatic
     - PaperworkStatic
     - TowelsStatic

@@ -26,14 +26,6 @@
   - AccessConfigurator
   - GridConfigurator
   - DoorRemoteCustom # Persistence: add door remote
-  - DrinkVacuumFlask # Persistence: add flasks
-  - DrinkLithiumFlask # Persistence: add flasks
-  - DrinkFlaskBar # Persistence: add flasks
-  - DrinkFlask # Persistence: add flasks
-  - DrinkHosFlask # Persistence: add flasks
-  - DrinkDetFlask # Persistence: add flasks
-  - DrinkShinyFlask # Persistence: add flasks
-  - DrinkFlaskOld # Persistence: add flasks
   - ToolboxMechanical
   - VoiceSensorCopper
   - SignallerCopper
@@ -58,6 +50,19 @@
   - EmergencyFunnyOxygenTank
 # Persistence: make emergency eva suit craftable
   - EmergencyEVAsuit
+
+# Persistence: add flasks
+- type: latheRecipePack
+  id: FlasksStatic
+  recipes:
+  - DrinkVacuumFlask
+  - DrinkLithiumFlask
+  - DrinkFlaskBar
+  - DrinkFlask
+  - DrinkHosFlask
+  - DrinkDetFlask
+  - DrinkShinyFlask
+  - DrinkFlaskOld
 
 - type: latheRecipePack
   id: ElectronicsStatic
