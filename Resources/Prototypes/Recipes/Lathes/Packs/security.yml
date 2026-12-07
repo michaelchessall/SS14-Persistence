@@ -166,6 +166,7 @@
   recipes:
   - Truncheon
   - WeaponAdvancedLaser
+  - WeaponAntiqueLaser
   - WeaponLaserCannon
   - WeaponLaserCarbine
   - WeaponXrayCannon

@@ -79,16 +79,6 @@
 #  group: market
 
 - type: cargoProduct
-  id: RDLockerSTS
-  icon:
-    sprite: Clothing/Head/Hardsuits/rd.rsi
-    state: icon
-  product: LockerResearchDirectorFilledHardsuitNoTP
-  cost: 10000
-  category: cargoproduct-category-name-science
-  group: sciencemarket2
-
-- type: cargoProduct
   id: HydroponicsSeedsExoticSTS
   icon:
     sprite: Objects/Specific/Hydroponics/banana.rsi
