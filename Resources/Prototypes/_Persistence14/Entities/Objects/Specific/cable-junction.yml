@@ -37,6 +37,7 @@
   suffix: LV
   components:
   - type: Sprite
+    drawdepth: ThinWire
     layers:
     - sprite: Structures/Power/Cables/lv_cable.rsi
       color: Green
@@ -71,6 +72,7 @@
   suffix: MV
   components:
   - type: Sprite
+    drawdepth: ThinWire
     layers:
     - sprite: Structures/Power/Cables/mv_cable.rsi
       color: Yellow
@@ -114,6 +116,7 @@
   suffix: HV
   components:
   - type: Sprite
+    drawdepth: ThickWire
     layers:
     - sprite: Structures/Power/Cables/hv_cable.rsi
       state: hvcable_0

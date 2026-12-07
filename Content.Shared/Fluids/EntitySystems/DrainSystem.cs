@@ -175,7 +175,8 @@ public sealed partial class DrainSystem : EntitySystem
             }
 
             // Remove a bit from the buffer.
-            _solutionContainerSystem.SplitSolution(drain.Solution.Value, drain.UnitsDestroyedPerSecond * drain.DrainInterval.TotalSeconds);
+            if (drain.UnitsDestroyedPerSecond > 0f) // Don't bother if value is zero...
+                _solutionContainerSystem.SplitSolution(drain.Solution.Value, drain.UnitsDestroyedPerSecond * drain.DrainInterval.TotalSeconds);
 
             // This will ensure that UnitsPerSecond is per second...
             var amount = drain.UnitsPerSecond * drain.DrainInterval.TotalSeconds;
@@ -201,7 +202,7 @@ public sealed partial class DrainSystem : EntitySystem
                     // but queuedelete should be pretty safe.
                     if (!_solutionContainerSystem.ResolveSolution(puddle.Owner, puddle.Comp.SolutionName, ref puddle.Comp.Solution, out var puddleSolution))
                     {
-                        PredictedQueueDel(puddle);
+                        QueueDel(puddle);
                         continue;
                     }
 
@@ -215,7 +216,7 @@ public sealed partial class DrainSystem : EntitySystem
                     drainSolution.AddSolution(transferSolution, ProtoMan);
 
                     if (puddleSolution.Volume <= 0)
-                        PredictedQueueDel(puddle);
+                        QueueDel(puddle);
                 }
             }
 
@@ -244,7 +245,7 @@ public sealed partial class DrainSystem : EntitySystem
             return;
         }
 
-        if (drainSolution.AvailableVolume > 0)
+        if (drainSolution.Volume <= 0)
         {
             _popup.PopupEntity(Loc.GetString("drain-component-unclog-notapplicable", ("object", args.Target.Value)), args.Target.Value, args.User);
             return;

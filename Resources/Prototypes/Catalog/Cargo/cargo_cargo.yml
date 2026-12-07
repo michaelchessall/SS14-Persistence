@@ -59,14 +59,14 @@
   group: market
 
 - type: cargoProduct
-  id: QuartermasterLocker
+  id: PersonalCryopodCircuitboard
   icon:
-    sprite: Clothing/Head/Hats/beret_qm.rsi
-    state: icon
-  product: LockerQuarterMasterFilledNoDigi
-  cost: 7500
+    sprite: Objects/Misc/module.rsi
+    state: engineering
+  product: PersonalCryoMachineCircuitboard
+  cost: 5000
   category: cargoproduct-category-name-cargo
-  group: market2
+  group: market
 
 - type: cargoProduct
   id: SalvageLocker
@@ -77,7 +77,6 @@
   cost: 5000
   category: cargoproduct-category-name-cargo
   group: market
-
 
 - type: cargoProduct
   id: CargoMailCart

@@ -97,6 +97,7 @@
   - PushHorn
   - PlushieSoundActivator # _Persistence14 content
   - CassetteTapeLong # _Persistence14 content: Extended Cassettes research
+  - ClothingBeltSheathFilled
 
 - type: latheRecipePack
   id: ServiceBoards
