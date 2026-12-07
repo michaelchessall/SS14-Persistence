@@ -22,7 +22,7 @@
   id: VestArmor
   name: Web Vest
   description: "A synthetic armor vest."
-  price: 15000
+  price: 12000
   product: ClothingOuterVestWeb
   icon:
     sprite: Clothing/OuterClothing/Vests/webvest.rsi
@@ -32,7 +32,7 @@
   id: VestArmorElite
   name: Web Vest
   description: "A synthetic armor vest. This one has added webbing and ballistic plates."
-  price: 20000
+  price: 16000
   product: ClothingOuterVestWebElite
   icon:
     sprite: Clothing/OuterClothing/Vests/elitevest.rsi
@@ -254,7 +254,7 @@
   id: Hushpup
   name: Hushpup
   description: "A powerful silenced shotgun with a low magazine capacity. Uses .50 shotgun ammo."
-  price: 15000
+  price: 12000
   product: BriefcaseWeaponHushpupFilled
   icon:
     sprite: Objects/Weapons/Guns/Shotguns/hushpup.rsi
@@ -277,7 +277,7 @@
   id: StealthBox
   name: Stealth Box
   description: "A box outfitted with stealth technology. Sneak around unnoticed, but don't move too fast or you'll be revealed!"
-  price: 30000
+  price: 10000
   product: StealthBox
   icon:
     sprite: Structures/Storage/closet.rsi
@@ -340,6 +340,6 @@
   description: An advanced version of the teleporter chip with significantly extended range.
   price: 7500
   product: TeleporterChipBlankAdvanced
-  icon: 
+  icon:
     sprite: Objects/Misc/teleporter_chips.rsi
     state: icon
