@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "license": "TODO: confirm license for tape_stripes",
+    "copyright": "tape_stripes: supplied by the server owner, author and license still to be filled in.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "tape_stripes"
+        }
+    ]
+}

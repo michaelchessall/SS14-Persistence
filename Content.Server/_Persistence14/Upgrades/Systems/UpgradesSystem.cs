@@ -21,6 +21,8 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Piping.Unary.Components;
 using Content.Shared.Damage;
 using Content.Shared.Database;
+using Content.Shared.DeltaV.TapeRecorder.Components;
+using Content.Shared.DeltaV.TapeRecorder.Systems;
 using Content.Shared.Examine;
 using Content.Shared.Kitchen.Components;
 using Content.Shared.Lathe;
@@ -66,6 +68,8 @@ public sealed partial class UpgradesSystem : SharedUpgradesSystem
     [Dependency] private EntityQuery<RadiationCollectorComponent> _radiationCollectorQuery = default!;
     [Dependency] private EntityQuery<ToolComponent> _toolQuery = default!;
     [Dependency] private EntityQuery<TeleporterChipComponent> _chipQuery = default!;
+    [Dependency] private EntityQuery<TapeCassetteComponent> _tapeCassetteQuery = default!;
+    [Dependency] private SharedTapeRecorderSystem _tapeRecorder = default!;
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
     [Dependency] private RadarConsoleSystem _radar = default!;
@@ -273,6 +277,10 @@ public sealed partial class UpgradesSystem : SharedUpgradesSystem
                 {
                     ApplyTeleporterRangeUpgrade(uid, upgradeProto);
                 }
+                if (upgradeProto.UpgradeType == UpgradeType.TapeCapacity)
+                {
+                    ApplyTapeCapacityUpgrade(uid, upgradeProto);
+                }
                 if (comp.Upgrades.ContainsKey(upgrade))
                 {
                     comp.Upgrades[upgrade] = appliedTimes + 1;
@@ -404,6 +412,13 @@ public sealed partial class UpgradesSystem : SharedUpgradesSystem
     {
         if (!_radarQuery.TryComp(uid, out var radarComp)) return;
         _radar.SetRange(uid, radarComp.MaxRange + upgradeProto.UpgradeValues[0], radarComp);
+    }
+
+    private void ApplyTapeCapacityUpgrade(EntityUid uid, UpgradePrototype upgradeProto)
+    {
+        // UpgradeValues[0] = seconds of recording time added per application.
+        if (!_tapeCassetteQuery.TryComp(uid, out var tapeComp)) return;
+        _tapeRecorder.AddMaxCapacity((uid, tapeComp), TimeSpan.FromSeconds(upgradeProto.UpgradeValues[0]));
     }
 
     private void ApplyTeleporterRangeUpgrade(EntityUid uid, UpgradePrototype upgradeProto)

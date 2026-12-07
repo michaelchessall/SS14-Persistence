@@ -1,0 +1,21 @@
+# Cassette tape upgrades. upgradeValues[0] is the number of seconds of recording time added per application.
+# To make cassettes accept another pattern, add an upgrade here and list it under the tape's Upgradeable component.
+- type: upgrade
+  id: TapeCapacityGreen
+  name: Tape Capacity Increase
+  description: "Adds 1 minute of recording time to a cassette tape."
+  targetModule: Green
+  maxApplications: 2
+  upgradeValues:
+    - 60
+  upgradeType: TapeCapacity
+
+- type: upgrade
+  id: TapeCapacityZenith
+  name: Tape Capacity Increase
+  description: "Adds 1 minute of recording time to a cassette tape."
+  targetModule: Zenith
+  maxApplications: 2
+  upgradeValues:
+    - 60
+  upgradeType: TapeCapacity

@@ -46,4 +46,5 @@ public enum UpgradeType
     RadiationCollectorPower,
     Armor,
     TeleporterRange,
+    TapeCapacity,
 }
