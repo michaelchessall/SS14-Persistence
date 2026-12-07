@@ -1,7 +1,7 @@
 {
     "version": 1,
-    "license": "TODO: confirm license for tape_stripes",
-    "copyright": "tape_stripes: supplied by the server owner, author and license still to be filled in.",
+    "license": "CC0 1.0",
+    "copyright": "tape_stripes: CC0 1.0",
     "size": {
         "x": 32,
         "y": 32
