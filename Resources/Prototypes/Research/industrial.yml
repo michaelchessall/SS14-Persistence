@@ -275,6 +275,7 @@
     ClothingOuterArmorCaptainCarapace: 1
     ClothingOuterCoatHoSTrench: 1
     BoxFolderQmClipboard: 1
+    JetpackCaptain: 1
 
 - type: technology
   id: LuxuryEVA

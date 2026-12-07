@@ -254,6 +254,18 @@
   unlockUses: 1
 
 - type: latheRecipe
+  id: JetpackCaptain
+  result: JetpackCaptain
+  completetime: 2
+  materials:
+    Steel: 1500
+    Plasteel: 1000
+    Gold: 500
+    Plasma: 500
+    Titanium: 500
+  unlockUses: 1
+
+- type: latheRecipe
   id: BoxFolderQmClipboard
   result: BoxFolderQmClipboard
   completetime: 2
