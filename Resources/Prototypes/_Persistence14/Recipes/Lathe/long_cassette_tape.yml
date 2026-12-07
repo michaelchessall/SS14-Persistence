@@ -1,0 +1,9 @@
+# _Persistence14 content: unlocked by the Extended Cassettes research (see _Persistence14/Research/civilian.yml).
+# Costs twice the normal cassette tape, for three times the recording time.
+- type: latheRecipe
+  id: CassetteTapeLong
+  result: CassetteTapeLong
+  completetime: 4
+  materials:
+    Steel: 100
+    Plastic: 300
