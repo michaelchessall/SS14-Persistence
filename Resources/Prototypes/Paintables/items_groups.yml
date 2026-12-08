@@ -115,3 +115,19 @@
     overearsecurity: ClothingHeadsetAltSecurity
     overearsyndicate: ClothingHeadsetAltSyndicate
     overearwizard: ClothingHeadsetAltWizard
+
+- type: paintableGroup
+  id: DoorRemotes
+  time: 1.2
+  cost: 1
+  defaultStyle: Custom
+  styles:
+    Custom: DoorRemoteCustom
+    Command: DoorRemoteCommand
+    Security: DoorRemoteSecurity
+    Armory: DoorRemoteArmory
+    Service: DoorRemoteService
+    Research: DoorRemoteResearch
+    Engineering: DoorRemoteEngineering
+    Medical: DoorRemoteMedical
+    Cargo: DoorRemoteCargo
