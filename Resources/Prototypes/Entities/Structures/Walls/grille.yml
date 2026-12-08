@@ -82,7 +82,7 @@
   - type: AnimationPlayer
   - type: TrayScanReveal
   - type: Damageable
-    damageModifierSet: RodMetalMod
+    damageModifierSet: SteelMod
   - type: Destructible
     thresholds:
     - trigger:
@@ -189,7 +189,7 @@
     tags:
     - ForceNoFixRotations
   - type: Damageable
-    damageModifierSet: RodMetalMod
+    damageModifierSet: SteelMod
   - type: Destructible
     thresholds:
     - trigger:

@@ -1,7 +1,7 @@
 - type: entity
   id: PhoronGlassWindow
   name: phoron glass window
-  parent: [BaseDeltaPressurePlasma, BaseWindowStructure, BaseRCDResistant]
+  parent: [BaseDeltaPressurePhoronGlass, BaseWindowStructure, BaseRCDResistant]
   components:
   - type: Sprite
     drawdepth: WallTops
@@ -48,7 +48,7 @@
 - type: entity
   id: ReinforcedPhoronGlassWindow
   name: reinforced phoron glass window
-  parent: [BaseDeltaPressurePlasma, BaseWindowStructure, BaseRCDResistant]
+  parent: [BaseDeltaPressureReinforcedPhoronGlass, BaseWindowStructure, BaseRCDResistant]
   components:
   - type: Sprite
     drawdepth: WallTops
@@ -92,7 +92,7 @@
 
 - type: entity
   id: PhoronGlassWindowDirectional
-  parent: [BaseDeltaPressurePlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant]
+  parent: [BaseDeltaPressurePhoronGlass, BaseWindowStructureDirectional, BaseRCDResistant]
   name: directional phoron glass window
   description: Don't smudge up the glass down there.
   placement:
@@ -139,7 +139,7 @@
 
 - type: entity
   id: ReinforcedPhoronGlassWindowDirectional
-  parent: [BaseDeltaPressureReinforcedPlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant]
+  parent: [BaseDeltaPressureReinforcedPhoronGlass, BaseWindowStructureDirectional, BaseRCDResistant]
   name: directional reinforced phoron glass window
   description: Don't smudge up the glass down there.
   placement:
@@ -164,7 +164,7 @@
     damageOverlay:
       sprite: Structures/Windows/cracks_directional.rsi
   - type: Damageable
-    damageModifierSet: RGlass
+    damageModifierSet: GlassReinforcedPlasmaMod
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible

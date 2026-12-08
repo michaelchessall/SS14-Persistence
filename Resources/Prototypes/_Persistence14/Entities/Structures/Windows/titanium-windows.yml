@@ -33,6 +33,8 @@
           PartRodTitanium:
             min: 1
             max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
   - type: ExaminableDamage # persi - damage visuals
     messages: WindowMessages
   - type: Construction
