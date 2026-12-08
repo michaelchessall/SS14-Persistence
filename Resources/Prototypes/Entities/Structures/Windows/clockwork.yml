@@ -62,6 +62,9 @@
   - type: Icon
     sprite: Structures/Windows/clockwork_diagonal.rsi
     state: state0
+  - type: Construction
+    graph: WindowDirectional
+    node: windowClockworkDirectional
   - type: Fixtures
     fixtures:
       fix1:

@@ -38,6 +38,11 @@
     damageDivisor: 4
   - type: StaticPrice
     price: 100
+  - type: Construction
+    graph: Window
+    node: miningWindow
+  - type: StructureLeak # Persistence
+    messages: StructureLeakMessages
 
 - type: entity
   parent: MiningWindow
@@ -84,3 +89,6 @@
   - type: DamageVisuals
     damageOverlay:
       sprite: Structures/Windows/cracks_diagonal.rsi
+  - type: Construction
+    graph: WindowDiagonal
+    node: miningWindowDiagonal
