@@ -10,6 +10,7 @@ food-sequence-content-snake = snake
 food-sequence-content-xeno = xeno
 food-sequence-content-rouny = rouny
 food-sequence-content-tomato = tomato
+food-sequence-content-shalz = shalz
 food-sequence-content-salami = salami
 food-sequence-content-slime = slime
 food-sequence-content-clown = clown
