@@ -52,13 +52,8 @@
     - Door
     - Firelock
   - type: IconSmooth
-    # Classic: Restored smoothing group.
     key: windows
-    states:
-    - !type:CornerSpriteSmoothing
-      # Classic: Windows don't smooth with walls.
-      mask: [ windows, grilles, marble, doors ]
-      base: ptwindow
+    base: ptwindow
 
 - type: entity
   id: PlastitaniumWindowSquareBase
@@ -141,8 +136,8 @@
   components:
   - type: Sprite
     drawdepth: WallTops
-    # Classic: Respritening renamed.
     sprite: Structures/Windows/plastitanium_window_diagonal.rsi
+    state: state0
   - type: Tag
     tags:
     - Diagonal
@@ -152,13 +147,9 @@
     sprite: Structures/Windows/plastitanium_window_diagonal.rsi
     state: state0
   - type: IconSmooth
-    # Classic: Restored smoothing group.
+    mode: Diagonal
     key: windows
-    states:
-    - !type:DiagonalSpriteSmoothing
-      # Classic: Windows don't smooth with walls.
-      mask: [ windows, grilles, marble, doors ]
-      base: state
+    base: state
   - type: Fixtures
     fixtures:
       fix1:

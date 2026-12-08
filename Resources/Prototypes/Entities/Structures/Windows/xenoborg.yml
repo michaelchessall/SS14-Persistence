@@ -12,10 +12,5 @@
     sprite: Structures/Windows/xenoborg.rsi
     state: full
   - type: IconSmooth
-    # Classic: Restored smoothing group.
     key: windows
-    states:
-    - !type:CornerSpriteSmoothing
-      # Classic: Windows don't smooth with walls.
-      mask: [ windows, grilles, marble, doors ]
-      base: xenoborg
+    base: xenoborg

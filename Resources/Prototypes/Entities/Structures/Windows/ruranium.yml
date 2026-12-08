@@ -30,13 +30,7 @@
             min: 1
             max: 2
   - type: IconSmooth
-    # Classic: Removed.
-    #    key: windows-uranium-reinf
-    states:
-    - !type:CornerSpriteSmoothing
-      # Classic: Windows don't smooth with walls.
-      mask: [ windows, grilles, marble, doors ]
-      base: ruwindow
+    base: ruwindow
   - type: Construction
     graph: Window
     node: reinforcedUraniumWindow
@@ -110,20 +104,16 @@
   components:
   - type: Sprite
     drawdepth: WallTops
-    # Classic: Respritening renamed.
     sprite: Structures/Windows/reinforced_uranium_diagonal.rsi
+    state: state0
   - type: Tag
     tags:
     - Diagonal
     - Window
   - type: IconSmooth
-    # Classic: Restored smoothing group.
+    mode: Diagonal
     key: windows
-    states:
-    - !type:DiagonalSpriteSmoothing
-      # Classic: Windows don't smooth with walls.
-      mask: [ windows, grilles, marble, doors ]
-      base: state
+    base: state
   - type: Icon
     # Classic: Respritening renamed.
     sprite: Structures/Windows/reinforced_uranium_diagonal.rsi

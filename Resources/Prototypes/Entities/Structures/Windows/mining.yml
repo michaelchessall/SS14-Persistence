@@ -33,10 +33,7 @@
             min: 1
             max: 2
   - type: IconSmooth
-    states:
-    - !type:CornerSpriteSmoothing
-      mask: [ windows ]
-      base: mwindow
+    base: mwindow
   - type: DamageVisuals
     damageDivisor: 4
   - type: StaticPrice
@@ -60,11 +57,9 @@
     - Diagonal
     - Window
   - type: IconSmooth
+    mode: Diagonal
     key: windows
-    states:
-    - !type:DiagonalSpriteSmoothing
-      mask: [ windows ]
-      base: state
+    base: state
   - type: Icon
     sprite: Structures/Windows/mining_diagonal.rsi
     state: state0

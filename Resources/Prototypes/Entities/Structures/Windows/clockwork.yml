@@ -31,10 +31,7 @@
             min: 1
             max: 2
   - type: IconSmooth
-    states:
-    - !type:CornerSpriteSmoothing
-      mask: [ windows ]
-      base: cwindow
+    base: cwindow
   - type: Construction
     graph: Window
     node: clockworkWindow
@@ -59,11 +56,9 @@
     - Diagonal
     - Window
   - type: IconSmooth
+    mode: Diagonal
     key: windows
-    states:
-    - !type:DiagonalSpriteSmoothing
-      mask: [ windows ]
-      base: state
+    base: state
   - type: Icon
     sprite: Structures/Windows/clockwork_diagonal.rsi
     state: state0
