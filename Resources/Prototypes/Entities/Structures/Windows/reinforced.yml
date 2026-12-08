@@ -1,20 +1,20 @@
 - type: entity
+  parent: [BaseDeltaPressureReinforcedGlass, BaseWindowStructure, StructureHealthBarrierStrong]
   id: ReinforcedWindow
   name: reinforced window
-  parent: [BaseDeltaPressureReinforcedGlass, Window]
   components:
   - type: Sprite
-    drawdepth: WallTops
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/reinforced_window.rsi
   - type: Icon
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/reinforced_window.rsi
+    state: full
   - type: Repairable
     fuelCost: 10
     doAfterDelay: 2
   - type: Damageable
-    damageModifierSet: RGlass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: GlassReinforcedMod
   - type: RCDDeconstructable
     cost: 6
     delay: 6
@@ -23,16 +23,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150 #excess damage (nuke?). avoid computational cost of spawning entities.
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 75
+        damage: 120
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -42,10 +33,14 @@
           ShardGlassReinforced:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: IconSmooth
-    base: rwindow
+    # Classic: Removed.
+    #    key: windows-reinf
+    states:
+    - !type:CornerSpriteSmoothing
+      # Classic: Windows don't smooth with walls.
+      mask: [ windows, grilles, marble, doors ]
+      base: rwindow
   - type: Construction
     graph: Window
     node: reinforcedWindow
@@ -56,18 +51,11 @@
     trackAllDamage: true
     damageOverlay:
       sprite: Structures/Windows/cracks.rsi
-  - type: StructureLeak # Persistence
-    messages: StructureLeakMessages
 
 - type: entity
+  parent: [BaseDeltaPressureReinforcedGlassQuarter, BaseWindowStructureDirectional, StructureHealthBarrier]
   id: WindowReinforcedDirectional
-  parent: [BaseDeltaPressureReinforcedGlassQuarter, WindowDirectional]
   name: directional reinforced window
-  description: Don't smudge up the glass down there.
-  placement:
-    mode: SnapgridCenter
-    snap:
-    - Window
   components:
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
@@ -86,7 +74,7 @@
     damageOverlay:
       sprite: Structures/Windows/cracks_directional.rsi
   - type: Damageable
-    damageModifierSet: RGlass
+    damageModifierSet: GlassReinforcedMod
   - type: RCDDeconstructable
     cost: 4
     delay: 4
@@ -95,16 +83,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 75
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 37
+        damage: 80
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -114,8 +93,6 @@
           ShardGlassReinforced:
             min: 1
             max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: StaticPrice
     price: 22.5
 
@@ -130,17 +107,22 @@
   components:
   - type: Sprite
     drawdepth: WallTops
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/reinforced_window_diagonal.rsi
-    state: state0
   - type: Tag
     tags:
     - Diagonal
     - Window
   - type: IconSmooth
-    mode: Diagonal
+    # Classic: Restored smoothing group.
     key: windows
-    base: state
+    states:
+    - !type:DiagonalSpriteSmoothing
+      # Classic: Windows don't smooth with walls.
+      mask: [ windows, grilles, marble, doors ]
+      base: state
   - type: Icon
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/reinforced_window_diagonal.rsi
     state: state0
   - type: Fixtures
@@ -148,10 +130,10 @@
       fix1:
         shape:
           !type:PolygonShape
-            vertices:
-            - "-0.5,-0.5"
-            - "0.5,0.5"
-            - "0.5,-0.5"
+          vertices:
+          - "-0.5,-0.5"
+          - "0.5,0.5"
+          - "0.5,-0.5"
         mask:
         - FullTileMask
         layer:
@@ -163,7 +145,7 @@
     - East
   - type: DamageVisuals
     damageOverlay:
-      sprite: Structures/Windows/cracks_diagonal.rsi
+      sprite: Structures/Windows/cracks-diagonal.rsi
   - type: Construction
     graph: WindowDiagonal
     node: reinforcedWindowDiagonal

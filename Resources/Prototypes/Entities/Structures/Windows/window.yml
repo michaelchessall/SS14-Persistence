@@ -1,5 +1,6 @@
 - type: entity
-  id: Window
+  abstract: true
+  id: BaseWindowStructure
   parent: [BaseDeltaPressureGlass, BaseStructure]
   name: window
   description: Don't smudge up the glass down there.
@@ -48,31 +49,6 @@
     cost: 6
     delay: 4
     fx: EffectRCDDeconstruct4
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 150 #excess damage (nuke?). avoid computational cost of spawning entities.
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 50
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-      - !type:SpawnEntitiesBehavior
-        spawn:
-          ShardGlass:
-            min: 1
-            max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: Airtight
   - type: IconSmooth
     key: windows
@@ -101,6 +77,32 @@
     messages: StructureLeakMessages
 
 - type: entity
+  parent: [ BaseWindowStructure, StructureHealthBarrier ]
+  id: Window
+  components:
+  - type: Sprite
+    sprite: Structures/Windows/window.rsi
+  - type: Icon
+    sprite: Structures/Windows/window.rsi
+    state: full
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Destructible
+    thresholds:
+    - trigger: &DamageBarrierNormal
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+
+- type: entity
   parent: Window
   id: TintedWindow
   name: tinted window
@@ -122,16 +124,21 @@
     messages: StructureLeakMessages
 
 - type: entity
-  id: WindowRCDResistant
-  parent: Window
   abstract: true
+  id: BaseRCDResistant
   components:
   - type: RCDDeconstructable
     deconstructable: false
 
 - type: entity
-  id: WindowDirectional
+  abstract: true
+  parent: [Window, BaseRCDResistant]
+  id: WindowRCDResistant
+
+- type: entity
+  abstract: true
   parent: [BaseDeltaPressureGlassQuarter, BaseStructure]
+  id: BaseWindowStructureDirectional
   name: directional window
   description: Don't smudge up the glass down there.
   placement:
@@ -149,13 +156,6 @@
     soundGroups:
       Brute:
         collection: GlassSmack
-  - type: Sprite
-    drawdepth: Mobs
-    sprite: Structures/Windows/directional.rsi
-    state: window
-  - type: Icon
-    sprite: Structures/Windows/directional.rsi
-    state: window
   - type: InteractionPopup
     interactSuccessString: comp-window-knock
     messagePerceivedByOthers: comp-window-knock
@@ -174,10 +174,6 @@
         layer:
         - GlassLayer
   - type: Repairable
-  - type: Damageable
-    damageModifierSet: Glass
-  - type: Injurable
-    damageContainer: StructuralInorganic
   - type: ExaminableDamage
     messages: WindowMessages
   - type: RCDDeconstructable
@@ -224,6 +220,34 @@
       sprite: Structures/Windows/cracks_directional.rsi
   - type: StaticPrice
     price: 15
+
+- type: entity
+  parent: [ BaseWindowStructureDirectional, StructureHealthBarrierWeak ]
+  id: WindowDirectional
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: Structures/Windows/directional.rsi
+    state: window
+  - type: Icon
+    sprite: Structures/Windows/directional.rsi
+    state: window
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 1
 
 - type: entity
   id: WindowDirectionalRCDResistant

@@ -1,31 +1,22 @@
 - type: entity
   id: PlasmaWindow
   name: plasma window
-  parent: [BaseDeltaPressurePlasma, WindowRCDResistant]
+  parent: [BaseDeltaPressurePlasma, BaseWindowStructure, BaseRCDResistant, StructureHealthBarrier]
   components:
   - type: Sprite
-    drawdepth: WallTops
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plasma_window.rsi
   - type: Icon
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plasma_window.rsi
+    state: full
   - type: Damageable
-    damageModifierSet: Glass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: GlassPlasmaMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 75
+        damage: 80
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -35,10 +26,14 @@
           ShardGlassPlasma:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: IconSmooth
-    base: pwindow
+    # Classic: Removed.
+    #    key: windows-plasma
+    states:
+    - !type:CornerSpriteSmoothing
+      # Classic: Windows don't smooth with walls.
+      mask: [ windows, grilles, marble, doors ]
+      base: pwindow
   - type: Construction
     graph: Window
     node: plasmaWindow
@@ -56,13 +51,9 @@
 
 - type: entity
   id: PlasmaWindowDirectional
-  parent: [BaseDeltaPressurePlasmaQuarter, WindowDirectionalRCDResistant]
+  parent: [BaseDeltaPressurePlasmaQuarter, BaseWindowStructureDirectional, BaseRCDResistant, StructureHealthBarrierWeak]
   name: directional plasma window
   description: Don't smudge up the glass down there.
-  placement:
-    mode: SnapgridCenter
-    snap:
-    - Window
   components:
   - type: Sprite
     sprite: Structures/Windows/directional.rsi
@@ -80,20 +71,13 @@
     trackAllDamage: true
     damageOverlay:
       sprite: Structures/Windows/cracks_directional.rsi
+  - type: Damageable
+    damageModifierSet: GlassPlasmaMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 75
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 37
+        damage: 30
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -103,8 +87,6 @@
           ShardGlassPlasma:
             min: 1
             max: 1
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: StaticPrice
     price: 50
   - type: RadiationBlocker
@@ -123,17 +105,22 @@
   components:
   - type: Sprite
     drawdepth: WallTops
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plasma_diagonal.rsi
-    state: state0
   - type: Tag
     tags:
     - Diagonal
     - Window
   - type: IconSmooth
-    mode: Diagonal
+    # Classic: Restored smoothing group.
     key: windows
-    base: state
+    states:
+    - !type:DiagonalSpriteSmoothing
+      # Classic: Windows don't smooth with walls.
+      mask: [ windows, grilles, marble, doors ]
+      base: state
   - type: Icon
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plasma_diagonal.rsi
     state: state0
   - type: Fixtures
@@ -141,10 +128,10 @@
       fix1:
         shape:
           !type:PolygonShape
-            vertices:
-            - "-0.5,-0.5"
-            - "0.5,0.5"
-            - "0.5,-0.5"
+          vertices:
+          - "-0.5,-0.5"
+          - "0.5,0.5"
+          - "0.5,-0.5"
         mask:
         - FullTileMask
         layer:
@@ -156,7 +143,7 @@
     - East
   - type: DamageVisuals
     damageOverlay:
-      sprite: Structures/Windows/cracks_diagonal.rsi
+      sprite: Structures/Windows/cracks-diagonal.rsi
   - type: Construction
     graph: WindowDiagonal
     node: plasmaWindowDiagonal

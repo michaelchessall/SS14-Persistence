@@ -19,8 +19,8 @@
     arc: 360 # interact despite grilles
   - type: Tag
     tags:
-      - ForceFixRotations
-      - Window
+    - ForceFixRotations
+    - Window
   - type: Physics
     bodyType: Static
   - type: ExaminableDamage
@@ -45,6 +45,20 @@
         layer:
         - WallLayer
         density: 4000
+  - type: PlacementReplacement
+    key: walls
+  - type: StructureAlignerPylon
+    pylons:
+    - Door
+    - Firelock
+  - type: IconSmooth
+    # Classic: Restored smoothing group.
+    key: windows
+    states:
+    - !type:CornerSpriteSmoothing
+      # Classic: Windows don't smooth with walls.
+      mask: [ windows, grilles, marble, doors ]
+      base: ptwindow
 
 - type: entity
   id: PlastitaniumWindowSquareBase
@@ -54,13 +68,12 @@
   components:
   - type: Sprite
     drawdepth: WallTops
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plastitanium_window.rsi
   - type: Icon
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plastitanium_window.rsi
     state: full
-  - type: IconSmooth
-    key: windows
-    base: ptwindow
   - type: Airtight
   - type: Fixtures
     fixtures:
@@ -80,23 +93,21 @@
   components:
   - type: ExaminableDamage
     messages: null
+  - type: Tag
+    tags:
+    - ForceFixRotations
+    - Window
 
 - type: entity
+  parent: [ PlastitaniumWindowSquareBase, StructureHealthBarrierStrong ]
   id: PlastitaniumWindow
   name: plastitanium window
-  parent: PlastitaniumWindowSquareBase
   components:
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 500
+        damage: 120
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -109,8 +120,6 @@
           PartRodMetal:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: DamageVisuals
     thresholds: [5, 10, 20]
     damageDivisor: 20
@@ -121,9 +130,7 @@
     fuelCost: 15
     doAfterDelay: 3
   - type: Damageable
-    damageModifierSet: RGlass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: PlastitaniumMod
 
 - type: entity
   id: PlastitaniumWindowDiagonalBase
@@ -134,28 +141,33 @@
   components:
   - type: Sprite
     drawdepth: WallTops
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plastitanium_window_diagonal.rsi
-    state: state0
   - type: Tag
     tags:
     - Diagonal
     - Window
   - type: Icon
+    # Classic: Respritening renamed.
     sprite: Structures/Windows/plastitanium_window_diagonal.rsi
     state: state0
   - type: IconSmooth
-    mode: Diagonal
+    # Classic: Restored smoothing group.
     key: windows
-    base: state
+    states:
+    - !type:DiagonalSpriteSmoothing
+      # Classic: Windows don't smooth with walls.
+      mask: [ windows, grilles, marble, doors ]
+      base: state
   - type: Fixtures
     fixtures:
       fix1:
         shape:
           !type:PolygonShape
-            vertices:
-            - "-0.5,-0.5"
-            - "0.5,0.5"
-            - "0.5,-0.5"
+          vertices:
+          - "-0.5,-0.5"
+          - "0.5,0.5"
+          - "0.5,-0.5"
         mask:
         - FullTileMask
         layer:
@@ -175,24 +187,22 @@
   components:
   - type: ExaminableDamage
     messages: null
+  - type: Tag
+    tags:
+    - ForceFixRotations
+    - Window
 
 - type: entity
   id: PlastitaniumWindowDiagonal
   name: plastitanium window
-  parent: PlastitaniumWindowDiagonalBase
+  parent: [ PlastitaniumWindowDiagonalBase, StructureHealthBarrierStrong ]
   suffix: diagonal
   components:
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 500
+        damage: 120
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -205,18 +215,14 @@
           PartRodMetal:
             min: 1
             max: 2
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
   - type: DamageVisuals
     thresholds: [5, 10, 20]
     damageDivisor: 20
     trackAllDamage: true
     damageOverlay:
-      sprite: Structures/Windows/cracks_diagonal.rsi
+      sprite: Structures/Windows/cracks-diagonal.rsi
   - type: Repairable
     fuelCost: 15
     doAfterDelay: 3
   - type: Damageable
-    damageModifierSet: RGlass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: PlastitaniumMod
