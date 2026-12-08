@@ -418,4 +418,15 @@ Entries:
   id: 52
   time: '2026-12-05T23:45:58.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1075
+- author: Cluckers1
+  changes:
+  - message: Added syndie commander hardsuit to the market.
+    type: Add
+  - message: Removed no slips from market.
+    type: Remove
+  - message: Revamped a lot of market pricings and item tiers.
+    type: Tweak
+  id: 53
+  time: '2026-12-08T15:03:46.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
 Order: 0
