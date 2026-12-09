@@ -59,6 +59,16 @@
   group: market
 
 - type: cargoProduct
+  id: PersonalCryopodCircuitboard
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: engineering
+  product: PersonalCryoMachineCircuitboard
+  cost: 5000
+  category: cargoproduct-category-name-cargo
+  group: market
+
+- type: cargoProduct
   id: SalvageLocker
   icon:
     sprite: Clothing/Head/Hardsuits/salvage.rsi
@@ -67,7 +77,6 @@
   cost: 5000
   category: cargoproduct-category-name-cargo
   group: market
-
 
 - type: cargoProduct
   id: CargoMailCart

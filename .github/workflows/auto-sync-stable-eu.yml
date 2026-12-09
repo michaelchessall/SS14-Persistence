@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     # To run 24 hours before EU publish. Scheduled at 15:00 UTC
-    - cron: '0 15 * * 2'
+    - cron: '0 10 * * 0,5'
+      timezone: 'America/Chicago'
 
 jobs:
   sync-eu:

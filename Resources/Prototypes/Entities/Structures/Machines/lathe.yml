@@ -138,6 +138,7 @@
     - ToolsStatic
     - PartsStatic
     - AtmosStatic
+    - FlasksStatic
     - CablesStatic
     - PaperworkStatic
     - TowelsStatic
@@ -298,6 +299,9 @@
     - CameraBoards
     - MechBoards
     - ShuttleBoards
+    # Persistence14 Start
+    - PersonalCryoPod
+    # Persistence14 End
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards
