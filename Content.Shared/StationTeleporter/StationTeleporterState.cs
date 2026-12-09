@@ -1,5 +1,5 @@
-using System.Numerics;
-using Content.Shared.Pinpointer;
+using System.Numerics; // Persistence
+using Content.Shared.Pinpointer; // Persistence
 using Content.Shared.StationTeleporter.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
@@ -32,10 +32,10 @@ public sealed class StationTeleporterStatus(
     bool powered,
     bool canConnect,
     bool canLocate,
-    Vector2? worldPosition = null,
-    Vector2? linkWorldPosition = null,
-    NetEntity? grid = null,
-    NetEntity? linkGrid = null)
+    Vector2? worldPosition = null, // Persistence
+    Vector2? linkWorldPosition = null, // Persistence
+    NetEntity? grid = null, // Persistence
+    NetEntity? linkGrid = null) // Persistence
 {
     public NetEntity TeleporterUid = teleporterUid;
     public NetCoordinates? Coordinates = coordinates;
@@ -46,28 +46,33 @@ public sealed class StationTeleporterStatus(
     public bool CanConnect = canConnect;
     public bool CanLocate = canLocate;
 
+    // Persistence
     /// <summary>
     /// Map position of this teleporter. Null when it is on a different map than the console, so it can't be shown.
     /// Sent explicitly because the client may not know the entity the coordinates are relative to (out of PVS range).
     /// </summary>
     public Vector2? WorldPosition = worldPosition;
 
+    // Persistence
     /// <summary>
     /// Map position of the teleporter this one is linked to. Null when not linked or on a different map than the console.
     /// </summary>
     public Vector2? LinkWorldPosition = linkWorldPosition;
 
+    // Persistence
     /// <summary>
     /// The grid this teleporter is on, if any.
     /// </summary>
     public NetEntity? Grid = grid;
 
+    // Persistence
     /// <summary>
     /// The grid the linked teleporter is on, if any.
     /// </summary>
     public NetEntity? LinkGrid = linkGrid;
 }
 
+// Persistence
 /// <summary>
 /// Sent by the server to the clients viewing a <see cref="StationTeleporterConsoleComponent"/> with a snapshot of the
 /// nav map of every other grid the console's teleporters are on. The client can't be expected to know those grids,
@@ -79,6 +84,7 @@ public sealed class StationTeleporterGridsMessage(List<StationTeleporterGridData
     public List<StationTeleporterGridData> Grids = grids;
 }
 
+// Persistence
 /// <summary>
 /// Everything needed to draw a grid's nav map without having the grid entity on the client.
 /// </summary>
@@ -109,6 +115,7 @@ public sealed class StationTeleporterGridData(
     public List<SharedNavMapSystem.NavMapBeacon> Beacons = beacons;
 }
 
+// Persistence
 /// <summary>
 /// A copy of one <c>NavMapChunk</c>: the chunk origin and its tile data.
 /// </summary>

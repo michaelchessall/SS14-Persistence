@@ -18,6 +18,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Robust.Shared.Prototypes;
 using Content.Shared._Persistence14.PersistentIdentifier;
+
 namespace Content.Shared.Teleportation.Systems;
 
 /// <summary>
@@ -38,14 +39,14 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private PersistentIdentifierSystem _pid = default!;
     [Dependency] private LinkedEntitySystem _link = default!;
-    [Dependency] private ISharedPlayerManager _playerManager = default!;
+    [Dependency] private ISharedPlayerManager _playerManager = default!; // Persistence
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
     private static readonly ProtoId<TagPrototype> ShowTraverseVerbTag = "AllowPortalTraversal";
     private static readonly ProtoId<TagPrototype> PreventCollisionTag = "PreventPortalCollision";
 
     private const int MaxRandomTeleportAttempts = 20;
-    private const float PortalTimeoutDuration = 1f;
+    private const float PortalTimeoutDuration = 1f; // Persistence
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -149,8 +150,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
                 var timeout = EnsureComp<PortalTimeoutComponent>(subject);
 
                 timeout.EnteredPortal = ent;
-                timeout.TimeRemaining = PortalTimeoutDuration;
-                timeout.HasExitedPortal = false;
+                timeout.TimeRemaining = PortalTimeoutDuration; // Persistence
+                timeout.HasExitedPortal = false; // Persistence
 
                 Dirty(subject, timeout);
             }
@@ -174,14 +175,14 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
-        if (!_netMan.IsServer)
+        if (!_netMan.IsServer) // Persistence
             return;
 
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
         {
-            timeout.HasExitedPortal = true;
+            timeout.HasExitedPortal = true; // Persistence
 
-            if (timeout.TimeRemaining <= 0f)
+            if (timeout.TimeRemaining <= 0f) // Persistence
                 RemCompDeferred<PortalTimeoutComponent>(subject);
         }
     }
@@ -266,8 +267,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
             return;
 
         // Additional sound specifically for the player being teleported.
-  
-        _audio.PlayPredicted(departureSound, ent, subject); //  todo: fix traveler sound here  i hate this and could not get it to work properly
+
+        _audio.PlayPredicted(departureSound, ent, subject); // Persistence todo: fix traveler sound here  i hate this and could not get it to work properly
         _audio.PlayPredicted(arrivalSound, subject, subject);
     }
 
@@ -301,6 +302,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
         EntityCoordinates target)
     {
     }
+
+    // Persistence
     public override void Update(float frameTime)
     {
         if (!_netMan.IsServer)

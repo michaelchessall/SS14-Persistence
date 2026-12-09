@@ -41,12 +41,14 @@ public sealed partial class StationTeleporterSystem : SharedStationTeleporterSys
         var portalQuery = EntityQueryEnumerator<StationTeleporterComponent>();
         while (portalQuery.MoveNext(out var uid, out var teleporter))
         {
+            // Persistence Start:
             // Links that loaded intact remember their partner again, which repairs saves where it was wiped.
             // Never clear LastLink here: a failed restore (e.g. no power yet) must be retryable later.
             if (Link.GetLink(uid, out var link))
                 teleporter.LastLink = link.Value;
             else
                 TryRestoreLink((uid, teleporter));
+            // Persistence End
 
             RefreshVisuals((uid, teleporter));
         }

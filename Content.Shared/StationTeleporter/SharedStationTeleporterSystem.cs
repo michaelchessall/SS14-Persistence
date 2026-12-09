@@ -13,8 +13,7 @@ using Content.Shared.Teleportation.Systems;
 using Content.Shared.Timing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Network;
-using Robust.Shared.Player;
+using Robust.Shared.Network; // Persistence
 
 namespace Content.Shared.StationTeleporter;
 
@@ -35,13 +34,15 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] protected PersistentIdentifierSystem Pid = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private INetManager _net = default!;
+
+    [Dependency] private INetManager _net = default!; // Persistence
 
 
     [Dependency] private EntityQuery<LabelComponent> _labelQuery = default!;
-    private bool _refreshingConsoles;
 
-    private static readonly float DefaultRange = new TeleporterChipComponent().MaxConnectDistance;
+    private bool _refreshingConsoles; // Persistence
+    private static readonly float DefaultRange = new TeleporterChipComponent().MaxConnectDistance; // Persistence
+
     public override void Initialize()
     {
         base.Initialize();
@@ -51,9 +52,11 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         SubscribeLocalEvent<StationTeleporterComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<StationTeleporterComponent, LinkedEntityChangedEvent>(OnLinkedChanged);
         SubscribeLocalEvent<StationTeleporterComponent, InteractUsingEvent>(OnInteractUsing);
-        SubscribeLocalEvent<TeleporterChipComponent, EntGotRemovedFromContainerMessage>(OnChipRemoved);
         SubscribeLocalEvent<TeleporterChipComponent, ExaminedEvent>(OnChipExamined);
     }
+
+    // Persistence
+    [SubscribeLocalEvent]
     private void OnChipRemoved(Entity<TeleporterChipComponent> chip, ref EntGotRemovedFromContainerMessage args)
     {
         if (!Pid.TryResolveId<StationTeleporterComponent>(chip.Comp.ConnectedTeleporter, out var teleporter))
@@ -87,6 +90,8 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
         RefreshAllConsoles();
     }
+
+    // Persistence
     protected void RefreshAllConsoles()
     {
         // Prevent recursive refreshes caused by Link.TryLink / Link.TryUnlink.
@@ -127,13 +132,14 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
         if (Link.GetLink(teleporter.Value, out var linkedTeleporter) && Pid.TryResolveId(linkedTeleporter.Value, out var linkedEnt))
         {
+            // Persistence
             // Clear both saved references BEFORE unlinking.
             // TryUnlink raises LinkedEntityChangedEvent immediately,
             // which can trigger automatic link restoration.
-            if (stationTeleporterComponent != null)
+            if (stationTeleporterComponent != null) // Persistence
                 stationTeleporterComponent.LastLink = PersistentIdentifierSystem.EmptyId;
 
-            if (TryComp<StationTeleporterComponent>(linkedEnt.Owner, out var linkedTeleporterComponent))
+            if (TryComp<StationTeleporterComponent>(linkedEnt.Owner, out var linkedTeleporterComponent)) // Persistence
                 linkedTeleporterComponent.LastLink = PersistentIdentifierSystem.EmptyId;
 
             Link.TryUnlink(teleporter.Value, linkedEnt.Owner);
@@ -146,8 +152,8 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
             else //If we have selected teleporter - tie them together
             {
                 if (ent.Comp.SelectedTeleporter != teleporter.Value && canConnect &&
-                    IsValidTeleporterRange(teleporter.Value) &&
-                    IsValidTeleporterRange(ent.Comp.SelectedTeleporter.Value))
+                    IsValidTeleporterRange(teleporter.Value) && // Persistence
+                    IsValidTeleporterRange(ent.Comp.SelectedTeleporter.Value)) // Persistence
                 {
                     LinkTeleporters(ent, teleporter.Value, ent.Comp.SelectedTeleporter.Value);
                 }
@@ -162,18 +168,18 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         if (!Power.IsPowered(a) || !Power.IsPowered(b))
             return;
 
-        if (Link.GetLink(a, out _) || Link.GetLink(b, out _))
+        if (Link.GetLink(a, out _) || Link.GetLink(b, out _)) // Persistence
             return;
 
         var aComp = TryComp<StationTeleporterComponent>(a, out var aTeleporter);
         var bComp = TryComp<StationTeleporterComponent>(b, out var bTeleporter);
 
-        // Both ends must be in range of this console, each by its own chip's range.
+        // Persistence - Both ends must be in range of this console, each by its own chip's range.
         var (aRange, bRange) = GetLinkRanges(console, a, b) ?? (DefaultRange, DefaultRange);
         if (!IsInRange(console, a, aRange) || !IsInRange(console, b, bRange))
             return;
 
-        // Save before linking, since linking immediately triggers the range check.
+        // Persistence - Save before linking, since linking immediately triggers the range check.
         if (aComp) SaveLinkConsole(console, aRange, aTeleporter!);
         if (bComp) SaveLinkConsole(console, bRange, bTeleporter!);
 
@@ -231,21 +237,21 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     private void OnLinkedChanged(Entity<StationTeleporterComponent> ent, ref LinkedEntityChangedEvent args)
     {
         var xform = Transform(ent);
-        var isLinked = args.NewLinks.Count > 0;
+        var isLinked = args.NewLinks.Count > 0; // Persistence
 
-        if (isLinked)
+        if (isLinked) // Persistence
         {
             _appearance.SetData(ent, TeleporterPortalVisuals.Color, ent.Comp.PortalColor);
             _ambient.SetAmbience(ent, true);
 
-            if (!args.HadLinks && _net.IsServer && !TerminatingOrDeleted(xform.Coordinates.EntityId))
+            if (!args.HadLinks && _net.IsServer && !TerminatingOrDeleted(xform.Coordinates.EntityId)) // Persistence
                 _audio.PlayPvs(ent.Comp.LinkSound, xform.Coordinates);
         }
         else
         {
             _ambient.SetAmbience(ent, false);
 
-            if (args.HadLinks && _net.IsServer)
+            if (args.HadLinks && _net.IsServer) // Persistence
                 _audio.PlayPvs(ent.Comp.UnlinkSound, xform.Coordinates);
         }
 
@@ -274,7 +280,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
     {
         if (ent.Comp.LastLink == PersistentIdentifierSystem.EmptyId ||
             !Pid.TryResolveId<StationTeleporterComponent>(ent.Comp.LastLink, out var target) ||
-            // Both sides must remember each other, so a stale partner can't be reconnected.
+            // Persistence - Both sides must remember each other, so a stale partner can't be reconnected.
             target.Comp.LastLink.TargetId != Pid.EnsureId(ent.Owner) ||
             !Power.IsPowered(ent.Owner) ||
             !Power.IsPowered(target.Owner) ||
@@ -283,15 +289,14 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
             !CheckLinkRange(ent, target))
             return false;
 
-        if (!Link.TryLink(ent, target))
-            return false;
+        if (!Link.TryLink(ent, target))  // Persistence: Invert condition
+            return false; // Persistence
 
         _appearance.SetData(ent, LinkedEntityVisuals.HasAnyLinks, false);
         _appearance.SetData(ent, LinkedEntityVisuals.HasAnyLinks, true);
 
         return true;
     }
-
 
     protected void RefreshVisuals(Entity<StationTeleporterComponent> ent)
     {
@@ -309,6 +314,8 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
 
         return (consoleCoords.Position - targetCoords.Position).LengthSquared() <= range * range;
     }
+
+    // Persistence
     private bool IsTeleporterInRange(EntityUid teleporter)
     {
         var query = EntityQueryEnumerator<StationTeleporterConsoleComponent>();
@@ -333,6 +340,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         return false;
     }
 
+    // Persistence
     private bool IsValidTeleporterRange(EntityUid teleporter)
     {
         // Hand teleporter portals aren't registered through individual TeleporterChipComponents.
@@ -342,6 +350,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         return IsTeleporterInRange(teleporter);
     }
 
+    // Persistence
     /// <summary>
     /// Unlinks pairs that are no longer both in range of their console, and restores dropped ones that are.
     /// Goes over every teleporter, not just chipped ones, so removing a chip or console cannot skip the check.
@@ -374,6 +383,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         }
     }
 
+    // Persistence
     /// <summary>
     /// Whether both teleporters are in range of the console that linked them. A pair with no recorded console
     /// (linked before this was saved) adopts the first console that has a chip for it and reaches both ends.
@@ -409,12 +419,14 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         return false;
     }
 
+    // Persistence
     private void SaveLinkConsole(EntityUid console, float range, StationTeleporterComponent teleporter)
     {
         teleporter.LinkConsole = Pid.EnsureId(console);
         teleporter.LinkRange = range;
     }
 
+    // Persistence
     /// <summary>
     /// The range the console has for each of the two teleporters, or null if it has no chip for either.
     /// A teleporter without a chip of its own uses the other's range.
@@ -430,6 +442,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         return (aRange ?? fallback, bRange ?? fallback);
     }
 
+    // Persistence
     /// <summary>
     /// The longest range of the console's chips for this teleporter, or null if it has none.
     /// </summary>

@@ -1,4 +1,3 @@
-
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.Teleportation.Components;
@@ -16,12 +15,14 @@ public sealed partial class PortalTimeoutComponent : Component
     [ViewVariables, DataField, AutoNetworkedField]
     public EntityUid? EnteredPortal;
 
+    // Persistence
     /// <summary>
     ///     Time remaining before the portal timeout expires.
     /// </summary>
     [ViewVariables]
     public float TimeRemaining;
 
+    // Persistence
     /// <summary>
     ///     Whether the entity has exited the destination portal.
     /// </summary>

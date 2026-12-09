@@ -1,12 +1,12 @@
-using System.Linq;
-using System.Numerics;
+using System.Linq; // Persistence
+using System.Numerics; // Persistence
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
-using Content.Shared.Atmos;
+using Content.Shared.Atmos; // Persistence
 using Content.Shared.Input;
 using Content.Shared.Pinpointer;
-using Content.Shared.StationTeleporter;
-using JetBrains.Annotations;
+using Content.Shared.StationTeleporter; // Persistence
+using JetBrains.Annotations; // Persistence
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -49,10 +49,11 @@ public partial class NavMapControl : MapGridControl
     public List<(Vector2, Vector2)> TileRects = new();
     public List<(Vector2[], Color)> TilePolygons = new();
     public List<NavMapRegionOverlay> RegionOverlays = new();
-    private readonly List<StationTeleporterGridData> _remoteGrids = new();
 
-    public IReadOnlyList<StationTeleporterGridData> RemoteGrids => _remoteGrids;
+    private readonly List<StationTeleporterGridData> _remoteGrids = new(); // Persistence
+    public IReadOnlyList<StationTeleporterGridData> RemoteGrids => _remoteGrids; // Persistence
 
+    // Persistence
     public void SetRemoteGrids(List<StationTeleporterGridData> grids)
     {
         _remoteGrids.Clear();
@@ -330,7 +331,7 @@ public partial class NavMapControl : MapGridControl
             }
         }
 
-        DrawRemoteGridFloors(handle, offset);
+        DrawRemoteGridFloors(handle, offset); // Persistence
 
         // Draw region overlays
         if (_grid != null)
@@ -393,7 +394,7 @@ public partial class NavMapControl : MapGridControl
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineList, rects.Span, wallsRGB);
         }
 
-        DrawRemoteGridWalls(handle, offset, wallsRGB);
+        DrawRemoteGridWalls(handle, offset, wallsRGB); // Persistence
 
         // Invoke post wall drawing action
         if (PostWallDrawingAction != null)
@@ -462,9 +463,11 @@ public partial class NavMapControl : MapGridControl
                 handle.DrawString(font, position - textDimensions / 2, beacon.Text, beacon.Color);
             }
 
-            DrawRemoteGridBeacons(handle, font, rectBuffer, _transformSystem.GetInvWorldMatrix(Xform), offset);
+            DrawRemoteGridBeacons(handle, font, rectBuffer, _transformSystem.GetInvWorldMatrix(Xform), offset); // Persistence
         }
     }
+
+    // Persistence
     private Vector2 RemoteToScreen(
     StationTeleporterGridData remoteGrid,
     Vector2 remotePosition,
@@ -479,8 +482,10 @@ public partial class NavMapControl : MapGridControl
         var localPosition = Vector2.Transform(worldPosition, inverse) - offset;
 
         // Match the normal NavMapControl drawing convention.
-        return ScalePosition(new Vector2(localPosition.X, -localPosition.Y));
+        return ScalePosition(localPosition with { Y = -localPosition.Y });
     }
+
+    // Persistence
     private void DrawRemoteDirectionalRects(
     DrawingHandleScreen handle,
     StationTeleporterGridData remoteGrid,
@@ -554,6 +559,8 @@ public partial class NavMapControl : MapGridControl
                 color);
         }
     }
+
+    // Persistence
     private void DrawRemoteGridFloors(DrawingHandleScreen handle, Vector2 offset)
     {
         if (Xform == null)
@@ -589,6 +596,7 @@ public partial class NavMapControl : MapGridControl
         }
     }
 
+    // Persistence
     private void DrawRemoteGridWalls(DrawingHandleScreen handle, Vector2 offset, Color wallsRGB)
     {
         if (Xform == null)
@@ -634,6 +642,7 @@ public partial class NavMapControl : MapGridControl
         }
     }
 
+    // Persistence
     private void DrawRemoteGridBeacons(
         DrawingHandleScreen handle,
         VectorFont font,
@@ -654,6 +663,7 @@ public partial class NavMapControl : MapGridControl
             }
         }
     }
+
     protected override void FrameUpdate(FrameEventArgs args)
     {
         // Update the timer
@@ -879,6 +889,7 @@ public partial class NavMapControl : MapGridControl
             var tilePosition = new Vector2(tile.X + 0.5f, -tile.Y - 0.5f);
             var angle = -((AtmosDirection)dirMask).ToAngle();
 
+            // Persistence Start - teleporter navmap
             var centerTop = angle.RotateVec(
                 new Vector2(0f, 0.5f - FullWallInstep - ThinDoorThickness)) + tilePosition;
 
@@ -890,6 +901,7 @@ public partial class NavMapControl : MapGridControl
                 angle.RotateVec(rightBottom) + tilePosition));
 
             TileLines.Add((centerTop, centerBottom));
+            // Persistence End
         }
     }
 
