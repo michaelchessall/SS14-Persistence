@@ -44,7 +44,7 @@
     - GasCanisters
   # PERSI CHANGE - Start
   - type: PowerCellDraw
-    drawRate: 1
+    drawRate: 0.5
   - type: ToggleCellDraw
   - type: ItemMapper
     containerWhitelist: [cell_slot]

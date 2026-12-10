@@ -275,7 +275,7 @@
   - type: Tool
     qualities:
       - Screwing
-    powerUsage: 2.5 #Persi change - electric tools now use powaaaa =]
+    powerUsage: 1 #Persi change - electric tools now use powaaaa =]
     speedModifier: 1.5
     useSound: !type:SoundPathSpecifier
       path: /Audio/Items/drill_use.ogg
