@@ -26,7 +26,7 @@
   - type: Tool
     qualities:
       - Prying
-    powerUsage: 2.5 #Persi change - Using tools consumes power =]
+    powerUsage: 1 #Persi change - Using tools consumes power =]
     useSound: !type:SoundPathSpecifier
       path: /Audio/Items/jaws_pry.ogg
       params:
