@@ -88,6 +88,92 @@
     Plastic: 800
     Glass: 400
 
+#Persistence 14 door remotes
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DoorRemoteCustom
+  result: DoorRemoteCustom
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+    Glass: 400
+
+#Persistence 14 Flasks
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkVacuumFlask
+  result: DrinkVacuumFlask
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkLithiumFlask
+  result: DrinkLithiumFlask
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkFlaskBar
+  result: DrinkFlaskBar
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkFlask #Captains Flask
+  result: DrinkFlask
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkHosFlask
+  result: DrinkHosFlask
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkDetFlask
+  result: DrinkDetFlask
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkShinyFlask
+  result: DrinkShinyFlask
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: DrinkFlaskOld
+  result: DrinkFlaskOld
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+
+
 - type: latheRecipe
   parent: BaseToolRecipe
   id: Wrench

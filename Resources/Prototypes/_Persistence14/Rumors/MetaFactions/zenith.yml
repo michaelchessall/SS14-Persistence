@@ -41,6 +41,7 @@
     - HyperzineKit
     - RaidSuit
     - Hushpup
+    - StealthBox
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 
@@ -55,8 +56,9 @@
     - ScramImplanter
     - C-20r
     - GlovesNorthStar
-    - StealthBox
     - ChameleonProjector
+    - GreenHardsuitERTEngineer
+    - GreenHardsuitERTJanitor
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 

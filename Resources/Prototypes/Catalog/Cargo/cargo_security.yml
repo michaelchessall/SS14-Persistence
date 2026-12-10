@@ -89,26 +89,6 @@
   group: market2
 
 - type: cargoProduct
-  id: FilledWardenLocker
-  icon:
-    sprite: Clothing/Head/Hats/warden.rsi
-    state: icon
-  product: LockerWardenFilledHardsuit
-  cost: 9000
-  category: cargoproduct-category-name-security
-  group: market2
-
-- type: cargoProduct
-  id: FilledHoSLocker
-  icon:
-    sprite: Clothing/Head/Hats/hoshat.rsi
-    state: icon
-  product: LockerHeadOfSecurityFilledHardsuitNoGun
-  cost: 12500
-  category: cargoproduct-category-name-security
-  group: market2
-
-- type: cargoProduct
   id: FilledSecLocker
   icon:
     sprite: Clothing/Head/Hats/beret_security.rsi
@@ -117,7 +97,7 @@
   cost: 6000
   category: cargoproduct-category-name-security
   group: market
-  
+
 - type: cargoProduct
   id: SecurityTechFabBoard
   icon:

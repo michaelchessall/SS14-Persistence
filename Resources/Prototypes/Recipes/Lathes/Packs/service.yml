@@ -33,6 +33,7 @@
   - RollingPin
   - BarberScissors
   - CigaretteFilter
+  - ClothingBeltSheath
 
 - type: latheRecipePack
   id: ServiceBoardsStatic

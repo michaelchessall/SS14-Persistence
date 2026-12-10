@@ -99,7 +99,6 @@
     sprite: Objects/Tools/access_breaker.rsi
     state: syndi-icon
 
-
 - type: rumorReward
   id: PrecursorDecoy
   name: Decoy Kit
@@ -109,16 +108,6 @@
   icon:
     sprite: Objects/Tools/Decoys/operative_decoy.rsi
     state: folded
-
-- type: rumorReward
-  id: PrecursorSoapSyndie
-  name: Soap
-  description: "An untrustworthy bar of soap. Smells of fear."
-  price: 800
-  product: SoapSyndie
-  icon:
-    sprite: Objects/Specific/Janitorial/soap.rsi
-    state: syndie-4
 
 - type: rumorReward
   id: PrecursorSoapSyndieCluster
@@ -207,16 +196,6 @@
     state: icon
 
 - type: rumorReward
-  id: PrecursorSyndieEva
-  name: Syndicate EVA Suit
-  description: "A simple EVA suit that offers no protection other than what's needed to survive in space."
-  price: 5000
-  product: ClothingBackpackDuffelSyndicateEVABundle
-  icon:
-    sprite: Clothing/OuterClothing/Suits/eva_syndicate.rsi
-    state: icon
-
-- type: rumorReward
   id: PrecursorCarpHardsuit
   name: Carp Hardsuit
   description: "Looks like an ordinary carp suit, except fully spaceproof and tricks space carp into thinking you are one of them."
@@ -242,6 +221,16 @@
   description: "Hyper resilient armor made of materials tested in the Tau chromosphere facility. The only thing that's going to be slowing you down is this suit... and disablers."
   price: 30000
   product: CrateCybersunJuggernautBundle
+  icon:
+    sprite: Structures/Storage/Crates/syndicate.rsi
+    state: icon
+
+- type: rumorReward
+  id: PrecursorHardsuitSyndieCommander
+  name: Syndicate Commander Hardsuit
+  description: "The apex of Blood-Red hardsuits, capable of wistanding the toughest firefights this side of the sector."
+  price: 30000
+  product: CrateSyndicateCommanderBundle
   icon:
     sprite: Structures/Storage/Crates/syndicate.rsi
     state: icon

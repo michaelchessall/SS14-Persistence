@@ -93,6 +93,7 @@
     maturation: 8
     production: 12
     yield: 2
+    growthStages: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
   - type: PlantAtmospheric

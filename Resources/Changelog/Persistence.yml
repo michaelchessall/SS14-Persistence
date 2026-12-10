@@ -89,4 +89,344 @@ Entries:
   id: 11
   time: '2026-11-19T21:15:37.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1007
+- author: Zetaplx
+  changes:
+  - message: Topicals now only consider relevant damage types when checking if they may be used.
+    type: Tweak
+  id: 12
+  time: '2026-11-19T21:54:16.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1002
+- author: Beridot
+  changes:
+  - message: Added some firelocks, airlocks, and walls to HCD.
+    type: Add
+  id: 13
+  time: '2026-11-19T22:02:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1003
+- author: stinkiestdog
+  changes:
+  - message: Animal husbandry has been made significantly slower to align with a persistent setting.
+    type: Tweak
+  id: 14
+  time: '2026-11-20T17:19:54.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1010
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Ambrosia dues leaves now contain 3-5 units of nectar, instead of 1-3.
+    type: Tweak
+  id: 15
+  time: '2026-11-20T17:38:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1012
+- author: Beridot
+  changes:
+  - message: Added Troughs which can be crafted for five steel, you can properly start a farm!
+    type: Add
+  id: 16
+  time: '2026-11-21T18:51:27.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1014
+- author: JetBalrog
+  changes:
+  - message: Asteroid Magnets have been adjusted to pull in asteroids including Aluminum, Copper, Tin, and Titanium. Seems they were miscalibrated. This has been adjusted.
+    type: Tweak
+  - message: We have managed to track down the salesman replacing all sandstone asteroid floors with Real Fake Floors. In other news, Real Fake Floors has gone out of business. They will not be missed.
+    type: Fix
+  id: 17
+  time: '2026-11-21T19:26:54.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1017
+- author: JoulesMango
+  changes:
+  - message: Particle accelerator now works
+    type: Fix
+  id: 18
+  time: '2026-11-21T20:04:38.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1016
+- author: stinkiestdog
+  changes:
+  - message: Characters saved on the map now properly have an SSD indicator when the map loads.
+    type: Fix
+  id: 19
+  time: '2026-11-22T16:50:50.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1015
+- author: stinkiestdog
+  changes:
+  - message: '"Undock All" button in the shuttle console works again.'
+    type: Fix
+  id: 20
+  time: '2026-11-23T01:31:40.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1022
+- author: stinkiestdog
+  changes:
+  - message: SSD indicators are trustworthy again.
+    type: Tweak
+  id: 21
+  time: '2026-11-23T01:38:50.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1023
+- author: Beridot
+  changes:
+  - message: Chickens can now eat food again!
+    type: Fix
+  id: 22
+  time: '2026-11-23T20:45:43.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1024
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Growing ammonia from blue pumpkins produces 5-15 units, instead of 10-15, and requires slightly less water.
+    type: Tweak
+  - message: When added to hydroponics tray, ammonia is converted into fertilizer instead compost.
+    type: Tweak
+  - message: Weed killer no longer adds 10 times the amount of toxins to plants as it's supposed to.
+    type: Fix
+  id: 23
+  time: '2026-11-23T20:47:08.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1025
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Most reagent bounties have had their quantities changed to match the size of containers.
+    type: Tweak
+  id: 24
+  time: '2026-11-23T20:48:12.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1026
+- author: Zetaplx
+  changes:
+  - message: T-Ray Scanners can now see under walls
+    type: Tweak
+  - message: Spray Painters can paint pipes under walls and tiles with an Alternative Verb (alt-click)
+    type: Tweak
+  id: 25
+  time: '2026-11-23T20:51:07.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1028
+- author: stinkiestdog
+  changes:
+  - message: Advanced topicals can only be used when the patient is above 90 damage in respective damage type.
+    type: Fix
+  id: 26
+  time: '2026-11-23T22:25:56.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1029
+- author: stinkiestdog
+  changes:
+  - message: Firebots work again.
+    type: Fix
+  - message: Prayer rumors can be completed again.
+    type: Fix
+  id: 27
+  time: '2026-11-24T20:41:30.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1032
+- author: nathan736
+  changes:
+  - message: new messaging board computers will now drop boards  correctly
+    type: Fix
+  id: 28
+  time: '2026-11-25T20:26:57.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1037
+- author: Zetaplx
+  changes:
+  - message: New characters will now spawn with an AstroNav in their PDA
+    type: Tweak
+  id: 29
+  time: '2026-11-25T20:29:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1034
+- author: Varen
+  changes:
+  - message: Fixed clientside memleak from spraypainters
+    type: Fix
+  id: 30
+  time: '2026-11-28T21:12:14.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1046
+- author: nathan736
+  changes:
+  - message: fixed CL entry's to be correct; the following were merged wrong
+    type: Fix
+  - message: Salvage Magnets now create a tractor beam guiding you to the spawned grids Feat @Zetaplx
+    type: Add
+  - message: 'fixed climbing breaking saving system feat: @Zetaplx'
+    type: Fix
+  - message: Admins may now mute players from LOOC chat @Zetaplx
+    type: Add
+  - message: Added rename button to Book Publisher. Feat @SeniorCaution
+    type: Add
+  id: 31
+  time: '2026-11-29T14:28:26.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
+- author: nathan736
+  changes:
+  - message: Singularity fields now work correctly
+    type: Fix
+  id: 32
+  time: '2026-11-29T18:06:17.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1050
+- author: JetBalrog
+  changes:
+  - message: Added a banner for the HIVE faction. More player faction content is good.
+    type: Add
+  id: 33
+  time: '2026-11-29T18:12:00.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1048
+- author: JoulesMango
+  changes:
+  - message: Can shoot over girders
+    type: Add
+  - message: Girder and reinforced girder textures
+    type: Tweak
+  id: 34
+  time: '2026-11-29T18:26:39.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1031
+- author: Cluckers1
+  changes:
+  - message: Leviathan hardsuit now available via shadow import. Same stats & price as juggernaut suit.
+    type: Add
+  id: 35
+  time: '2026-11-29T18:39:18.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1042
+- author: Beridot
+  changes:
+  - message: Sheep now only make 30 cotton max.
+    type: Tweak
+  - message: Chickens now make fertilized eggs faster!
+    type: Tweak
+  id: 36
+  time: '2026-11-29T18:40:22.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1043
+- author: Cluckers1
+  changes:
+  - message: Gave non person slimes space immunity.
+    type: Tweak
+  - message: Watchers and slimes have been added to the salv magnet mob pool.
+    type: Add
+  id: 37
+  time: '2026-11-29T18:46:16.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1045
+- author: Beridot
+  changes:
+  - message: Added Disposal unit (and pipes) to the HCD!
+    type: Add
+  id: 38
+  time: '2026-11-29T18:47:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1047
+- author: JoulesMango
+  changes:
+  - message: Wall leaks
+    type: Add
+  id: 39
+  time: '2026-11-29T18:59:15.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/928
+- author: nathan736
+  changes:
+  - message: Teleporters should now be more resilient machines to fluctuations and changes in locations , loss of power no longer bricks their ability to regain connection,
+    type: Fix
+  id: 40
+  time: '2026-11-29T20:01:40.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1052
+- author: Zetaplx
+  changes:
+  - message: Cable junctions now render at the proper draw depth
+    type: Fix
+  - message: Fixed bug where nearby unpowered cables would shut down extension cable devices
+    type: Fix
+  id: 41
+  time: '2026-12-02T00:33:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1058
+- author: Cluckers1
+  changes:
+  - message: Added MedTek to cargo market
+    type: Add
+  - message: Added door remote to autolathe
+    type: Add
+  - message: Added adv mag boots, captain sabre, CE belt and handheld crew monitor as a tier 3 industrial research
+    type: Add
+  - message: Added Hyposprays as a tier 3 civ research
+    type: Add
+  - message: added waffle co hardsuits to respective researches
+    type: Add
+  - message: Removed all head lockers from markets
+    type: Remove
+  - message: Changed syndi hypospray to match the regular one
+    type: Tweak
+  id: 42
+  time: '2026-12-02T19:53:48.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1063
+- author: Zetaplx
+  changes:
+  - message: Uninitialized grids should now power up correctly
+    type: Fix
+  id: 43
+  time: '2026-12-03T22:54:19.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1065
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Certain atmospheric conditions no longer prevent plants from exuding gasses.
+    type: Fix
+  id: 44
+  time: '2026-12-03T23:05:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1067
+- author: Zetaplx
+  changes:
+  - message: Personal Cryopods are BACK as a T3 industrial research
+    type: Add
+  id: 45
+  time: '2026-12-03T23:07:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1066
+- author: Cluckers1
+  changes:
+  - message: Added personal cryopod boards to the cargo market
+    type: Add
+  id: 46
+  time: '2026-12-03T23:08:08.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1064
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Newly mutated rainbow cannabis should no longer have glitched sprites. This change might not apply to existing rainbow cannabis plants and seeds.
+    type: Fix
+  id: 47
+  time: '2026-12-04T04:59:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1069
+- author: Cluckers1
+  changes:
+  - message: Nerfed Zeds and Watchers slightly, added extra flesh to flesh monstors.
+    type: Tweak
+  id: 48
+  time: '2026-12-04T06:27:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1068
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Wallmount thrusters can be properly constructed, and have the correct amount of thrust.
+    type: Fix
+  id: 49
+  time: '2026-12-04T09:05:11.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1070
+- author: Beridot
+  changes:
+  - message: Fixed the mailing unit UI, they were blank before.
+    type: Fix
+  id: 50
+  time: '2026-12-04T20:25:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1073
+- author: Zetaplx
+  changes:
+  - message: Drains no longer delete their contents
+    type: Tweak
+  - message: Drains can be drained into a beaker or other container by interacting with the drain
+    type: Tweak
+  - message: Plungers can now flush a drain at any volume, deleting all contents.
+    type: Tweak
+  id: 51
+  time: '2026-12-05T00:38:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1071
+- author: Nitro2030ce
+  changes:
+  - message: recycler storage ui takeover
+    type: Fix
+  id: 52
+  time: '2026-12-05T23:45:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1075
+- author: Cluckers1
+  changes:
+  - message: Added syndie commander hardsuit to the market.
+    type: Add
+  - message: Removed no slips from market.
+    type: Remove
+  - message: Revamped a lot of market pricings and item tiers.
+    type: Tweak
+  id: 53
+  time: '2026-12-08T15:03:46.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
 Order: 0

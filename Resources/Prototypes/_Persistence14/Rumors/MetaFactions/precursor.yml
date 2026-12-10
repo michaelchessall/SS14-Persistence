@@ -39,15 +39,14 @@
     - HyperzinePen
     - SyndiCigarettes
     - PrecursorDecoy
-    - PrecursorSoapSyndie
     - PrecursorMagBoots
-    - PrecursorSyndieEva
     - Cobra
+    - StealthBox
+    - Chameleon
     - Hushpup
     - Hypopen
     - PrecursorSoapSyndieCluster
     - FreedomImplanter
-    - PrecursorNoSlips
     - PrecursorHardsuitSyndie
     - PrecursorMedHardsuitSyndie
   rewardsToOffer: 2
@@ -63,9 +62,8 @@
     - RadioJammer
     - ChameleonProjector
     - VoiceMaskImplanter
-    - Chameleon
+    - PrecursorHardsuitSyndieCommander
     - PrecursorHardsuitSyndieElite
     - PrecursorHardsuitSyndieJug
-    - StealthBox
   rewardsToOffer: 2
 
