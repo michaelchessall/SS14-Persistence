@@ -393,4 +393,40 @@ Entries:
   id: 49
   time: '2026-12-04T09:05:11.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1070
+- author: Beridot
+  changes:
+  - message: Fixed the mailing unit UI, they were blank before.
+    type: Fix
+  id: 50
+  time: '2026-12-04T20:25:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1073
+- author: Zetaplx
+  changes:
+  - message: Drains no longer delete their contents
+    type: Tweak
+  - message: Drains can be drained into a beaker or other container by interacting with the drain
+    type: Tweak
+  - message: Plungers can now flush a drain at any volume, deleting all contents.
+    type: Tweak
+  id: 51
+  time: '2026-12-05T00:38:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1071
+- author: Nitro2030ce
+  changes:
+  - message: recycler storage ui takeover
+    type: Fix
+  id: 52
+  time: '2026-12-05T23:45:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1075
+- author: Cluckers1
+  changes:
+  - message: Added syndie commander hardsuit to the market.
+    type: Add
+  - message: Removed no slips from market.
+    type: Remove
+  - message: Revamped a lot of market pricings and item tiers.
+    type: Tweak
+  id: 53
+  time: '2026-12-08T15:03:46.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
 Order: 0

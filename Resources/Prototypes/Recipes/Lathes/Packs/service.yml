@@ -33,6 +33,7 @@
   - RollingPin
   - BarberScissors
   - CigaretteFilter
+  - ClothingBeltSheath
 
 - type: latheRecipePack
   id: ServiceBoardsStatic
@@ -96,7 +97,6 @@
   - SynthesizerInstrument
   - PushHorn
   - PlushieSoundActivator # _Persistence14 content
-  - ClothingBeltSheathFilled
 
 - type: latheRecipePack
   id: ServiceBoards

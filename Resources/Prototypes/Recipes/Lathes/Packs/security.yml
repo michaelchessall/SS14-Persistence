@@ -108,6 +108,8 @@
   - ClothingHandsMercGlovesCombat
   - ClothingHandsTacticalMaidGloves
   - ClothingHandsGlovesCombat
+  - ClothingOuterArmorCaptainCarapace
+  - ClothingOuterCoatHoSTrench
 
 - type: latheRecipePack
   id: SecurityBoards
@@ -172,6 +174,8 @@
   - WeaponXrayCannon
   - WeaponTemperatureGun
   - RiotLaserShield
+  - CaptainSabre
+  - ClothingHandsKnuckleDustersQM
 
 
 - type: latheRecipePack
