@@ -27,18 +27,18 @@
         - id: Screwdriver
 
 
-- type: resonanceProduct
-  id: TradeStationSalvageMagnet
-  name: Trade Station Salvage Magnet
-  description: A pouch containing a salvage magnet circuit board. Once the magnet is installed it can't be moved from its anchored position.
-  price: 20000
-  shared: false
-  productType: Product
-  product: TradeStationSalvMagnetCrate
-  broadcastMessage: resonance-product-message-upgrade
-  icon:
-    sprite: Structures/Machines/salvage.rsi
-    state: salvage-magnet
+# - type: resonanceProduct
+#   id: TradeStationSalvageMagnet
+#   name: Trade Station Salvage Magnet
+#   description: A pouch containing a salvage magnet circuit board. Once the magnet is installed it can't be moved from its anchored position.
+#   price: 20000
+#   shared: false
+#   productType: Product
+#   product: TradeStationSalvMagnetCrate
+#   broadcastMessage: resonance-product-message-upgrade
+#   icon:
+#     sprite: Structures/Machines/salvage.rsi
+#     state: salvage-magnet
 
 - type: entity
   id: TradeStationSalvMagnetCrate
