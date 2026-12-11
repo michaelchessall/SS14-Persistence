@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     # To run before US shifts. Scheduled at 19:00 UTC
-    - cron: '0 19 * * 2'
+    - cron: '0 15 * * 3,0'
+      timezone: 'America/Chicago'
 
 jobs:
   publish:

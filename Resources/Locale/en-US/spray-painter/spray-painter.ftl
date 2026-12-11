@@ -53,6 +53,7 @@ spray-painter-tab-category-posters = Posters
 spray-painter-tab-category-signs = Signs
 spray-painter-tab-category-decals = Decals
 
+
 # Groups (subtabs)
 spray-painter-tab-group-airlockstandard = Standard
 spray-painter-tab-group-airlockglass = Glass
@@ -75,6 +76,7 @@ spray-painter-tab-group-itemcontainers = Containers
 spray-painter-tab-group-itempdas = PDAs
 spray-painter-tab-group-itemheadsets = Headsets
 spray-painter-tab-group-pillbottle = Pill Bottles
+spray-painter-tab-group-doorremotes = Door Remotes
 # End Persistence
 
 # Airlocks
@@ -355,6 +357,19 @@ spray-painter-style-pillbottle-green = Green
 spray-painter-style-pillbottle-cyan = Cyan
 spray-painter-style-pillbottle-blue = Blue
 spray-painter-style-pillbottle-purple = Purple
+
+# Items - Door Remotes
+
+spray-painter-style-doorremotes-custom = Custom
+spray-painter-style-doorremotes-command = Command
+spray-painter-style-doorremotes-security = Security
+spray-painter-style-doorremotes-armory = Armory
+spray-painter-style-doorremotes-service = Service
+spray-painter-style-doorremotes-research = Research
+spray-painter-style-doorremotes-engineering = Engineering
+spray-painter-style-doorremotes-medical = Medical
+spray-painter-style-doorremotes-cargo = Cargo
+
 
 # End Persistence
 

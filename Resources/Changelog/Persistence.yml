@@ -325,4 +325,108 @@ Entries:
   id: 41
   time: '2026-12-02T00:33:06.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1058
+- author: Cluckers1
+  changes:
+  - message: Added MedTek to cargo market
+    type: Add
+  - message: Added door remote to autolathe
+    type: Add
+  - message: Added adv mag boots, captain sabre, CE belt and handheld crew monitor as a tier 3 industrial research
+    type: Add
+  - message: Added Hyposprays as a tier 3 civ research
+    type: Add
+  - message: added waffle co hardsuits to respective researches
+    type: Add
+  - message: Removed all head lockers from markets
+    type: Remove
+  - message: Changed syndi hypospray to match the regular one
+    type: Tweak
+  id: 42
+  time: '2026-12-02T19:53:48.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1063
+- author: Zetaplx
+  changes:
+  - message: Uninitialized grids should now power up correctly
+    type: Fix
+  id: 43
+  time: '2026-12-03T22:54:19.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1065
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Certain atmospheric conditions no longer prevent plants from exuding gasses.
+    type: Fix
+  id: 44
+  time: '2026-12-03T23:05:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1067
+- author: Zetaplx
+  changes:
+  - message: Personal Cryopods are BACK as a T3 industrial research
+    type: Add
+  id: 45
+  time: '2026-12-03T23:07:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1066
+- author: Cluckers1
+  changes:
+  - message: Added personal cryopod boards to the cargo market
+    type: Add
+  id: 46
+  time: '2026-12-03T23:08:08.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1064
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Newly mutated rainbow cannabis should no longer have glitched sprites. This change might not apply to existing rainbow cannabis plants and seeds.
+    type: Fix
+  id: 47
+  time: '2026-12-04T04:59:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1069
+- author: Cluckers1
+  changes:
+  - message: Nerfed Zeds and Watchers slightly, added extra flesh to flesh monstors.
+    type: Tweak
+  id: 48
+  time: '2026-12-04T06:27:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1068
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Wallmount thrusters can be properly constructed, and have the correct amount of thrust.
+    type: Fix
+  id: 49
+  time: '2026-12-04T09:05:11.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1070
+- author: Beridot
+  changes:
+  - message: Fixed the mailing unit UI, they were blank before.
+    type: Fix
+  id: 50
+  time: '2026-12-04T20:25:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1073
+- author: Zetaplx
+  changes:
+  - message: Drains no longer delete their contents
+    type: Tweak
+  - message: Drains can be drained into a beaker or other container by interacting with the drain
+    type: Tweak
+  - message: Plungers can now flush a drain at any volume, deleting all contents.
+    type: Tweak
+  id: 51
+  time: '2026-12-05T00:38:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1071
+- author: Nitro2030ce
+  changes:
+  - message: recycler storage ui takeover
+    type: Fix
+  id: 52
+  time: '2026-12-05T23:45:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1075
+- author: Cluckers1
+  changes:
+  - message: Added syndie commander hardsuit to the market.
+    type: Add
+  - message: Removed no slips from market.
+    type: Remove
+  - message: Revamped a lot of market pricings and item tiers.
+    type: Tweak
+  id: 53
+  time: '2026-12-08T15:03:46.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
 Order: 0

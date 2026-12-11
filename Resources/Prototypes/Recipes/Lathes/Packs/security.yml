@@ -108,6 +108,8 @@
   - ClothingHandsMercGlovesCombat
   - ClothingHandsTacticalMaidGloves
   - ClothingHandsGlovesCombat
+  - ClothingOuterArmorCaptainCarapace
+  - ClothingOuterCoatHoSTrench
 
 - type: latheRecipePack
   id: SecurityBoards
@@ -166,11 +168,14 @@
   recipes:
   - Truncheon
   - WeaponAdvancedLaser
+  - WeaponAntiqueLaser
   - WeaponLaserCannon
   - WeaponLaserCarbine
   - WeaponXrayCannon
   - WeaponTemperatureGun
   - RiotLaserShield
+  - CaptainSabre
+  - ClothingHandsKnuckleDustersQM
 
 
 - type: latheRecipePack
