@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._Persistence14.EntityVoid; // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
 using Content.Server.Administration;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -15,6 +16,7 @@ public sealed class PersistenceLoadCharCommand : LocalizedEntityCommands
     [Dependency] private readonly IEntityManager _entManager = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private IResourceManager _resource = default!;
+    [Dependency] private EntityVoidSystem _void = default!; // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
 
     public override string Command => "persistenceloadchar";
 
@@ -29,6 +31,7 @@ public sealed class PersistenceLoadCharCommand : LocalizedEntityCommands
         var path = args[0];
 
         var loadId = new ResPath(path);
+        _void.StripDistanceJointMinLength(loadId); // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
         bool save_stat = _mapLoader.TryLoadEntity(loadId, out var entity);
         shell.WriteLine(Loc.GetString("Did the thing load? ") + $"{save_stat}" + $"{entity}");
         var player = shell.Player;
