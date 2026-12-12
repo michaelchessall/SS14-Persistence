@@ -79,7 +79,7 @@
           conditions:
             - !type:EntityAnchored
           steps:
-            - tool: Screwing 
+            - tool: Prying 
               doAfter: 2
 
         - to: silverWall
