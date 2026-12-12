@@ -429,4 +429,11 @@ Entries:
   id: 53
   time: '2026-12-08T15:03:46.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
+- author: Zetaplx
+  changes:
+  - message: Flatpackers may now be access locked
+    type: Tweak
+  id: 54
+  time: '2026-12-12T02:08:24.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1080
 Order: 0
