@@ -2,7 +2,7 @@
   # Avali
 
   <Box>
-    <GuideEntityEmbed Entity="MobAvali" Caption="" Scale="1,1"/>
+    <GuideEntityEmbed Entity="MobAvali" Caption="" Scale="2.5"/>
   </Box>
 
 
@@ -16,8 +16,8 @@
   - Their attack deals slash while using the claws animation.
   - They take [color=#ffa500]20% more[/color] heat damage but [color=#1e90ff]20% less[/color] cold damage.
   - They only have 300u of Ammonia-Based/Anaerobic blood compared to the typical 600u. However, they do still breathe oxygen unlike the Vox. Furthermore, they [color=#ffa500]enter critical state at 80 total damage[/color], and [color=#ffa500]die at 160 total damage[/color].
-  - [color=#ffa500]Dexalin, Dexalin plus, and Saline[/color] are poisonus to Avali. They must use an ammonia varient of those called [color=#1e90ff]Amoxla[/color].
-  - Avali prefer meat-based foods, but can eat anything a human can with the right preperations.
+  - [color=#ffa500]Dexalin, Dexalin plus, and Saline[/color] are poisonous to Avali. They must use an ammonia varient of those called [color=#1e90ff]Amoxla[/color].
+  - Avali prefer meat-based foods, but can eat anything a human can with the right preparations.
 
   ## The Story
   <Box>
@@ -26,7 +26,7 @@
     <GuideEntityEmbed Entity="ClothingOuterSuitFire" Caption="Passive" />
   </Box>
 
-  Avali are [color=#1e90ff]extremely cold[/color], and space stations are usually too hot. Because of that, Avali must use life support to cool them into their temperature range of [color=#1e90ff]210[/color] to [color=#ffa500]280 K[/color] in a [color=#ff5000]293.15 K enviornment[/color]. However, they can still use passive life support with a major hit to their comfort by slowing them down. The passive systems let them naturally cool to their natural body temperature while providing near-perfect thermal insulation.
+  Avali are [color=#1e90ff]extremely cold[/color], and space stations are usually too hot. Because of that, Avali must use life support to cool them into their temperature range of [color=#1e90ff]210[/color] to [color=#ffa500]280 K[/color] in a [color=#ff5000]293.15 K environment[/color]. However, they can still use passive life support with a major hit to their comfort by slowing them down. The passive systems let them naturally cool to their natural body temperature while providing near-perfect thermal insulation.
 
   Most Avali prefer the passive approach because it always works without power or heat exhaustion. Avali also do not prefer active control because the in-sector cooling units barely cool to acceptable temperatures. When coming out of cryogenic sleep for the first time, Avali have cooling units with medium-capacity power cells.
 
