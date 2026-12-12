@@ -2,15 +2,44 @@
   # Avali
 
   <Box>
-    <GuideEntityEmbed Entity="MobAvali" Caption=""/>
+    <GuideEntityEmbed Entity="MobAvali" Caption="" Scale="2.5"/>
   </Box>
 
-  [color=#ffa500]Warning! This species is not recommended for new players due to their extremely cold biology[/color]
 
-  Avali are an extremely cold species, and [color=#ffa500]space stations are too hot normally[/color].
-  So, Avali must be wearing some kind of suit that protects them from the air nearly constantly. Avali initilly spawn with a fire suit on them, though a hardsuit is also fine for this purpose.
+  [color=#ffa500]Warning! This species isn't recommended for new players because of its extremely cold biology and roleplay accuracy.[/color]
 
-  Though, Avali have a slight buffer as their body tempature is normally 220K while their max tempataure is 280K. A normal station enviornment is around 290K
+ This is a basic overview of Avali. For more detail, read Todd’s Comprehensive Guide to Avali Lore for general stuff and the Persistence wiki for server-specific lore.
 
-  Avali deal Slash damage with their unarmed attack . They also take [color=#1e90ff]20% less Cold damage[/color] but [color=#ffa500]20% more Heat damage.[/color].
+  ### Quick Reference:
+  - [color=#1e90ff]220 K body temperature[/color] with a full range of [color=#1e90ff]210[/color] to [color=#ffa500]280 K[/color]. As a further note, they prefer 120kPa, but there is no mechanical effect for that.
+  - They start with Cooling units equipped with a fully charged medium-capacity power cell.
+  - Their attack deals slash while using the claws animation.
+  - They take [color=#ffa500]20% more[/color] heat damage but [color=#1e90ff]20% less[/color] cold damage.
+  - They only have 300u of Ammonia-Based/Anaerobic blood compared to the typical 600u. However, they do still breathe oxygen unlike the Vox. Furthermore, they [color=#ffa500]enter critical state at 80 total damage[/color], and [color=#ffa500]die at 160 total damage[/color].
+  - [color=#ffa500]Dexalin, Dexalin plus, and Saline[/color] are poisonous to Avali. They must use an ammonia varient of those called [color=#1e90ff]Amoxla[/color].
+  - Avali prefer meat-based foods, but can eat anything a human can with the right preparations.
+
+  ## The Story
+  <Box>
+    <GuideEntityEmbed Entity="CoolingUnit" Caption="Cooling Units" />
+    <GuideEntityEmbed Entity="SpaceHeater" Caption="Space Heaters" />
+    <GuideEntityEmbed Entity="ClothingOuterSuitFire" Caption="Passive" />
+  </Box>
+
+  Avali are [color=#1e90ff]extremely cold[/color], and space stations are usually too hot. Because of that, Avali must use life support to cool them into their temperature range of [color=#1e90ff]210[/color] to [color=#ffa500]280 K[/color] in a [color=#ff5000]293.15 K environment[/color]. However, they can still use passive life support with a major hit to their comfort by slowing them down. The passive systems let them naturally cool to their natural body temperature while providing near-perfect thermal insulation.
+
+  Most Avali prefer the passive approach because it always works without power or heat exhaustion. Avali also do not prefer active control because the in-sector cooling units barely cool to acceptable temperatures. When coming out of cryogenic sleep for the first time, Avali have cooling units with medium-capacity power cells.
+
+  Avali psychology doesn’t impact their biology much, but it is still important for understanding how they act. They are [color=#ffa500]pack-based creatures from hatching[/color]. Their packs are so important that they evolved with lower individual cognition and higher group cognition. Because of their lowered individual cognition, [color=#ffa500]the pack is the individual[/color] in their homeworld’s culture.
+
+  ## Roleplay
+
+  On a different note, it is important to ask yourself the five questions given by the creator of Avali, named Ryuujin, to roleplay this species accurately:
+  - “What if we had an alien race that was [color=#ffa500]highly pack-centric to the point of co-processing information[/color] and had lower self-cognition?”,
+  - “What if they relied [color=#ffa500]more on hearing than eyesight[/color] and had [color=#ffa500]low-temperature biology?[/color]”,
+  - “How would they [color=#ffa500]interpret the world?[/color]”,
+  - “What differences might they have in developing tech?”, and
+  - “[color=#ffa500]How would they view regular aliens?[/color]”
+
+  \-Nullnominal (Feel free to contact me for support about them downstreams!)
 </Document>
