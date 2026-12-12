@@ -1862,6 +1862,74 @@
     entries:
       CottonBurger: PlushieDies
 
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieShalz
+  name: Shaleez plushie
+  description: A plushie that looks almost exactly like Dies-in-Space. It's the mantle.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Objects/Fun/Plushies/Dies.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushieShalzSound
+      path: /Audio/Items/Toys/weh.ogg
+      params:
+        volume: -5
+  - type: EmitSoundOnLand
+    sound: *PlushieShalzSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieShalzSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieShalzSound
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      path: /Audio/Voice/Reptilian/reptilian_scream.ogg
+      params:
+        volume: -5
+        pitch: 1.5
+    transferAmount: 10
+  - type: Extractable
+    juiceSolution:
+      reagents:
+        - ReagentId: Blood
+          Quantity: 5
+  - type: Solution
+    solution:
+      maxVol: 30
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
+      - ReagentId: Lacerinol
+        Quantity: 5
+      - ReagentId: Puncturase
+        Quantity: 5
+      - ReagentId: Bruizine
+        Quantity: 5
+      - ReagentId: Bicaridine
+        Quantity: 5
+
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Voice/Reptilian/reptilian_scream.ogg
+      params:
+         volume: -5
+         pitch: 1.5
+  - type: Clothing
+    quickEquip: false
+    sprite: _Persistence14/Objects/Fun/Plushies/Dies.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.06"
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushieShalz
+
 - type: entity
   parent: BasePlushie
   id: PlushieRuby

@@ -163,6 +163,7 @@ food-sequence-cotton-burger-content-plushie-cade = cade
 food-sequence-cotton-burger-content-plushie-dawn = dawn
 food-sequence-cotton-burger-content-plushie-ana = ana
 food-sequence-cotton-burger-content-plushie-dies = dies
+food-sequence-cotton-burger-content-plushie-shalz = shalz
 food-sequence-cotton-burger-content-plushie-isolde = isolde
 food-sequence-cotton-burger-content-plushie-huna = huna
 food-sequence-cotton-burger-content-plushie-helena = helena
