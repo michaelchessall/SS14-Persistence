@@ -443,4 +443,11 @@ Entries:
   id: 55
   time: '2026-12-12T02:27:22.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1081
+- author: TheBweepers
+  changes:
+  - message: A new outfit has been made for the NCC Director of Hospitality! Featuring a white cap, and a pimped-up, swagged-out, black-and-white striped dress! You know, for mimes!
+    type: Add
+  id: 56
+  time: '2026-12-12T06:04:23.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1083
 Order: 0
