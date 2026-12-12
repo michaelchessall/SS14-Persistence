@@ -472,4 +472,11 @@ Entries:
   id: 58
   time: '2026-12-12T09:07:51.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1089
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Windows now have the correct health and resistances, instead of all having the same health as standard windows.
+    type: Fix
+  id: 59
+  time: '2026-12-12T09:11:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1082
 Order: 0
