@@ -479,4 +479,11 @@ Entries:
   id: 59
   time: '2026-12-12T09:11:36.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1082
+- author: Summerly56
+  changes:
+  - message: You can break titanium diagonal shuttle walls
+    type: Fix
+  id: 60
+  time: '2026-12-12T09:16:56.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1090
 Order: 0
