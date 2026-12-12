@@ -486,4 +486,11 @@ Entries:
   id: 60
   time: '2026-12-12T09:16:56.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1090
+- author: Summerly56
+  changes:
+  - message: Holobarriers are solid
+    type: Fix
+  id: 61
+  time: '2026-12-12T09:40:04.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1091
 Order: 0
