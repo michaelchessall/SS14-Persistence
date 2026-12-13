@@ -429,4 +429,68 @@ Entries:
   id: 53
   time: '2026-12-08T15:03:46.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
+- author: Zetaplx
+  changes:
+  - message: Flatpackers may now be access locked
+    type: Tweak
+  id: 54
+  time: '2026-12-12T02:08:24.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1080
+- author: Doctor-Slop
+  changes:
+  - message: Shaleez-Etaku plushie . finally
+    type: Add
+  id: 55
+  time: '2026-12-12T02:27:22.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1081
+- author: TheBweepers
+  changes:
+  - message: A new outfit has been made for the NCC Director of Hospitality! Featuring a white cap, and a pimped-up, swagged-out, black-and-white striped dress! You know, for mimes!
+    type: Add
+  id: 56
+  time: '2026-12-12T06:04:23.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1083
+- author: Zetaplx
+  changes:
+  - message: Self Activation artifacts now properly save their next activation time
+    type: Fix
+  - message: Reduced likelihood of Self Activation triggers
+    type: Tweak
+  - message: Reduces volume of all puddle artifact effects
+    type: Tweak
+  - message: Removed polymorph artifact effects from effect tables
+    type: Remove
+  - message: Restores Frezon as a deep artifact node effect
+    type: Add
+  id: 57
+  time: '2026-12-12T06:39:40.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1084
+- author: Summerly56
+  changes:
+  - message: Creating mining walls requires prying instead of screwing
+    type: Tweak
+  id: 58
+  time: '2026-12-12T09:07:51.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1089
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Windows now have the correct health and resistances, instead of all having the same health as standard windows.
+    type: Fix
+  id: 59
+  time: '2026-12-12T09:11:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1082
+- author: Summerly56
+  changes:
+  - message: You can break titanium diagonal shuttle walls
+    type: Fix
+  id: 60
+  time: '2026-12-12T09:16:56.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1090
+- author: Summerly56
+  changes:
+  - message: Holobarriers are solid
+    type: Fix
+  id: 61
+  time: '2026-12-12T09:40:04.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1091
 Order: 0

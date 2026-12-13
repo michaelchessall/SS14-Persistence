@@ -105,7 +105,7 @@
   description: A barrier of hard light that blocks movement, but pretty weak.
   components:
     - type: Physics
-      canCollide: false
+      canCollide: true
     - type: Sprite
       sprite: Structures/Holo/security.rsi
       state: icon

@@ -300,6 +300,16 @@
     Plasma: 100
 
 - type: latheRecipe
+  id: PlushieShalz
+  parent: BaseWehPlushieRecipe
+  result: PlushieShalz
+  completetime: 5
+  materials:
+    Cloth: 300
+    Cotton: 1000
+    PlasmaGlass: 50
+
+- type: latheRecipe
   id: PlushieKamryn
   parent: BasePlushieRecipe
   result: PlushieKamryn

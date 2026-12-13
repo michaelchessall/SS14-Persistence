@@ -1679,6 +1679,16 @@
   - sprite: _Persistence14/Objects/Fun/Plushies/Ruby.rsi
     state: icon
 
+#ShalzPlushie
+
+- type: foodSequenceElement
+  id: PlushieShalz
+  scale: 0.8, 0.8
+  name: food-sequence-cotton-burger-content-plushie-shalz
+  sprites:
+  - sprite: _Persistence14/Objects/Fun/Plushies/Dies.rsi
+    state: icon
+
 #Ian Toy
 
 - type: foodSequenceElement

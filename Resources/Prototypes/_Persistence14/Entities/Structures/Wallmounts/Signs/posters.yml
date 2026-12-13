@@ -13,7 +13,7 @@
   parent: PosterBase
   id: PosterLegitPyrotherapy
   name: "Pyrotherapy"
-  description: "An informational poster reminding medical staff of the proper procedures for pyrotherapy, almost all important information is burned off"
+  description: "An informational poster reminding medical staff of the proper procedures for pyrotherapy, almost all important information is burnt off."
   components:
   - type: Sprite
     sprite: Structures/Wallmounts/posters.rsi
