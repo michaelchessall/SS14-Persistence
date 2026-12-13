@@ -1,3 +1,4 @@
+// Persistence Start
 using Content.Server.Pinpointer;
 using Content.Shared.Pinpointer;
 using Content.Shared.StationTeleporter;
@@ -159,3 +160,4 @@ public sealed partial class StationTeleporterSystem
         return hash.ToHashCode();
     }
 }
+// Persistence End

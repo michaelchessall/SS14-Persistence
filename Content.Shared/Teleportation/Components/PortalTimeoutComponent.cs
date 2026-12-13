@@ -7,15 +7,16 @@ namespace Content.Shared.Teleportation.Components;
 ///     Attached to an entity after portal transit to mark that they should not immediately be portaled back.
 ///     at the end destination.
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent] // Persistence
 public sealed partial class PortalTimeoutComponent : Component
 {
     /// <summary>
     ///     The portal that was entered. Null if coming from a hand teleporter, etc.
     /// </summary>
-    [ViewVariables]
+    [ViewVariables] // Persistence
     public EntityUid? EnteredPortal;
 
+    // Persistence Start
     /// <summary>
     ///     Time elapsed since entering the portal.
     /// </summary>
@@ -27,4 +28,5 @@ public sealed partial class PortalTimeoutComponent : Component
     /// </summary>
     [ViewVariables]
     public bool HasExitedPortal;
+    // Persistence End
 }

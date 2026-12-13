@@ -1,3 +1,4 @@
+// Persistence Start
 using System.Numerics;
 using Content.IntegrationTests.Fixtures;
 using Content.Server._Persistence14.GameTicking;
@@ -271,3 +272,4 @@ public sealed class StationTeleporterLinkTest : GameTest
         await AssertLinked(t[0], t[1], false);
     }
 }
+// Persistence End
