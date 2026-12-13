@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._Persistence14.EntityVoid; // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
 using Content.Server.Administration;
 using Content.Server.Persistence.Systems;
 using Content.Shared.Administration;
@@ -17,6 +18,7 @@ public sealed class PersistenceLoadGridCommand : LocalizedEntityCommands
     [Dependency] private readonly IEntitySystemManager _system = default!;
     [Dependency] private readonly PersistenceSystem _persistence = default!;
     [Dependency] private IResourceManager _resource = default!;
+    [Dependency] private EntityVoidSystem _void = default!; // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
 
     public override string Command => "persistenceloadgrid";
 
@@ -91,6 +93,11 @@ public sealed class PersistenceLoadGridCommand : LocalizedEntityCommands
 
             opts.StoreYamlUids = storeUids;
         }
+
+        var path = new ResPath(args[1]);
+
+        // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
+        _void.StripDistanceJointMinLength(path);
 
         if (!_persistence.LoadGrid(new ResPath(args[1]), mapId, offset, rot, out var errorMessage, out var grid, opts))
         {

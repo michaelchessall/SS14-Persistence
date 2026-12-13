@@ -1,7 +1,7 @@
 - type: entity
   parent: [ BaseMachinePowered ]
   id: SalvageMagnetAnchored
-  name: threshold salvage magnetic isolator
+  name: threshold salvage magnetic
   description: Attracts debris floating about the threshold. Mysterious powers anchor this device to a fixed point in space.
   components:
   - type: Sprite
@@ -25,6 +25,7 @@
       shader: unshaded
   - type: Appearance
   - type: Rotatable
+    rotateWhileAnchored: true
   - type: Transform
     noRot: false
   - type: Anchorable
@@ -46,6 +47,7 @@
     channels:
     - Supply
   - type: SimpleStationAnchor
+
 
 - type: entity
   parent: [ BaseMachine ]

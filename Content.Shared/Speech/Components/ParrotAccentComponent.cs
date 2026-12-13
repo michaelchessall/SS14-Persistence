@@ -31,7 +31,7 @@ public sealed partial class ParrotAccentComponent : BaseAccentComponent
     /// ex: "How are you? AWWK! How!" - bad
     /// ex: "Look out, it's the captain! RAWWK! Captain!" - good
     /// </summary>
-    [DataField]
+    // [DataField] Persistence: Commented DataField TODO: Revert this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
     public float LongestWordMinLength = 5;
 
     /// <summary>
