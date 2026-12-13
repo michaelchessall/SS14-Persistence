@@ -1,12 +1,7 @@
-using System.Linq; // Persistence
-using System.Numerics; // Persistence
 using Content.Client.Stylesheets;
 using Content.Client.UserInterface.Controls;
-using Content.Shared.Atmos; // Persistence
 using Content.Shared.Input;
 using Content.Shared.Pinpointer;
-using Content.Shared.StationTeleporter; // Persistence
-using JetBrains.Annotations; // Persistence
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -19,7 +14,12 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
+using System.Numerics;
+using JetBrains.Annotations;
+using Content.Shared.Atmos;
+using System.Linq;
 using Robust.Shared.Utility;
+using Content.Shared.StationTeleporter; // Persistence
 namespace Content.Client.Pinpointer.UI;
 
 /// <summary>
