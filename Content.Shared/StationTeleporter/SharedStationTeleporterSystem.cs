@@ -245,7 +245,7 @@ public abstract partial class SharedStationTeleporterSystem : EntitySystem
         {
             _ambient.SetAmbience(ent, false);
 
-            if (args.HadLinks && _net.IsServer)
+            if (args.HadLinks && _net.IsServer && !TerminatingOrDeleted(xform.Coordinates.EntityId))
                 _audio.PlayPvs(ent.Comp.UnlinkSound, xform.Coordinates);
         }
 
