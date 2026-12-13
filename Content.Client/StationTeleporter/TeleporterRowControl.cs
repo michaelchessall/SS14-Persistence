@@ -122,6 +122,7 @@ public sealed class TeleporterRowControl : PanelContainer
         rightBox.AddChild(LinkButton);
     }
 }
+
 public sealed class TeleporterButton : Button
 {
     public int IndexInTable;
