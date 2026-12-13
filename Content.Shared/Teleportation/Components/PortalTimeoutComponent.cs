@@ -3,26 +3,25 @@ using Robust.Shared.GameStates;
 namespace Content.Shared.Teleportation.Components;
 
 /// <summary>
-///     Attached to an entity after portal transit to mark that they should not immediately be portaled back
+///     persistence
+///     Attached to an entity after portal transit to mark that they should not immediately be portaled back.
 ///     at the end destination.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent]
 public sealed partial class PortalTimeoutComponent : Component
 {
     /// <summary>
     ///     The portal that was entered. Null if coming from a hand teleporter, etc.
     /// </summary>
-    [ViewVariables, DataField, AutoNetworkedField]
+    [ViewVariables]
     public EntityUid? EnteredPortal;
 
-    // Persistence
     /// <summary>
-    ///     Time remaining before the portal timeout expires.
+    ///     Time elapsed since entering the portal.
     /// </summary>
     [ViewVariables]
-    public float TimeRemaining;
+    public float ElapsedTime;
 
-    // Persistence
     /// <summary>
     ///     Whether the entity has exited the destination portal.
     /// </summary>

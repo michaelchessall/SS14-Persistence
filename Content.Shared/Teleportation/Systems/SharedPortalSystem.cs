@@ -46,8 +46,9 @@ public abstract partial class SharedPortalSystem : EntitySystem
     private static readonly ProtoId<TagPrototype> PreventCollisionTag = "PreventPortalCollision";
 
     private const int MaxRandomTeleportAttempts = 20;
-    private const float PortalTimeoutDuration = 1f; // Persistence
-
+    private const float PortalTimeoutDuration = 0.5f; // Persistence
+    private float _timeoutUpdateAccumulator;
+    private const float TimeoutUpdateInterval = 1f;
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -150,10 +151,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
                 var timeout = EnsureComp<PortalTimeoutComponent>(subject);
 
                 timeout.EnteredPortal = ent;
-                timeout.TimeRemaining = PortalTimeoutDuration; // Persistence
-                timeout.HasExitedPortal = false; // Persistence
-
-                Dirty(subject, timeout);
+                timeout.ElapsedTime = -_timeoutUpdateAccumulator; // persistence
+                timeout.HasExitedPortal = false; // persistence
             }
 
             TeleportEntity(ent, subject, Transform(targetEnt.Owner).Coordinates, targetEnt.Owner);
@@ -175,16 +174,11 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
-        if (!_netMan.IsServer) // Persistence
+        if (!_netMan.IsServer)
             return;
 
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
-        {
-            timeout.HasExitedPortal = true; // Persistence
-
-            if (timeout.TimeRemaining <= 0f) // Persistence
-                RemCompDeferred<PortalTimeoutComponent>(subject);
-        }
+            timeout.HasExitedPortal = true;
     }
 
     /// <summary>
@@ -309,17 +303,25 @@ public abstract partial class SharedPortalSystem : EntitySystem
         if (!_netMan.IsServer)
             return;
 
+        _timeoutUpdateAccumulator += frameTime;
+
+        if (_timeoutUpdateAccumulator < TimeoutUpdateInterval)
+            return;
+
+        var elapsed = _timeoutUpdateAccumulator;
+        _timeoutUpdateAccumulator = 0f;
+
         var query = EntityQueryEnumerator<PortalTimeoutComponent>();
 
         while (query.MoveNext(out var uid, out var timeout))
         {
-            if (timeout.TimeRemaining <= 0f)
-                continue;
+            timeout.ElapsedTime += elapsed;
 
-            timeout.TimeRemaining -= frameTime;
-
-            if (timeout.TimeRemaining <= 0f && timeout.HasExitedPortal)
+            if (timeout.ElapsedTime >= PortalTimeoutDuration * 2f ||
+                (timeout.ElapsedTime >= PortalTimeoutDuration && timeout.HasExitedPortal))
+            {
                 RemCompDeferred<PortalTimeoutComponent>(uid);
+            }
         }
     }
 }
