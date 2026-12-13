@@ -121,13 +121,10 @@ public sealed class TeleporterRowControl : PanelContainer
         };
         rightBox.AddChild(LinkButton);
     }
-
-    // Persistence Start
-    public sealed class TeleporterButton : Button
-    {
-        public int IndexInTable;
-        public NetEntity TeleporterUid;
-        public EntityCoordinates? Coordinates;
-    }
-    // Persistence End
+}
+public sealed class TeleporterButton : Button
+{
+    public int IndexInTable;
+    public NetEntity TeleporterUid;
+    public EntityCoordinates? Coordinates;
 }
