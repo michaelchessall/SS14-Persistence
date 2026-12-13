@@ -486,6 +486,56 @@ public partial class NavMapControl : MapGridControl
     }
 
     // Persistence
+    /// <summary>
+    /// Returns whether the remote grid's complete chunk bounds intersect this control.
+    /// The bounds are transformed by their four corners, so rotated grids are handled
+    /// without incorrectly culling a grid whose origin is outside the viewport.
+    /// </summary>
+    private bool IsRemoteGridVisible(
+        StationTeleporterGridData remoteGrid,
+        Matrix3x2 inverse,
+        Vector2 offset)
+    {
+        if (remoteGrid.Chunks.Count == 0 || remoteGrid.TileSize <= 0)
+            return false;
+
+        var minChunkX = int.MaxValue;
+        var minChunkY = int.MaxValue;
+        var maxChunkX = int.MinValue;
+        var maxChunkY = int.MinValue;
+
+        foreach (var chunk in remoteGrid.Chunks)
+        {
+            minChunkX = Math.Min(minChunkX, chunk.Origin.X);
+            minChunkY = Math.Min(minChunkY, chunk.Origin.Y);
+            maxChunkX = Math.Max(maxChunkX, chunk.Origin.X);
+            maxChunkY = Math.Max(maxChunkY, chunk.Origin.Y);
+        }
+
+        var chunkWorldSize = SharedNavMapSystem.ChunkSize * remoteGrid.TileSize;
+        var min = new Vector2(
+            minChunkX * chunkWorldSize,
+            minChunkY * chunkWorldSize);
+        var max = new Vector2(
+            (maxChunkX + 1) * chunkWorldSize,
+            (maxChunkY + 1) * chunkWorldSize);
+
+        var topLeft = RemoteToScreen(remoteGrid, min, inverse, offset);
+        var topRight = RemoteToScreen(remoteGrid, new Vector2(max.X, min.Y), inverse, offset);
+        var bottomRight = RemoteToScreen(remoteGrid, max, inverse, offset);
+        var bottomLeft = RemoteToScreen(remoteGrid, new Vector2(min.X, max.Y), inverse, offset);
+
+        var screenMin = Vector2.Min(Vector2.Min(topLeft, topRight), Vector2.Min(bottomRight, bottomLeft));
+        var screenMax = Vector2.Max(Vector2.Max(topLeft, topRight), Vector2.Max(bottomRight, bottomLeft));
+        var viewportMax = (Vector2)PixelSize;
+
+        return screenMax.X >= 0f &&
+               screenMax.Y >= 0f &&
+               screenMin.X <= viewportMax.X &&
+               screenMin.Y <= viewportMax.Y;
+    }
+
+    // Persistence
     private void DrawRemoteDirectionalRects(
     DrawingHandleScreen handle,
     StationTeleporterGridData remoteGrid,
@@ -571,7 +621,7 @@ public partial class NavMapControl : MapGridControl
 
         foreach (var remoteGrid in _remoteGrids)
         {
-            if (remoteGrid.TileSize <= 0)
+            if (!IsRemoteGridVisible(remoteGrid, inverse, offset))
                 continue;
 
             foreach (var chunk in remoteGrid.Chunks)
@@ -606,7 +656,7 @@ public partial class NavMapControl : MapGridControl
 
         foreach (var remoteGrid in _remoteGrids)
         {
-            if (remoteGrid.TileSize <= 0)
+            if (!IsRemoteGridVisible(remoteGrid, inverse, offset))
                 continue;
 
             foreach (var chunk in remoteGrid.Chunks)
