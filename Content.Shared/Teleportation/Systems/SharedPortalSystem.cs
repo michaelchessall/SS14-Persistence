@@ -47,8 +47,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
     private const int MaxRandomTeleportAttempts = 20;
     private const float PortalTimeoutDuration = 0.5f; // Persistence
-    private float _timeoutUpdateAccumulator;
-    private const float TimeoutUpdateInterval = 1f;
+    private float _timeoutUpdateAccumulator; // Persistence
+    private const float TimeoutUpdateInterval = 1f; // Persistence
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -145,7 +145,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
                 return; // TODO: It would make more sense to pick another...
             }
 
-            // If the target is another portal, prevent immediately teleporting back.
+            // If the target is another portal, prevent immediately teleporting back. // Persistence
             if (HasComp<PortalComponent>(targetEnt.Owner))
             {
                 var timeout = EnsureComp<PortalTimeoutComponent>(subject);
@@ -174,11 +174,11 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
-        if (!_netMan.IsServer)
-            return;
+        if (!_netMan.IsServer) // Persistence
+            return; // Persistence
 
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
-            timeout.HasExitedPortal = true;
+            timeout.HasExitedPortal = true; // Persistence
     }
 
     /// <summary>
