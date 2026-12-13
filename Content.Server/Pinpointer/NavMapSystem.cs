@@ -64,6 +64,7 @@ public sealed partial class NavMapSystem : SharedNavMapSystem
         RefreshGrid(ev.GridId, comp, Comp<MapGridComponent>(ev.GridId));
     }
 
+    // Persistence
     /// <summary>
     /// Ensures a grid has populated nav-map data, initializing it from its current tiles when necessary.
     /// </summary>

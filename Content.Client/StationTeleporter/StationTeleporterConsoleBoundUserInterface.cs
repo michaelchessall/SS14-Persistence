@@ -43,6 +43,7 @@ public sealed class StationTeleporterConsoleBoundUserInterface(EntityUid owner, 
         }
     }
 
+    // Persistence
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
         base.ReceiveMessage(message);

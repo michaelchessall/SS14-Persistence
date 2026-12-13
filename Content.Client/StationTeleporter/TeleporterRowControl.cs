@@ -99,15 +99,14 @@ public sealed class TeleporterRowControl : PanelContainer
 
 
         // Link/Unlink button
-        // Link/Unlink button
         var buttonLoc = "teleporter-console-user-interface-start-connection";
 
-        if (linked)
-            buttonLoc = "teleporter-console-user-interface-cut-connection";
-        else if (!teleporter.Powered)
+        if (!teleporter.Powered)
             buttonLoc = "teleporter-console-user-interface-no-power";
         else if (!teleporter.CanConnect)
             buttonLoc = "teleporter-console-user-interface-connection-oor";
+        else if (linked) // Persistence
+            buttonLoc = "teleporter-console-user-interface-cut-connection";
 
         LinkButton = new TeleporterButton
         {
@@ -118,7 +117,7 @@ public sealed class TeleporterRowControl : PanelContainer
             SetWidth = 200f,
 
             // Existing links can always be manually removed.
-            Disabled = !linked && (!teleporter.Powered || !teleporter.CanConnect),
+            Disabled = !linked && (!teleporter.Powered || !teleporter.CanConnect), // Persistence: Add !linked &&
         };
         rightBox.AddChild(LinkButton);
     }
