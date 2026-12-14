@@ -256,8 +256,6 @@
   - type: RadarConsole
     maxRange: 512
   - type: PointLight
-    radius: 1.5
-    energy: 4.0
     color: "#43ccb5"
     radius: 2.5 #SL
     energy: 1.5 #SL
