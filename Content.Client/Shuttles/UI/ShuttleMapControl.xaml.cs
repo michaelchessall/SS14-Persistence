@@ -73,7 +73,19 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     private readonly List<IMapObject> _mapObjects = new();
     private readonly Dictionary<Color, List<Vector2>> _verts = new();
     private readonly Dictionary<Color, List<Vector2>> _edges = new();
-    private readonly Dictionary<Color, List<(Vector2 Position, string Text, float Scale)>> _strings = new();
+    private readonly List<MapLabel> _labels = new();
+    private readonly LabelStacks _stacks = new();
+    private Vector2 _pressPosition;
+
+    /// <summary>
+    /// How far the mouse can move, in UI units, for a press to still count as a click and not a drag.
+    /// </summary>
+    private const float ClickRange = 5f;
+
+    /// <summary>
+    /// How close the mouse has to be, in UI units, to force a marker's label to show.
+    /// </summary>
+    private const float LabelHoverRange = 16f;
     private readonly List<ShuttleExclusionObject> _viewportExclusions = new();
 
     public ShuttleMapControl() : base(256f, 4096f, 4096f)
@@ -120,8 +132,24 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         base.MouseMove(args);
     }
 
+    protected override void KeyBindDown(GUIBoundKeyEventArgs args)
+    {
+        base.KeyBindDown(args);
+
+        if (args.Function == EngineKeyFunctions.UIClick)
+            _pressPosition = args.RelativePixelPosition;
+    }
+
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
+        if (args.Function == EngineKeyFunctions.UIClick &&
+            (args.RelativePixelPosition - _pressPosition).Length() <= ClickRange * UIScale &&
+            _stacks.Click(args.RelativePixelPosition))
+        {
+            base.KeyBindUp(args);
+            return;
+        }
+
         if (FtlMode && ViewingMap != MapId.Nullspace)
         {
             if (args.Function == EngineKeyFunctions.UIClick)
@@ -151,6 +179,9 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
     {
+        if (_stacks.Scroll(args.RelativePixelPosition, args.Delta.Y))
+            return;
+
         // Scroll handles FTL rotation if you're in FTL mode.
         if (FtlMode)
         {
@@ -252,7 +283,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         base.Draw(handle);
 
         if (ViewingMap == MapId.Nullspace)
+        {
+            _stacks.Close();
             return;
+        }
 
         var mapObjects = _mapObjects;
         DrawRecenter();
@@ -261,6 +295,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         {
             DrawBacking(handle);
             DrawNoSignal(handle);
+            _stacks.Close();
             return;
         }
 
@@ -330,7 +365,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         _verts.Clear();
         _edges.Clear();
-        _strings.Clear();
+        _labels.Clear();
 
         // Add beacons if relevant.
         var beaconsOnly = _shuttles.IsBeaconMap(viewedMapUid);
@@ -354,8 +389,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 AddMapObject(existingEdges, existingVerts, mapObject);
                 _beacons.Add(mapO);
 
-                var existingStrings = _strings.GetOrNew(beaconColor);
-                existingStrings.Add((beaconUiPos, beaconName, 1f));
+                _labels.Add(new MapLabel(EntManager.GetEntity(((ShuttleBeaconObject) mapO).Entity), beaconUiPos, beaconName, 1f, beaconColor, 2, false,
+                    (coords.Position - Offset).LengthSquared()));
             }
         }
 
@@ -414,8 +449,11 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
             var designation = iffComp?.Designation ?? IFFDesignation.Other;
             var labelScale = designation == IFFDesignation.Station ? 1.3f : 1f;
-            var existingStrings = _strings.GetOrNew(gridColor);
-            existingStrings.Add((gridUiPos, iffText, labelScale));
+            var self = grid.Owner == _shuttleEntity;
+            var priority = self ? 0 : designation == IFFDesignation.Station ? 1 : 3;
+
+            _labels.Add(new MapLabel(grid.Owner, gridUiPos, iffText, labelScale, gridColor, priority,
+                !self && ShouldFade(iffComp), (gridPos - Offset).LengthSquared()));
         }
 
         // Batch the colors whoopie
@@ -430,19 +468,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             handle.DrawPrimitives(DrawPrimitiveTopology.LineList, sendEdges, color);
         }
 
-        foreach (var (color, sendStrings) in _strings)
-        {
-            var adjustedColor = Color.FromSrgb(color);
-
-            foreach (var (gridUiPos, iffText, labelScale) in sendStrings)
-            {
-                var textWidth = handle.GetDimensions(_font, iffText, labelScale);
-                handle.DrawString(_font, gridUiPos + textWidth with { X = -textWidth.X / 2f, Y = textWidth.Y * UIScale }, iffText, labelScale, adjustedColor);
-            }
-        }
-
         var mousePos = _inputs.MouseScreenPosition;
         var mouseLocalPos = GetLocalPosition(mousePos);
+
+        DrawLabels(handle, mousePos.Window != WindowId.Invalid ? mouseLocalPos : null);
 
         // Draw dotted line from our own shuttle entity to mouse.
         if (FtlMode)
@@ -519,7 +548,96 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         mapOffset = InverseMapPosition(mapOffset);
         var coordsText = $"{mapOffset.X:0.0}, {mapOffset.Y:0.0}";
         DrawData(handle, coordsText);
+
+        // Last so the list is on top.
+        _stacks.DrawList(handle, _font);
     }
+
+    /// <summary>
+    /// Draws marker labels, stacking any that would overlap a more important one.
+    /// Hovering a marker always shows its label.
+    /// </summary>
+    private void DrawLabels(DrawingHandleScreen handle, Vector2? mousePos)
+    {
+        _stacks.Begin(handle, _font, PixelSize);
+
+        MapLabel? hovered = null;
+        var hoveredShown = false;
+
+        if (mousePos != null)
+        {
+            var nearest = LabelHoverRange * UIScale;
+
+            foreach (var label in _labels)
+            {
+                var distance = (label.MarkerPosition - mousePos.Value).Length();
+
+                if (distance > nearest)
+                    continue;
+
+                nearest = distance;
+                hovered = label;
+            }
+        }
+
+        // Priority first, then whatever is nearest the middle of the view.
+        _labels.Sort(static (x, y) =>
+        {
+            var compare = x.Priority.CompareTo(y.Priority);
+            return compare != 0 ? compare : x.Distance.CompareTo(y.Distance);
+        });
+
+        foreach (var label in _labels)
+        {
+            // Filtered out grids only get a label when hovered.
+            if (label.Faded)
+                continue;
+
+            var (position, size) = GetLabelBounds(handle, label);
+
+            // Don't let off-screen labels take up room.
+            if (position.X > PixelWidth || position.Y > PixelHeight || position.X + size.X < 0 || position.Y + size.Y < 0)
+                continue;
+
+            var color = Color.FromSrgb(label.Color);
+
+            if (!_stacks.TryAdd(new StackLabel(label.Key, label.Text, position, size, color), out var placed, out _))
+                continue;
+
+            if (label == hovered)
+                hoveredShown = true;
+
+            handle.DrawString(_font, placed, label.Text, label.Scale, color);
+        }
+
+        _stacks.DrawBadges(handle, _font);
+
+        // Drawn last so it sits on top.
+        if (!hoveredShown && hovered is { } top && !_stacks.IsOver(mousePos!.Value))
+        {
+            var color = top.Faded ? top.Color.WithAlpha(MathF.Min(1f, top.Color.A / SortFadeMultiplier)) : top.Color;
+            var (position, size) = GetLabelBounds(handle, top);
+            handle.DrawRect(UIBox2.FromDimensions(position, size), BackingColor);
+            handle.DrawString(_font, position, top.Text, top.Scale, Color.FromSrgb(color));
+        }
+    }
+
+    private (Vector2 Position, Vector2 Size) GetLabelBounds(DrawingHandleScreen handle, MapLabel label)
+    {
+        var size = handle.GetDimensions(_font, label.Text, label.Scale);
+        var position = label.MarkerPosition + new Vector2(-size.X / 2f, size.Y * UIScale);
+        return (position, size);
+    }
+
+    private record struct MapLabel(
+        EntityUid Key,
+        Vector2 MarkerPosition,
+        string Text,
+        float Scale,
+        Color Color,
+        int Priority,
+        bool Faded,
+        float Distance);
 
     private bool ShouldFade(IFFComponent? iff)
     {
