@@ -56,7 +56,7 @@
     - type: StaticPrice
       price: 75
     - type: RequireProjectileTarget
-    - type: ESSparkOnHit
+    #- type: ESSparkOnHit
 
 - type: entity
   id: PoweredFloorLightEmpty
