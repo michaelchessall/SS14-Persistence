@@ -1,3 +1,6 @@
+using System.IO;
+using System.Linq;
+using System.Text;
 using Content.Shared._Persistence14.EntityVoid;
 using Content.Shared._Persistence14.PersistentIdentifier;
 using Robust.Server.GameObjects;
@@ -53,6 +56,9 @@ public sealed partial class EntityVoidSystem : EntitySystem
 
         var path = BuildPath(persistentId);
 
+        // TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
+        StripDistanceJointMinLength(path);
+
         if (!_mapLoader.TryLoadEntity(path, out var entity))
             return false;
 
@@ -68,6 +74,56 @@ public sealed partial class EntityVoidSystem : EntitySystem
         RemoveEntity(persistentId);
 
         return true;
+    }
+
+    /// <summary>
+    /// Rewrite the file located at a given path with any lines containing 'minLength:' removed.
+    /// Original file will be stored as `<paramref name="path"/>-pre-strip_yyyy-MM-dd-THH-mm-ss` as a backup in case of emergency
+    /// TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
+    /// </summary>
+    /// <param name="path">ResPath filepath to rewrite with no minLength lines</param>
+    public void StripDistanceJointMinLength(ResPath path)
+    {
+        path = path.ToRootedPath(); // the path the final file should use
+        var oldPath = new ResPath(path + "-pre-strip_" + DateTime.Now.ToString("yyyy-MM-dd_THH-mm-ss")).ToRootedPath(); // save a backup before we make edits
+
+        if (!_resourceManager.UserData.Exists(path))
+            return; // not this functions problem, don't call this with a non-existent path without checking it in your calling function
+
+        if (_resourceManager.UserData.Exists(oldPath))
+            _resourceManager.UserData.Delete(oldPath);
+
+        _resourceManager.UserData.Rename(path, oldPath);
+
+        using var src = new StreamReader(
+            _resourceManager.UserData.Open(oldPath, FileMode.Open, FileAccess.Read, FileShare.Read),
+            Encoding.UTF8, detectEncodingFromByteOrderMarks: true, bufferSize: 1 << 20);
+
+        using var dst = new StreamWriter(
+            _resourceManager.UserData.Open(path, FileMode.Create, FileAccess.Write, FileShare.None),
+            new UTF8Encoding(encoderShouldEmitUTF8Identifier: false), bufferSize: 1 << 20);
+
+        string? line;
+        while ((line = src.ReadLine()) is not null)
+        {
+            if (line.IndexOf("minLength:", StringComparison.Ordinal) >= 0)
+                continue;
+            dst.WriteLine(line);
+        }
+
+        dst.Close();
+
+
+        // Dispose flushes+closes; file already truncated by FileMode.Create.
+
+
+// or: using var w = res.UserData.OpenWriteText(path); w.Write(...);
+
+        // var keptLines = File.ReadLines(path.ToString())
+        //     .Where(line => !line.Contains("minLength:"))
+        //     .ToList();
+        //
+        // File.WriteAllLines(path.ToString(), keptLines);
     }
 
     /// <summary>
