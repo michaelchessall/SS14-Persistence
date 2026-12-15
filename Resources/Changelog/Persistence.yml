@@ -500,4 +500,31 @@ Entries:
   id: 62
   time: '2026-12-13T16:04:07.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1085
+- author: Summerly56
+  changes:
+  - message: You can build stem sinks again
+    type: Fix
+  id: 63
+  time: '2026-12-15T01:58:09.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1094
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: The types of crystals that can be created by mixing water, sugar, and ethanol are now consistent with upstream.
+    type: Tweak
+  - message: Mixing enough water, sugar, and ethanol to create multiple crystals no longer only creates one.
+    type: Fix
+  id: 64
+  time: '2026-12-15T04:31:43.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1093
+- author: Nitro2030ce
+  changes:
+  - message: 360 degree light aiming
+    type: Tweak
+  - message: better machine lights
+    type: Tweak
+  - message: floor lights
+    type: Add
+  id: 65
+  time: '2026-12-15T10:02:53.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1097
 Order: 0
