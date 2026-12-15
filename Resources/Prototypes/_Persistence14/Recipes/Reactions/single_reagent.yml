@@ -17,3 +17,14 @@
       amount: 1
   products:
     Water: 1
+
+- type: reaction
+  id: CarbonDioxideCreation
+  impact: Low
+  reactants:
+    Carbon:
+      amount: 1
+    Oxygen:
+      amount: 2
+  products:
+    CarbonDioxide: 3
