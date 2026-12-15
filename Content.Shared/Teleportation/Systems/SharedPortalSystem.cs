@@ -39,14 +39,16 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private PersistentIdentifierSystem _pid = default!;
     [Dependency] private LinkedEntitySystem _link = default!;
-
+    [Dependency] private ISharedPlayerManager _playerManager = default!; // Persistence
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
     private static readonly ProtoId<TagPrototype> ShowTraverseVerbTag = "AllowPortalTraversal";
     private static readonly ProtoId<TagPrototype> PreventCollisionTag = "PreventPortalCollision";
 
     private const int MaxRandomTeleportAttempts = 20;
-
+    private const float PortalTimeoutDuration = 0.5f; // Persistence
+    private float _timeoutUpdateAccumulator; // Persistence
+    private const float TimeoutUpdateInterval = 1f; // Persistence
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -143,12 +145,14 @@ public abstract partial class SharedPortalSystem : EntitySystem
                 return; // TODO: It would make more sense to pick another...
             }
 
+            // If the target is another portal, prevent immediately teleporting back. // Persistence
             if (HasComp<PortalComponent>(targetEnt.Owner))
             {
-                // if target is a portal, signal that they shouldn't be immediately teleported back
                 var timeout = EnsureComp<PortalTimeoutComponent>(subject);
+
                 timeout.EnteredPortal = ent;
-                Dirty(subject, timeout);
+                timeout.ElapsedTime = -_timeoutUpdateAccumulator; // persistence
+                timeout.HasExitedPortal = false; // persistence
             }
 
             TeleportEntity(ent, subject, Transform(targetEnt.Owner).Coordinates, targetEnt.Owner);
@@ -170,11 +174,11 @@ public abstract partial class SharedPortalSystem : EntitySystem
 
         var subject = args.OtherEntity;
 
-        // if they came from a different portal, remove the timeout
+        if (!_netMan.IsServer) // Persistence
+            return; // Persistence
+
         if (TryComp<PortalTimeoutComponent>(subject, out var timeout) && timeout.EnteredPortal != ent)
-        {
-            RemCompDeferred<PortalTimeoutComponent>(subject);
-        }
+            timeout.HasExitedPortal = true; // Persistence
     }
 
     /// <summary>
@@ -256,8 +260,9 @@ public abstract partial class SharedPortalSystem : EntitySystem
         if (!playSound)
             return;
 
-        _audio.PlayPredicted(departureSound, ent, subject);
+        _audio.PlayPredicted(departureSound, ent, subject); // Persistence todo: fix traveler sound here  i hate this and could not get it to work properly
         _audio.PlayPredicted(arrivalSound, subject, subject);
+        _audio.PlayGlobal(arrivalSound, subject);
     }
 
     /// <summary>
@@ -289,5 +294,33 @@ public abstract partial class SharedPortalSystem : EntitySystem
     protected virtual void LogTeleport(EntityUid portal, EntityUid subject, EntityCoordinates source,
         EntityCoordinates target)
     {
+    }
+
+    // Persistence
+    public override void Update(float frameTime)
+    {
+        if (!_netMan.IsServer)
+            return;
+
+        _timeoutUpdateAccumulator += frameTime;
+
+        if (_timeoutUpdateAccumulator < TimeoutUpdateInterval)
+            return;
+
+        var elapsed = _timeoutUpdateAccumulator;
+        _timeoutUpdateAccumulator = 0f;
+
+        var query = EntityQueryEnumerator<PortalTimeoutComponent>();
+
+        while (query.MoveNext(out var uid, out var timeout))
+        {
+            timeout.ElapsedTime += elapsed;
+
+            if (timeout.ElapsedTime >= PortalTimeoutDuration * 2f ||
+                (timeout.ElapsedTime >= PortalTimeoutDuration && timeout.HasExitedPortal))
+            {
+                RemCompDeferred<PortalTimeoutComponent>(uid);
+            }
+        }
     }
 }
