@@ -789,10 +789,10 @@
   components:
   - type: Computer
     board: BodyScannerComputerCircuitboard
+  - type: AmbientMusicMarkerMedical
   # Starlight Start - Immersive Lighting PR
   - type: PointLight
     color: "#1f8c28"
-  - type: AmbientMusicMarkerMedical
     radius: 2.5
     energy: 1.5
   # Starlight End
@@ -1009,12 +1009,12 @@
           type: WiresBoundUserInterface
   - type: Computer
     board: RadarConsoleCircuitboard
-  # Starlight Start - Immersive Lighting PR
-  - type: PointLight
-    color: "#e6e227"
   - type: Upgradeable
     upgrades:
       RangeLuminal : 0
+  # Starlight Start - Immersive Lighting PR
+  - type: PointLight
+    color: "#e6e227"
     radius: 2.5
     energy: 1.5
   # Starlight End
