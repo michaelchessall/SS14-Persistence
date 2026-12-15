@@ -507,4 +507,13 @@ Entries:
   id: 63
   time: '2026-12-15T01:58:09.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1094
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: The types of crystals that can be created by mixing water, sugar, and ethanol are now consistent with upstream.
+    type: Tweak
+  - message: Mixing enough water, sugar, and ethanol to create multiple crystals no longer only creates one.
+    type: Fix
+  id: 64
+  time: '2026-12-15T04:31:43.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1093
 Order: 0
