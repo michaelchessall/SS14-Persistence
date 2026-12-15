@@ -549,4 +549,11 @@ Entries:
   id: 67
   time: '2026-12-15T19:47:55.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1100
+- author: Gouzebumps
+  changes:
+  - message: added minTemp to CarbonDioxideCreation
+    type: Tweak
+  id: 68
+  time: '2026-12-15T22:11:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1101
 Order: 0
