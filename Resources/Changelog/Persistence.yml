@@ -527,4 +527,15 @@ Entries:
   id: 65
   time: '2026-12-15T10:02:53.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1097
+- author: Gouzebumps
+  changes:
+  - message: Added the Beverage Brewer, allowing all drink recipes to be crafted from solid ingredients and liquid reagents in automatically scaled batches.
+    type: Add
+  - message: Added 14 new drink crops, including barley, hops, coffee, coconut, pomegranate, cranberry, agave, juniper, wormwood, anise, ginger, sarsaparilla, cinchona, and mint.
+    type: Add
+  - message: Added fully craftable recipes for 166 drinks, including Carbon Dioxide production for soda water and guidebook recipe pages.
+    type: Add
+  id: 66
+  time: '2026-12-15T18:43:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1098
 Order: 0
