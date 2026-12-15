@@ -538,4 +538,15 @@ Entries:
   id: 66
   time: '2026-12-15T18:43:49.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1098
+- author: Cluckers1
+  changes:
+  - message: Added a new tier 3 solar legion hardsuit to the resonance market.
+    type: Add
+  - message: ERT leader hardsuits are now unbaggable.
+    type: Tweak
+  - message: Fixed sprite pathing issue with ATM.
+    type: Fix
+  id: 67
+  time: '2026-12-15T19:47:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1100
 Order: 0
