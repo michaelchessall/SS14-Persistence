@@ -1478,7 +1478,7 @@
       CottonBurger: PlushieCade
 
 - type: entity
-  parent: BasePlushie
+  parent: [BasePlushie, BaseEngineeringContraband]
   id: PlushieEva
   name: Eva plushie
   description: Glued into her modified HOS hardsuit, this little troublemaker is ready for anything! Just don't let her talk you into trouble or donating illegal stuff to engineering. Do not feed to space ticks or security.
