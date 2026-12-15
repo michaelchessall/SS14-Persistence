@@ -556,4 +556,17 @@ Entries:
   id: 68
   time: '2026-12-15T22:11:21.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1101
+- author: nathan736
+  changes:
+  - message: Teleporter controller UI is Significantly more user friendly
+    type: Tweak
+  - message: portals now stop you from rapidly teleporting back and forth
+    type: Fix
+  - message: Teleporters now restart when power flickering occurs
+    type: Add
+  - message: removed portal exploit that allowed for unlimited range portals in some edge cases
+    type: Fix
+  id: 69
+  time: '2026-12-15T23:53:09.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1062
 Order: 0
