@@ -21,6 +21,7 @@
 - type: reaction
   id: CarbonDioxideCreation
   impact: Low
+  minTemp: 373.15
   reactants:
     Carbon:
       amount: 1
