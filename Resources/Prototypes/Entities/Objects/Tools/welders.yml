@@ -81,11 +81,13 @@
       collection: Welder
     qualities: [ Welding ]
   - type: Welder
+    fuelConsumption: 0.8
   - type: PointLight
     enabled: false
-    radius: 1.5
+    radius: 1.8
     color: orange
     netsync: false
+    energy: 1.2
   - type: ItemTogglePointLight
   - type: Appearance
   - type: RequiresEyeProtection
@@ -131,6 +133,8 @@
       Steel: 180
       Aluminium: 180
       Copper: 180
+  - type: PointLight
+    color: "#e6b45f"
   - type: Tool
     speedModifier: 1.1
   - type: Solution
@@ -149,6 +153,8 @@
     sprite: Objects/Tools/welder_industrialadv.rsi
   - type: Tool
     speedModifier: 1.3
+  - type: PointLight
+    color: "#fafccb"
   - type: Solution
     solution:
       maxVol: 750 #persi adjustment
@@ -170,8 +176,6 @@
   - type: Item
     sprite: Objects/Tools/welder_experimental.rsi
   - type: PointLight
-    enabled: false
-    radius: 1.5
     color: lightblue
   - type: Welder
     fuelReagent: WeldingFuel # just gonna use welding fuel as fuel for now, in the future I would like to make it use powercells
@@ -206,12 +210,13 @@
     size: Tiny
     sprite: Objects/Tools/welder_mini.rsi
   - type: Tool
-    speedModifier: 0.7
+    speedModifier: 0.4
   - type: Welder
     canRefill: false
+    fuelConsumption: 0.5
   - type: PointLight
     enabled: false
-    radius: 1.0
+    radius: 2
     color: orange
   - type: PhysicalComposition
     materialComposition:

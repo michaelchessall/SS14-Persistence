@@ -69,7 +69,7 @@
   - type: ExaminableDamage
     messages: StructureDamageMessages
   - type: Repairable
-    fuelCost: 2
+    fuelCost: 0.5
     damageValue: -40
     doAfterDelay: 2
   - type: DamageVisuals # Diagonal walls need a diff texture for the damagevisuals
