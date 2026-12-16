@@ -109,9 +109,11 @@
       - WhitelistChameleon
 
 ## Holsters
-
+# Persistence: Added ClothingbeltHolsterJackboot to give them the storage function of the jackboots to give them slightly more utility(Rex)
 - type: entity
-  parent: ClothingBeltStorageBase
+  parent:
+  - ClothingBeltStorageBase
+  - ClothingBeltHolsterJackboot #Persistence code
   id: ClothingBeltHolster
   name: shoulder holster
   description: 'A holster to carry a handgun and ammo. WARNING: Badasses only.'
@@ -129,7 +131,10 @@
     - 0,0,4,1
 
 - type: entity
-  parent: [ClothingBeltStorageBase, BaseSyndicateContraband]
+  parent:
+  - ClothingBeltStorageBase
+  - BaseSyndicateContraband
+  - ClothingBeltHolsterJackboot #Persistence code
   id: ClothingBeltSyndieHolster
   name: syndicate shoulder holster
   description: A deep shoulder holster capable of holding many types of ballistics.
