@@ -569,4 +569,11 @@ Entries:
   id: 69
   time: '2026-12-15T23:53:09.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1062
+- author: rexf3511-lang
+  changes:
+  - message: YARR!!! Made the pirate revolver equal to the inspector, now its worthy of a pirate captain!
+    type: Tweak
+  id: 70
+  time: '2026-12-16T19:21:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1103
 Order: 0
