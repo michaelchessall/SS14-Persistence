@@ -113,7 +113,7 @@
 - type: entity
   parent:
   - ClothingBeltStorageBase
-  - ClothingBeltHolsterJackboot #Persistence code
+  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
   id: ClothingBeltHolster
   name: shoulder holster
   description: 'A holster to carry a handgun and ammo. WARNING: Badasses only.'
@@ -134,7 +134,7 @@
   parent:
   - ClothingBeltStorageBase
   - BaseSyndicateContraband
-  - ClothingBeltHolsterJackboot #Persistence code
+  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
   id: ClothingBeltSyndieHolster
   name: syndicate shoulder holster
   description: A deep shoulder holster capable of holding many types of ballistics.

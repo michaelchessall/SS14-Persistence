@@ -58,20 +58,3 @@
     containers:
       ballistic-ammo: !type:Container
 
-# Persistence: stuff for holsters to have "Jackboot" functionality for sidearms.(Rex)
-- type: entity
-  abstract: true
-  parent: [ClothingBeltBase]
-  id: ClothingBeltHolsterJackboot
-  components:
-  - type: Matchbox
-  - type: ItemSlots
-    slots:
-      item:
-        name: clothing-holster-sidearm
-        priority: 4
-        ejectOnBreak: true
-        whitelist:
-          tags:
-
-          - Sidearm

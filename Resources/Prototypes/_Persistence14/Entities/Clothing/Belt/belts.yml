@@ -75,3 +75,21 @@
   - type: Storage
     grid:
     - 0,0,9,1
+
+
+ # Persistence: stuff for holsters to have "Jackboot" functionality for sidearms.(Rex)
+- type: entity
+  abstract: true
+  parent: [ClothingBeltBase]
+  id: ClothingBeltHolsterSlot
+  components:
+  - type: Matchbox
+  - type: ItemSlots
+    slots:
+      item:
+        name: clothing-boots-sidearm
+        priority: 4
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - Sidearm
