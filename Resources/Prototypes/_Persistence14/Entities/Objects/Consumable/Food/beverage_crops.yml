@@ -1,0 +1,358 @@
+# Placeholder-art crops used by the Beverage Brewer.
+
+- type: entity
+  parent: ProduceBase
+  id: FoodBarley
+  name: barley
+  description: A handful of malting barley.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#E8D9A0"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: BarleyPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodHops
+  name: hops
+  description: Aromatic hop cones, used to bitter and preserve beer.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/oat.rsi
+    color: "#A5C86A"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: HopsPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodCoffeeBeans
+  name: coffee beans
+  description: Fresh coffee beans ready for roasting and brewing.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cocoa.rsi
+    color: "#8B5E3C"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: CoffeePlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodCoconut
+  name: coconut
+  description: A hard-shelled tropical fruit full of coconut water.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/orange.rsi
+    color: "#D8C8A8"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: CoconutPlants
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: CoconutWater
+        Quantity: 10
+
+- type: entity
+  parent: ProduceBase
+  id: FoodPomegranate
+  name: pomegranate
+  description: A tart fruit full of crimson arils.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/apple.rsi
+    color: "#C62828"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: PomegranatePlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodCranberry
+  name: cranberries
+  description: Sharp, bright red berries that pair well with citrus.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#B71C1C"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: CranberryPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodAgave
+  name: agave
+  description: A sweet succulent used to make spirits.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#7CB342"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: AgavePlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodJuniperBerries
+  name: juniper berries
+  description: Piney berries that give gin its characteristic flavour.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#3949AB"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: JuniperPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodWormwood
+  name: wormwood
+  description: A bitter herb used in herbal spirits.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/oat.rsi
+    color: "#9CCC65"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: WormwoodPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodAnise
+  name: anise
+  description: A fragrant seed with a strong liquorice flavour.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#8D6E63"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: AnisePlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodGinger
+  name: ginger root
+  description: A pungent, warming root.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D7A86E"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: GingerPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodSarsaparillaRoot
+  name: sarsaparilla root
+  description: A woody root with a sweet, herbal aroma.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#6D4C41"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: SarsaparillaPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodCinchonaBark
+  name: cinchona bark
+  description: Bitter bark that contains quinine.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/lemon.rsi
+    color: "#A1887F"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: CinchonaPlants
+
+- type: entity
+  parent: ProduceBase
+  id: FoodMint
+  name: mint leaves
+  description: Fresh, cooling leaves for drinks and garnishes.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#66BB6A"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: MintPlants
+
+# Seed packets
+
+- type: entity
+  parent: SeedBase
+  id: BarleySeeds
+  name: packet of barley seeds
+  components:
+  - type: Seed
+    plantId: BarleyPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#E8D9A0"
+
+- type: entity
+  parent: SeedBase
+  id: HopsSeeds
+  name: packet of hop seeds
+  components:
+  - type: Seed
+    plantId: HopsPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/oat.rsi
+    color: "#A5C86A"
+
+- type: entity
+  parent: SeedBase
+  id: CoffeeSeeds
+  name: packet of coffee seeds
+  components:
+  - type: Seed
+    plantId: CoffeePlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/cocoa.rsi
+    color: "#8B5E3C"
+
+- type: entity
+  parent: SeedBase
+  id: CoconutSeeds
+  name: packet of coconut seeds
+  components:
+  - type: Seed
+    plantId: CoconutPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/orange.rsi
+    color: "#D8C8A8"
+
+- type: entity
+  parent: SeedBase
+  id: PomegranateSeeds
+  name: packet of pomegranate seeds
+  components:
+  - type: Seed
+    plantId: PomegranatePlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/apple.rsi
+    color: "#C62828"
+
+- type: entity
+  parent: SeedBase
+  id: CranberrySeeds
+  name: packet of cranberry seeds
+  components:
+  - type: Seed
+    plantId: CranberryPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#B71C1C"
+
+- type: entity
+  parent: SeedBase
+  id: AgaveSeeds
+  name: packet of agave seeds
+  components:
+  - type: Seed
+    plantId: AgavePlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#7CB342"
+
+- type: entity
+  parent: SeedBase
+  id: JuniperSeeds
+  name: packet of juniper seeds
+  components:
+  - type: Seed
+    plantId: JuniperPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#3949AB"
+
+- type: entity
+  parent: SeedBase
+  id: WormwoodSeeds
+  name: packet of wormwood seeds
+  components:
+  - type: Seed
+    plantId: WormwoodPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/oat.rsi
+    color: "#9CCC65"
+
+- type: entity
+  parent: SeedBase
+  id: AniseSeeds
+  name: packet of anise seeds
+  components:
+  - type: Seed
+    plantId: AnisePlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#8D6E63"
+
+- type: entity
+  parent: SeedBase
+  id: GingerSeeds
+  name: packet of ginger seeds
+  components:
+  - type: Seed
+    plantId: GingerPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D7A86E"
+
+- type: entity
+  parent: SeedBase
+  id: SarsaparillaSeeds
+  name: packet of sarsaparilla seeds
+  components:
+  - type: Seed
+    plantId: SarsaparillaPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#6D4C41"
+
+- type: entity
+  parent: SeedBase
+  id: CinchonaSeeds
+  name: packet of cinchona seeds
+  components:
+  - type: Seed
+    plantId: CinchonaPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/lemon.rsi
+    color: "#A1887F"
+
+- type: entity
+  parent: SeedBase
+  id: MintSeeds
+  name: packet of mint seeds
+  components:
+  - type: Seed
+    plantId: MintPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#66BB6A"

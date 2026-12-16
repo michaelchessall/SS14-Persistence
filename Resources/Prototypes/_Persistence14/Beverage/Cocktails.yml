@@ -1,0 +1,1008 @@
+# Generated beverage brewer recipes: Cocktails
+
+- type: beverageRecipe
+  id: RecipeChangelingSting
+  group: Cocktails
+  result: ChangelingSting
+  amount: 3
+  time: 5
+  reagents:
+    AcidSpit: 1
+    Whiskey: 1
+    SodaWater: 1
+    Ice: 1
+
+- type: beverageRecipe
+  id: RecipeAcidSpit
+  group: Cocktails
+  result: AcidSpit
+  amount: 3
+  time: 5
+  reagents:
+    Wine: 2
+    SulfuricAcid: 1
+
+- type: beverageRecipe
+  id: RecipeAlienBrainHemorrhage
+  group: Cocktails
+  result: AlienBrainHemorrhage
+  amount: 3
+  time: 5
+  reagents:
+    IrishCream: 1
+    BlueCuracao: 1
+    Grenadine: 1
+
+- type: beverageRecipe
+  id: RecipeAlliesCocktail
+  group: Cocktails
+  result: AlliesCocktail
+  amount: 3
+  time: 5
+  reagents:
+    Martini: 2
+    Vodka: 1
+
+- type: beverageRecipe
+  id: RecipeAmasec
+  group: Cocktails
+  result: Amasec
+  amount: 5
+  time: 5
+  reagents:
+    Wine: 2
+    Vodka: 2
+    Iron: 1
+
+- type: beverageRecipe
+  id: RecipeAndalusia
+  group: Cocktails
+  result: Andalusia
+  amount: 3
+  time: 5
+  reagents:
+    Rum: 1
+    Whiskey: 1
+    JuiceLemon: 1
+
+- type: beverageRecipe
+  id: RecipeAntifreeze
+  group: Cocktails
+  result: Antifreeze
+  amount: 4
+  time: 5
+  reagents:
+    Cream: 1
+    Ice: 1
+    Vodka: 2
+
+- type: beverageRecipe
+  id: RecipeAtomicBomb
+  group: Cocktails
+  result: AtomicBomb
+  amount: 10
+  time: 5
+  reagents:
+    B52: 10
+    Uranium: 1
+
+- type: beverageRecipe
+  id: RecipeB52
+  group: Cocktails
+  result: B52
+  amount: 3
+  time: 5
+  reagents:
+    Cognac: 1
+    IrishSlammer: 1
+    CoffeeLiqueur: 1
+
+- type: beverageRecipe
+  id: RecipeBacchusBlessing
+  group: Cocktails
+  result: BacchusBlessing
+  amount: 4
+  time: 5
+  reagents:
+    Hooch: 1
+    Absinthe: 1
+    ManlyDorf: 1
+    SyndicateBomb: 1
+
+- type: beverageRecipe
+  id: RecipeBahamaMama
+  group: Cocktails
+  result: BahamaMama
+  amount: 6
+  time: 5
+  reagents:
+    Ice: 1
+    JuiceOrange: 1
+    JuicePineapple: 1
+    Rum: 1
+    CoconutRum: 1
+    Grenadine: 1
+
+- type: beverageRecipe
+  id: RecipeBananaHonk
+  group: Cocktails
+  result: BananaHonk
+  amount: 3
+  time: 5
+  reagents:
+    Cream: 1
+    JuiceBanana: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeBarefoot
+  group: Cocktails
+  result: Barefoot
+  amount: 3
+  time: 5
+  reagents:
+    Cream: 1
+    Vermouth: 1
+    JuiceBerry: 1
+
+- type: beverageRecipe
+  id: RecipeBeepskySmash
+  group: Cocktails
+  result: BeepskySmash
+  amount: 2
+  time: 5
+  reagents:
+    Iron: 1
+    JuiceLime: 1
+    Whiskey: 1
+
+- type: beverageRecipe
+  id: RecipeBlackRussian
+  group: Cocktails
+  result: BlackRussian
+  amount: 3
+  time: 5
+  reagents:
+    CoffeeLiqueur: 1
+    Vodka: 2
+
+- type: beverageRecipe
+  id: RecipeBloodyMary
+  group: Cocktails
+  result: BloodyMary
+  amount: 6
+  time: 5
+  reagents:
+    JuiceLime: 1
+    JuiceTomato: 3
+    Vodka: 2
+
+- type: beverageRecipe
+  id: RecipeBlueHawaiian
+  group: Cocktails
+  result: BlueHawaiian
+  amount: 5
+  time: 5
+  reagents:
+    CoconutRum: 2
+    JuicePineapple: 1
+    JuiceLemon: 1
+    BlueCuracao: 1
+
+- type: beverageRecipe
+  id: RecipeBooger
+  group: Cocktails
+  result: Booger
+  amount: 5
+  time: 5
+  reagents:
+    Cream: 2
+    JuiceBanana: 1
+    JuiceWatermelon: 1
+    Rum: 1
+
+- type: beverageRecipe
+  id: RecipeBraveBull
+  group: Cocktails
+  result: BraveBull
+  amount: 3
+  time: 5
+  reagents:
+    CoffeeLiqueur: 1
+    Tequila: 2
+
+- type: beverageRecipe
+  id: RecipeBronx
+  group: Cocktails
+  result: Bronx
+  amount: 3
+  time: 5
+  reagents:
+    Gin: 1
+    Vermouth: 1
+    JuiceOrange: 1
+
+- type: beverageRecipe
+  id: RecipeBudgetInsulsDrink
+  group: Cocktails
+  result: BudgetInsulsDrink
+  amount: 4
+  time: 5
+  reagents:
+    Tequila: 1
+    VodkaRedBool: 3
+
+- type: beverageRecipe
+  id: RecipeCaipirinha
+  group: Cocktails
+  result: Caipirinha
+  amount: 4
+  time: 5
+  reagents:
+    Rum: 1
+    JuiceLime: 1
+    Sugar: 1
+    Ice: 1
+
+- type: beverageRecipe
+  id: RecipeCoconutRum
+  group: Cocktails
+  result: CoconutRum
+  amount: 3
+  time: 5
+  reagents:
+    Rum: 2
+    CoconutWater: 1
+
+- type: beverageRecipe
+  id: RecipeCogChamp
+  group: Cocktails
+  result: CogChamp
+  amount: 3
+  time: 5
+  reagents:
+    Cognac: 1
+    ScrewdriverCocktail: 1
+    WeldingFuel: 1
+
+- type: beverageRecipe
+  id: RecipeCosmopolitan
+  group: Cocktails
+  result: Cosmopolitan
+  amount: 3
+  time: 5
+  reagents:
+    Vodka: 1
+    JuiceBerry: 1
+    JuiceLime: 1
+
+- type: beverageRecipe
+  id: RecipeCrushDepth
+  group: Cocktails
+  result: CrushDepth
+  amount: 2
+  time: 5
+  reagents:
+    RootBeerFloat: 1
+    Rum: 1
+
+- type: beverageRecipe
+  id: RecipeCubaLibre
+  group: Cocktails
+  result: CubaLibre
+  amount: 3
+  time: 5
+  reagents:
+    Cola: 2
+    Rum: 1
+
+- type: beverageRecipe
+  id: RecipeDaiquiri
+  group: Cocktails
+  result: Daiquiri
+  amount: 6
+  time: 5
+  reagents:
+    Rum: 4
+    Sugar: 1
+    JuiceLime: 1
+
+- type: beverageRecipe
+  id: RecipeDarkandStormy
+  group: Cocktails
+  result: DarkandStormy
+  amount: 2
+  time: 5
+  reagents:
+    SolDry: 1
+    Rum: 1
+
+- type: beverageRecipe
+  id: RecipeDeathInTheAfternoon
+  group: Cocktails
+  result: DeathInTheAfternoon
+  amount: 3
+  time: 5
+  reagents:
+    Absinthe: 2
+    Champagne: 1
+
+- type: beverageRecipe
+  id: RecipeDemonsBlood
+  group: Cocktails
+  result: DemonsBlood
+  amount: 4
+  time: 5
+  reagents:
+    Rum: 1
+    Blood: 1
+    DrGibb: 1
+    SpaceMountainWind: 1
+
+- type: beverageRecipe
+  id: RecipeDevilsKiss
+  group: Cocktails
+  result: DevilsKiss
+  amount: 3
+  time: 5
+  reagents:
+    Rum: 1
+    Blood: 1
+    CoffeeLiqueur: 1
+
+- type: beverageRecipe
+  id: RecipeDoctorsDelight
+  group: Cocktails
+  result: DoctorsDelight
+  amount: 6
+  time: 5
+  reagents:
+    Cream: 2
+    JuiceLime: 1
+    JuiceOrange: 1
+    JuiceTomato: 1
+    Tricordrazine: 1
+
+- type: beverageRecipe
+  id: RecipeDriestMartini
+  group: Cocktails
+  result: DriestMartini
+  amount: 2
+  time: 5
+  reagents:
+    Gin: 1
+    Nothing: 1
+
+- type: beverageRecipe
+  id: RecipeElectricShark
+  group: Cocktails
+  result: ElectricShark
+  amount: 6
+  time: 5
+  reagents:
+    DarkandStormy: 4
+    BlueCuracao: 1
+    JuicePineapple: 1
+
+- type: beverageRecipe
+  id: RecipeEmpress75
+  group: Cocktails
+  result: Empress75
+  amount: 6
+  time: 5
+  reagents:
+    Champagne: 2
+    Gin: 2
+    JuiceLime: 1
+    Grenadine: 1
+
+- type: beverageRecipe
+  id: RecipeErikaSurprise
+  group: Cocktails
+  result: ErikaSurprise
+  amount: 6
+  time: 5
+  reagents:
+    Ale: 2
+    Ice: 1
+    JuiceBanana: 1
+    JuiceLime: 1
+    Whiskey: 1
+
+- type: beverageRecipe
+  id: RecipeEspressoMartini
+  group: Cocktails
+  result: EspressoMartini
+  amount: 2
+  time: 5
+  reagents:
+    BlackRussian: 1
+    Coffee: 1
+
+- type: beverageRecipe
+  id: RecipeFourteenLoko
+  group: Cocktails
+  result: FourteenLoko
+  amount: 3
+  time: 5
+  reagents:
+    Coffee: 1
+    JuiceLime: 1
+    Vodka: 1
+
+- type: beverageRecipe
+  id: RecipeGargleBlaster
+  group: Cocktails
+  result: GargleBlaster
+  amount: 5
+  time: 5
+  reagents:
+    Cognac: 1
+    Gin: 1
+    JuiceLime: 1
+    Vodka: 1
+    Whiskey: 1
+
+- type: beverageRecipe
+  id: RecipeGinFizz
+  group: Cocktails
+  result: GinFizz
+  amount: 3
+  time: 5
+  reagents:
+    Gin: 1
+    JuiceLime: 1
+    SodaWater: 1
+
+- type: beverageRecipe
+  id: RecipeGinTonic
+  group: Cocktails
+  result: GinTonic
+  amount: 3
+  time: 5
+  reagents:
+    Gin: 1
+    TonicWater: 2
+
+- type: beverageRecipe
+  id: RecipeGrog
+  group: Cocktails
+  result: Grog
+  amount: 4
+  time: 5
+  reagents:
+    Rum: 1
+    Water: 2
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeHippiesDelight
+  group: Cocktails
+  result: HippiesDelight
+  amount: 2
+  time: 5
+  reagents:
+    GargleBlaster: 1
+    THC: 1
+
+- type: beverageRecipe
+  id: RecipeIrishBool
+  group: Cocktails
+  result: IrishBool
+  amount: 2
+  time: 5
+  reagents:
+    EnergyDrink: 1
+    IrishSlammer: 1
+
+- type: beverageRecipe
+  id: RecipeIrishCream
+  group: Cocktails
+  result: IrishCream
+  amount: 3
+  time: 5
+  reagents:
+    Cream: 1
+    Whiskey: 2
+
+- type: beverageRecipe
+  id: RecipeIrishSlammer
+  group: Cocktails
+  result: IrishSlammer
+  amount: 2
+  time: 5
+  reagents:
+    Ale: 1
+    IrishCream: 1
+
+- type: beverageRecipe
+  id: RecipeJackRose
+  group: Cocktails
+  result: JackRose
+  amount: 4
+  time: 5
+  reagents:
+    JuiceApple: 1
+    Cognac: 1
+    Grenadine: 1
+    JuiceLemon: 1
+
+- type: beverageRecipe
+  id: RecipeJungleBird
+  group: Cocktails
+  result: JungleBird
+  amount: 6
+  time: 5
+  reagents:
+    Rum: 3
+    JuicePineapple: 1
+    Grenadine: 1
+    JuiceLime: 1
+
+- type: beverageRecipe
+  id: RecipeKalimotxo
+  group: Cocktails
+  result: Kalimotxo
+  amount: 2
+  time: 5
+  reagents:
+    Cola: 1
+    Wine: 1
+
+- type: beverageRecipe
+  id: RecipeLongIslandIcedTea
+  group: Cocktails
+  result: LongIslandIcedTea
+  amount: 6
+  time: 5
+  reagents:
+    CubaLibre: 3
+    Gin: 1
+    Tequila: 1
+    Vodka: 1
+
+- type: beverageRecipe
+  id: RecipeManhattan
+  group: Cocktails
+  result: Manhattan
+  amount: 3
+  time: 5
+  reagents:
+    Whiskey: 2
+    Vermouth: 1
+
+- type: beverageRecipe
+  id: RecipeManhattanProject
+  group: Cocktails
+  result: ManhattanProject
+  amount: 10
+  time: 5
+  reagents:
+    Whiskey: 10
+    Uranium: 1
+
+- type: beverageRecipe
+  id: RecipeManlyDorf
+  group: Cocktails
+  result: ManlyDorf
+  amount: 3
+  time: 5
+  reagents:
+    Ale: 2
+    Beer: 1
+
+- type: beverageRecipe
+  id: RecipeMargarita
+  group: Cocktails
+  result: Margarita
+  amount: 3
+  time: 5
+  reagents:
+    Tequila: 2
+    JuiceLime: 1
+
+- type: beverageRecipe
+  id: RecipeMartini
+  group: Cocktails
+  result: Martini
+  amount: 3
+  time: 5
+  reagents:
+    Gin: 2
+    Vermouth: 1
+
+- type: beverageRecipe
+  id: RecipeMayojito
+  group: Cocktails
+  result: Mayojito
+  amount: 2
+  time: 5
+  reagents:
+    Mojito: 1
+    Mayo: 1
+
+- type: beverageRecipe
+  id: RecipeMimeosa
+  group: Cocktails
+  result: Mimeosa
+  amount: 3
+  time: 5
+  reagents:
+    Mimosa: 2
+    Nothing: 1
+
+- type: beverageRecipe
+  id: RecipeMimosa
+  group: Cocktails
+  result: Mimosa
+  amount: 3
+  time: 5
+  reagents:
+    JuiceOrange: 2
+    Champagne: 1
+
+- type: beverageRecipe
+  id: RecipeMojito
+  group: Cocktails
+  result: Mojito
+  amount: 4
+  time: 5
+  reagents:
+    JuiceLime: 1
+    Rum: 1
+    SodaWater: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeMonkeyBusiness
+  group: Cocktails
+  result: MonkeyBusiness
+  amount: 4
+  time: 5
+  reagents:
+    Gin: 1
+    JuiceOrange: 1
+    Grenadine: 1
+    Absinthe: 1
+
+- type: beverageRecipe
+  id: RecipeMoscowMule
+  group: Cocktails
+  result: MoscowMule
+  amount: 6
+  time: 5
+  reagents:
+    Vodka: 4
+    JuiceLime: 1
+    SolDry: 1
+
+- type: beverageRecipe
+  id: RecipeNuclearCola
+  group: Cocktails
+  result: NuclearCola
+  amount: 5
+  time: 5
+  reagents:
+    Cola: 5
+    Uranium: 1
+
+- type: beverageRecipe
+  id: RecipePainkiller
+  group: Cocktails
+  result: Painkiller
+  amount: 6
+  time: 5
+  reagents:
+    JuicePineapple: 3
+    CoconutRum: 1
+    JuiceOrange: 1
+    CreamOfCoconut: 1
+
+- type: beverageRecipe
+  id: RecipePinaColada
+  group: Cocktails
+  result: PinaColada
+  amount: 6
+  time: 5
+  reagents:
+    JuicePineapple: 3
+    JuiceLime: 1
+    Rum: 1
+    CreamOfCoconut: 1
+
+- type: beverageRecipe
+  id: RecipePosca
+  group: Cocktails
+  result: Posca
+  amount: 3
+  time: 5
+  reagents:
+    TableSalt: 1
+    Vinegar: 1
+    Water: 1
+
+- type: beverageRecipe
+  id: RecipeRadler
+  group: Cocktails
+  result: Radler
+  amount: 2
+  time: 5
+  reagents:
+    Lemonade: 1
+    Beer: 1
+
+- type: beverageRecipe
+  id: RecipeRubberneck
+  group: Cocktails
+  result: Rubberneck
+  amount: 4
+  time: 5
+  reagents:
+    EnergyDrink: 2
+    Moonshine: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeSbiten
+  group: Cocktails
+  result: Sbiten
+  amount: 2
+  time: 5
+  reagents:
+    Vodka: 1
+    CapsaicinOil: 1
+
+- type: beverageRecipe
+  id: RecipeScrewdriverCocktail
+  group: Cocktails
+  result: ScrewdriverCocktail
+  amount: 3
+  time: 5
+  reagents:
+    JuiceOrange: 2
+    Vodka: 1
+
+- type: beverageRecipe
+  id: RecipeSilencer
+  group: Cocktails
+  result: Silencer
+  amount: 3
+  time: 5
+  reagents:
+    Nothing: 1
+    Cream: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeSingulo
+  group: Cocktails
+  result: Singulo
+  amount: 10
+  time: 5
+  reagents:
+    BlueCuracao: 4
+    SodaWater: 4
+    MelonLiquor: 2
+
+- type: beverageRecipe
+  id: RecipeSnowWhite
+  group: Cocktails
+  result: SnowWhite
+  amount: 2
+  time: 5
+  reagents:
+    Beer: 1
+    LemonLime: 1
+
+- type: beverageRecipe
+  id: RecipeSuiDream
+  group: Cocktails
+  result: SuiDream
+  amount: 3
+  time: 5
+  reagents:
+    SpaceUp: 1
+    BlueCuracao: 1
+    MelonLiquor: 1
+
+- type: beverageRecipe
+  id: RecipeSyndicateBomb
+  group: Cocktails
+  result: SyndicateBomb
+  amount: 2
+  time: 5
+  reagents:
+    Beer: 1
+    WhiskeyCola: 1
+
+- type: beverageRecipe
+  id: RecipeTequilaSunrise
+  group: Cocktails
+  result: TequilaSunrise
+  amount: 3
+  time: 5
+  reagents:
+    JuiceOrange: 1
+    Tequila: 2
+
+- type: beverageRecipe
+  id: RecipeTheMartinez
+  group: Cocktails
+  result: TheMartinez
+  amount: 6
+  time: 5
+  reagents:
+    Cola: 2
+    Vodka: 2
+    Ice: 1
+    JuiceLemon: 1
+
+- type: beverageRecipe
+  id: RecipeTheSunAlsoRises
+  group: Cocktails
+  result: TheSunAlsoRises
+  amount: 6
+  time: 5
+  reagents:
+    Absinthe: 1
+    Daiquiri: 5
+
+- type: beverageRecipe
+  id: RecipeThreeMileIsland
+  group: Cocktails
+  result: ThreeMileIsland
+  amount: 10
+  time: 5
+  reagents:
+    LongIslandIcedTea: 10
+    Uranium: 1
+
+- type: beverageRecipe
+  id: RecipeToxinsSpecial
+  group: Cocktails
+  result: ToxinsSpecial
+  amount: 5
+  time: 5
+  reagents:
+    Rum: 2
+    Vermouth: 1
+    Plasma: 2
+
+- type: beverageRecipe
+  id: RecipeVampiro
+  group: Cocktails
+  result: Vampiro
+  amount: 6
+  time: 5
+  reagents:
+    TequilaSunrise: 3
+    BloodyMary: 1
+    Hotsauce: 1
+    LemonLime: 1
+
+- type: beverageRecipe
+  id: RecipeVodkaMartini
+  group: Cocktails
+  result: VodkaMartini
+  amount: 3
+  time: 5
+  reagents:
+    Vermouth: 1
+    Vodka: 2
+
+- type: beverageRecipe
+  id: RecipeVodkaRedBool
+  group: Cocktails
+  result: VodkaRedBool
+  amount: 3
+  time: 5
+  reagents:
+    Vodka: 1
+    EnergyDrink: 2
+
+- type: beverageRecipe
+  id: RecipeVodkaTonic
+  group: Cocktails
+  result: VodkaTonic
+  amount: 3
+  time: 5
+  reagents:
+    Vodka: 1
+    TonicWater: 2
+
+- type: beverageRecipe
+  id: RecipeWatermelonWakeup
+  group: Cocktails
+  result: WatermelonWakeup
+  amount: 3
+  time: 5
+  reagents:
+    JuiceWatermelon: 1
+    Whiskey: 1
+    EnergyDrink: 1
+
+- type: beverageRecipe
+  id: RecipeWhiskeyCola
+  group: Cocktails
+  result: WhiskeyCola
+  amount: 3
+  time: 5
+  reagents:
+    Cola: 2
+    Whiskey: 1
+
+- type: beverageRecipe
+  id: RecipeWhiskeySoda
+  group: Cocktails
+  result: WhiskeySoda
+  amount: 3
+  time: 5
+  reagents:
+    SodaWater: 2
+    Whiskey: 1
+
+- type: beverageRecipe
+  id: RecipeWhiskeySour
+  group: Cocktails
+  result: WhiskeySour
+  amount: 6
+  time: 5
+  reagents:
+    Whiskey: 2
+    Sugar: 1
+    JuiceLemon: 2
+    Egg: 1
+
+- type: beverageRecipe
+  id: RecipeWhiteRussian
+  group: Cocktails
+  result: WhiteRussian
+  amount: 2
+  time: 5
+  reagents:
+    BlackRussian: 1
+    Cream: 1
+
+- type: beverageRecipe
+  id: RecipeXenoBasher
+  group: Cocktails
+  result: XenoBasher
+  amount: 3
+  time: 5
+  reagents:
+    ManlyDorf: 2
+    EnergyDrink: 1
+
+- type: beverageRecipe
+  id: RecipeHelldiver
+  group: Cocktails
+  result: helldiver
+  amount: 2
+  time: 5
+  reagents:
+    PwrGame: 1
+    XenoBasher: 1
+
+- type: beverageRecipe
+  id: RecipeLiquidElysium
+  group: Cocktails
+  result: liquidElysium
+  amount: 30
+  time: 5
+  reagents:
+    Champagne: 10
+    Cognac: 10
+    Grenadine: 5
+    Nectar: 5
+
+- type: beverageRecipe
+  id: RecipeTartarusTwist
+  group: Cocktails
+  result: tartarusTwist
+  amount: 30
+  time: 5
+  reagents:
+    Absinthe: 10
+    Moonshine: 10
+    WeldingFuel: 5
+    Nectar: 5

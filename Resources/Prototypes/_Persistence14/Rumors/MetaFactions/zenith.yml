@@ -18,13 +18,14 @@
   id: Zenith2
   name: Associate
   rumorRewards:
+    - SolarSpacerHardsuit
     - ZenithUpgradeModule
     - TradeGood
     - ZenithCodexFragment
     - SoLMerchCrate
     - GrandLottery
     - ZenithRumorContract
-  rewardsToOffer: 2
+  rewardsToOffer: 5
 
 - type: metaFactionLevel
   id: Zenith3
@@ -59,6 +60,7 @@
     - ChameleonProjector
     - GreenHardsuitERTEngineer
     - GreenHardsuitERTJanitor
+    - SolarSpacerHardsuit
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 

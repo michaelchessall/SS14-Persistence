@@ -4,8 +4,17 @@ The bartender has a pretty simple job: serve drinks. People will come up to you 
 
 [textlink="Click here to see a complete list of drinks." link="Drinks"]
 
+[textlink="Click here to see Beverage Brewer recipes." link="BeverageRecipes"]
+
+Many drinks can be made from scratch with the Beverage Brewer. Put whole ingredients into its solid chamber, add liquid reagents to an input beaker, insert an output vessel, and select a recipe. The brewer automatically scales to as many whole batches as your ingredients and vessel can hold. Fruit and vegetable juices are made with a juicer or reagent grinder, and milk comes from milking a cow, goat, or sheep or from juicing soybeans and oats.
+
 <Box>
-The materials for these drinks can be found in various places:
+<GuideEntityEmbed Entity="BeverageBrewer"/>
+<GuideEntityEmbed Entity="KitchenReagentGrinder"/>
+</Box>
+
+<Box>
+The materials for these drinks can also be found in various places:
 </Box>
 <Box>
 <GuideEntityEmbed Entity="BoozeDispenser"/>
