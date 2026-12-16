@@ -215,7 +215,7 @@
     speedModifier: 0.4
   - type: Welder
     canRefill: false
-    fuelConsumption: 0.5
+    fuelConsumption: 0.3
   - type: PointLight
     enabled: false
     radius: 2

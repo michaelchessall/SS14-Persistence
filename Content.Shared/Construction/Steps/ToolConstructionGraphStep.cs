@@ -11,7 +11,7 @@ namespace Content.Shared.Construction.Steps
         public ProtoId<ToolQualityPrototype> Tool;
 
         [DataField]
-        public float Fuel = 5;
+        public float Fuel = 5; //persi change
 
         [DataField]
         public LocId? Examine;
