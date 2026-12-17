@@ -63,7 +63,7 @@
   product: TradeStationATMCrate
   broadcastMessage: resonance-product-message-upgrade
   icon:
-    sprite: _NF/Structures/Machines//atm/atm.rsi
+    sprite: _NF/Structures/Machines/atm/atm.rsi
     state: icon
 
 - type: entity

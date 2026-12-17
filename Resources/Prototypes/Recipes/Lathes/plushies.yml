@@ -320,6 +320,22 @@
     Steel: 100
 
 - type: latheRecipe
+  id: PlushieEva
+  parent: BasePlushieRecipe
+  result: PlushieEva
+  completetime: 5
+  materials:
+    Cloth: 300
+    Cotton: 1000
+    Plasteel: 300
+    Durathread: 150
+    Uranium: 75
+    Gold: 10
+    Silver: 10
+    Plasma: 10
+    Glass: 10
+
+- type: latheRecipe
   id: PlushieCade
   parent: BasePlushieRecipe
   result: PlushieCade

@@ -1436,8 +1436,6 @@
   - type: EmitSoundOnUse
     sound: &PlushieCadeSound
       path: /Audio/Voice/Slime/slime_squish.ogg
-      params:
-        volume: -5
   - type: EmitSoundOnLand
     sound: *PlushieCadeSound
   - type: EmitSoundOnActivate
@@ -1464,7 +1462,6 @@
         Quantity: 10
       - ReagentId: Vitamin
         Quantity: 10
-
   - type: MeleeWeapon
     soundHit: *PlushieCadeSound
   - type: Clothing
@@ -1481,6 +1478,45 @@
       CottonBurger: PlushieCade
 
 - type: entity
+  parent: [BasePlushie, BaseEngineeringContraband]
+  id: PlushieEva
+  name: Eva plushie
+  description: Glued into her modified HOS hardsuit, this little troublemaker is ready for anything! Just don't let her talk you into trouble or donating illegal stuff to engineering. Do not feed to space ticks or security.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Objects/Fun/Plushies/Eva.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushieEvaSound
+      path: /Audio/Voice/Slime/slime_squish.ogg
+  - type: EmitSoundOnLand
+    sound: *PlushieEvaSound
+  - type: EmitSoundOnActivate
+    sound: *PlushieEvaSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieEvaSound
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      path: /Audio/Voice/Human/femalescream_2.ogg
+      params:
+        volume: -10
+  - type: MeleeWeapon
+    soundHit: *PlushieEvaSound
+  - type: Clothing
+    quickEquip: false
+    sprite: _Persistence14/Objects/Fun/Plushies/Eva.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.09"
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushieEva
+
+- type: entity
   parent: BasePlushie
   id: PlushieDawn
   name: Dawn plushie
@@ -1492,7 +1528,6 @@
   - type: EmitSoundOnUse
     sound: &PlushieDawnSound
       path: /Audio/Voice/Moth/moth_chitter.ogg
-
   - type: EmitSoundOnLand
     sound: *PlushieDawnSound
   - type: EmitSoundOnActivate
@@ -1519,7 +1554,6 @@
         Quantity: 10
       - ReagentId: Phlogiston
         Quantity: 10
-
   - type: MeleeWeapon
     soundHit: *PlushieDawnSound
   - type: Clothing

@@ -2,7 +2,7 @@
   # Yinglets
 
   <Box>
-    <GuideEntityEmbed Entity="AppearanceYinglet" Caption=""/>
+    <GuideEntityEmbed Entity="AppearanceYinglet" Caption="" Scale="7"/>
   </Box>
 
   A species of small, frail rat-birds with a fondness for clams, hailing from the swamps of a distant planet.

@@ -42,6 +42,7 @@
   - UniformPrinterMachineCircuitboard
   - MicrowaveMachineCircuitboard
   - ReagentGrinderMachineCircuitboard
+  - BeverageBrewerMachineCircuitboard
   - ElectricGrillMachineCircuitboard
   - BoozeDispenserMachineCircuitboard
   - SodaDispenserMachineCircuitboard

@@ -1,0 +1,293 @@
+# Generated beverage brewer recipes: Brewed
+
+- type: beverageRecipe
+  id: RecipeAbsinthe
+  group: Brewed
+  result: Absinthe
+  amount: 10
+  time: 8
+  solids:
+    FoodWormwood: 1
+    FoodAnise: 1
+  reagents:
+    Ethanol: 6
+    Water: 4
+
+- type: beverageRecipe
+  id: RecipeAle
+  group: Brewed
+  result: Ale
+  amount: 10
+  time: 8
+  solids:
+    FoodBarley: 1
+  reagents:
+    Water: 10
+    Enzyme: 1
+
+- type: beverageRecipe
+  id: RecipeBeer
+  group: Brewed
+  result: Beer
+  amount: 10
+  time: 8
+  solids:
+    FoodBarley: 1
+    FoodHops: 1
+  reagents:
+    Water: 10
+    Enzyme: 1
+
+- type: beverageRecipe
+  id: RecipeBlueCuracao
+  group: Brewed
+  result: BlueCuracao
+  amount: 10
+  time: 8
+  solids:
+    FoodOrange: 2
+  reagents:
+    Sugar: 2
+    Ethanol: 6
+
+- type: beverageRecipe
+  id: RecipeChampagne
+  group: Brewed
+  result: Champagne
+  amount: 10
+  time: 5
+  reagents:
+    Wine: 10
+    CarbonDioxide: 1
+
+- type: beverageRecipe
+  id: RecipeCoffeeLiqueur
+  group: Brewed
+  result: CoffeeLiqueur
+  amount: 10
+  time: 5
+  reagents:
+    Coffee: 5
+    Rum: 4
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeCognac
+  group: Brewed
+  result: Cognac
+  amount: 10
+  time: 5
+  reagents:
+    Wine: 10
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeDeadRum
+  group: Brewed
+  result: DeadRum
+  amount: 10
+  time: 5
+  reagents:
+    Rum: 8
+    Water: 2
+    TableSalt: 1
+
+- type: beverageRecipe
+  id: RecipeGildlager
+  group: Brewed
+  result: Gildlager
+  amount: 10
+  time: 5
+  reagents:
+    Gold: 1
+    Vodka: 10
+
+- type: beverageRecipe
+  id: RecipeGin
+  group: Brewed
+  result: Gin
+  amount: 10
+  time: 8
+  solids:
+    FoodJuniperBerries: 1
+  reagents:
+    Ethanol: 6
+    Water: 4
+
+- type: beverageRecipe
+  id: RecipeHooch
+  group: Brewed
+  result: Hooch
+  amount: 3
+  time: 5
+  reagents:
+    Ethanol: 2
+    WeldingFuel: 1
+    Enzyme: 1
+
+- type: beverageRecipe
+  id: RecipeIcedBeer
+  group: Brewed
+  result: IcedBeer
+  amount: 5
+  time: 5
+  reagents:
+    Beer: 5
+    Ice: 1
+
+- type: beverageRecipe
+  id: RecipeMead
+  group: Brewed
+  result: Mead
+  amount: 2
+  time: 5
+  reagents:
+    Sugar: 1
+    Enzyme: 1
+
+- type: beverageRecipe
+  id: RecipeMelonLiquor
+  group: Brewed
+  result: MelonLiquor
+  amount: 10
+  time: 8
+  solids:
+    FoodWatermelon: 2
+  reagents:
+    Ethanol: 6
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeMoonshine
+  group: Brewed
+  result: Moonshine
+  amount: 3
+  time: 5
+  reagents:
+    Tequila: 1
+    Vodka: 1
+    Whiskey: 1
+
+- type: beverageRecipe
+  id: RecipeNTCahors
+  group: Brewed
+  result: NTCahors
+  amount: 10
+  time: 5
+  reagents:
+    Wine: 8
+    JuiceGrape: 2
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipePatron
+  group: Brewed
+  result: Patron
+  amount: 10
+  time: 5
+  reagents:
+    Tequila: 10
+    Silver: 1
+
+- type: beverageRecipe
+  id: RecipePoisonWine
+  group: Brewed
+  result: PoisonWine
+  amount: 10
+  time: 5
+  reagents:
+    Wine: 10
+    Amatoxin: 1
+
+- type: beverageRecipe
+  id: RecipeRedMead
+  group: Brewed
+  result: RedMead
+  amount: 2
+  time: 5
+  reagents:
+    Mead: 1
+    Blood: 1
+
+- type: beverageRecipe
+  id: RecipeRum
+  group: Brewed
+  result: Rum
+  amount: 10
+  time: 8
+  solids:
+    Sugarcane: 1
+  reagents:
+    Water: 8
+    Enzyme: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeSake
+  group: Brewed
+  result: Sake
+  amount: 10
+  time: 8
+  solids:
+    RiceBushel: 1
+  reagents:
+    Water: 8
+    Enzyme: 1
+
+- type: beverageRecipe
+  id: RecipeTequila
+  group: Brewed
+  result: Tequila
+  amount: 10
+  time: 8
+  solids:
+    FoodAgave: 1
+  reagents:
+    Water: 8
+    Enzyme: 1
+
+- type: beverageRecipe
+  id: RecipeVermouth
+  group: Brewed
+  result: Vermouth
+  amount: 10
+  time: 8
+  solids:
+    FoodWormwood: 1
+  reagents:
+    Wine: 8
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeVodka
+  group: Brewed
+  result: Vodka
+  amount: 2
+  time: 5
+  reagents:
+    Ethanol: 1
+    Water: 1
+
+- type: beverageRecipe
+  id: RecipeWhiskey
+  group: Brewed
+  result: Whiskey
+  amount: 10
+  time: 8
+  solids:
+    FoodBarley: 1
+  reagents:
+    Water: 8
+    Enzyme: 2
+
+- type: beverageRecipe
+  id: RecipeWine
+  group: Brewed
+  result: Wine
+  amount: 10
+  time: 8
+  solids:
+    FoodGrape: 2
+  reagents:
+    Water: 8
+    Enzyme: 1

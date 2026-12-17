@@ -5,32 +5,45 @@
     AmbrosiaVulgarisSeeds: 3
     AppleSeeds: 5
     BananaSeeds: 5
+    BarleySeeds: 5
     BerrySeeds: 5
     CarrotSeeds: 5
     CabbageSeeds: 5
     ChanterelleSeeds: 5
     CherrySeeds: 5
     ChiliSeeds: 5
+    CinchonaSeeds: 3
     CocoaSeeds: 3
+    CoffeeSeeds: 3
+    CoconutSeeds: 3
     CornSeeds: 5
     CottonSeeds: 5
+    CranberrySeeds: 5
     EggplantSeeds: 5
     GalaxythistleSeeds: 3
     GarlicSeeds: 3
+    GingerSeeds: 3
     GrapeSeeds: 5
+    HopsSeeds: 5
+    JuniperSeeds: 3
     LemonSeeds: 5
     LimeSeeds: 5
+    MintSeeds: 5
     PineappleSeeds: 5
+    PomegranateSeeds: 3
     LingzhiSeeds: 3
     OatSeeds: 5
     OnionSeeds: 5
     OnionRedSeeds: 5
     OrangeSeeds: 5
+    AgaveSeeds: 3
+    AniseSeeds: 3
     PeaSeeds: 5
     PoppySeeds: 3
     PotatoSeeds: 5
     PumpkinSeeds: 5
     RiceSeeds: 5
+    SarsaparillaSeeds: 3
     SoybeanSeeds: 5
     SugarcaneSeeds: 5
     TeaPlantSeeds: 5
@@ -38,6 +51,7 @@
     TowercapSeeds: 5
     WheatSeeds: 5
     WatermelonSeeds: 5
+    WormwoodSeeds: 3
   contrabandInventory:
     TobaccoSeeds: 2
     FoodSnackSemki: 2

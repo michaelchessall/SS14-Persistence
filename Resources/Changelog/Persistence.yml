@@ -516,4 +516,64 @@ Entries:
   id: 64
   time: '2026-12-15T04:31:43.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1093
+- author: Nitro2030ce
+  changes:
+  - message: 360 degree light aiming
+    type: Tweak
+  - message: better machine lights
+    type: Tweak
+  - message: floor lights
+    type: Add
+  id: 65
+  time: '2026-12-15T10:02:53.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1097
+- author: Gouzebumps
+  changes:
+  - message: Added the Beverage Brewer, allowing all drink recipes to be crafted from solid ingredients and liquid reagents in automatically scaled batches.
+    type: Add
+  - message: Added 14 new drink crops, including barley, hops, coffee, coconut, pomegranate, cranberry, agave, juniper, wormwood, anise, ginger, sarsaparilla, cinchona, and mint.
+    type: Add
+  - message: Added fully craftable recipes for 166 drinks, including Carbon Dioxide production for soda water and guidebook recipe pages.
+    type: Add
+  id: 66
+  time: '2026-12-15T18:43:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1098
+- author: Cluckers1
+  changes:
+  - message: Added a new tier 3 solar legion hardsuit to the resonance market.
+    type: Add
+  - message: ERT leader hardsuits are now unbaggable.
+    type: Tweak
+  - message: Fixed sprite pathing issue with ATM.
+    type: Fix
+  id: 67
+  time: '2026-12-15T19:47:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1100
+- author: Gouzebumps
+  changes:
+  - message: added minTemp to CarbonDioxideCreation
+    type: Tweak
+  id: 68
+  time: '2026-12-15T22:11:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1101
+- author: nathan736
+  changes:
+  - message: Teleporter controller UI is Significantly more user friendly
+    type: Tweak
+  - message: portals now stop you from rapidly teleporting back and forth
+    type: Fix
+  - message: Teleporters now restart when power flickering occurs
+    type: Add
+  - message: removed portal exploit that allowed for unlimited range portals in some edge cases
+    type: Fix
+  id: 69
+  time: '2026-12-15T23:53:09.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1062
+- author: rexf3511-lang
+  changes:
+  - message: YARR!!! Made the pirate revolver equal to the inspector, now its worthy of a pirate captain!
+    type: Tweak
+  id: 70
+  time: '2026-12-16T19:21:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1103
 Order: 0

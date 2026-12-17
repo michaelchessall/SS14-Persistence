@@ -61,6 +61,7 @@
   - type: PointLight
     enabled: false
     lightMask: ConeSingle
+    mask: /Textures/_Starlight/Effects/LightMasks/cone_curve.png #SL Edit
     autoRot: true
     radius: 6
     netsync: false

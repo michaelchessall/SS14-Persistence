@@ -1689,6 +1689,16 @@
   - sprite: _Persistence14/Objects/Fun/Plushies/Dies.rsi
     state: icon
 
+#EvaPlushie
+
+- type: foodSequenceElement
+  id: PlushieEva
+  scale: 0.8, 0.8
+  name: food-sequence-cotton-burger-content-plushie-eva
+  sprites:
+  - sprite: _Persistence14/Objects/Fun/Plushies/Eva.rsi
+    state: icon
+
 #Ian Toy
 
 - type: foodSequenceElement
