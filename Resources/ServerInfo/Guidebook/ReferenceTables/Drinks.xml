@@ -1,6 +1,8 @@
 <Document>
 # Drinks
-Knowing how to make a requested drink is important. Here are the different drinks in the game, including their recipes:
+Knowing how to make a requested drink is important. Here are the different drinks in the game, including their chemical and beverage brewer recipes:
+
+For a browsable list of Beverage Brewer recipes, see [textlink="Beverage Recipes" link="BeverageRecipes"].
 
 <GuideReagentGroupEmbed Group="Drinks"/>
 </Document>

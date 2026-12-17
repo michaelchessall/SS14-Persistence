@@ -185,16 +185,16 @@
   group: Precipitate
   effects:
     - !type:SpawnTable
-      table: !type:RandomTableGroupSelector
+      table: !type:RandomTableGroupSelector # Persistence: Use RandomTableGroupSelector
         children:
         - prototype: ShardCrystalGreen
         - prototype: ShardCrystalPink
+        - prototype: ShardCrystalYellow
+        - prototype: ShardCrystalBlack
         - prototype: ShardCrystalOrange
         - prototype: ShardCrystalBlue
         - prototype: ShardCrystalCyan
-        - prototype: ShardCrystalYellow
-        - prototype: ShardCrystalBlack
-        - prototype: ShardCrystalGrey
+        - prototype: ShardCrystalRed
 
 - type: reaction
   id: Gunpowder

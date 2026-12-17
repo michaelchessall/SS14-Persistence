@@ -89,6 +89,16 @@
   group: market
 
 - type: cargoProduct
+  id: IDComputerCircuitboard
+  icon:
+    sprite: Objects/Misc/module.rsi
+    state: cpu_command
+  product: IDComputerCircuitboard
+  cost: 10000
+  category: cargoproduct-category-name-armory
+  group: market
+
+- type: cargoProduct
   id: StationRecordsComputerCircuitboard
   icon:
     sprite: Objects/Misc/module.rsi
@@ -117,23 +127,3 @@
   cost: 8000
   category: cargoproduct-category-name-armory
   group: huntermarket2
-
-- type: cargoProduct
-  id: CaptainLocker
-  icon:
-    sprite: Clothing/Head/Hardsuits/capspace.rsi
-    state: icon
-  product: LockerCaptainFilledHardsuit
-  cost: 17500
-  category: cargoproduct-category-name-armory
-  group: market4
-
-- type: cargoProduct
-  id: HoPLocker
-  icon:
-    sprite: Clothing/Head/Hats/hopcap.rsi
-    state: icon
-  product: LockerHeadOfPersonnelFilled
-  cost: 12500
-  category: cargoproduct-category-name-armory
-  group: market3

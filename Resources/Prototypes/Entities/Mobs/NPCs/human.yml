@@ -125,11 +125,17 @@
   - type: Damageable
     damage:
       types:
-        Slash: 99
-        Blunt: 45
+        Slash: 40
+        Blunt: 59
   - type: Loadout
     prototypes:
         - ZombieCivilian
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: SoftCritical
+      100: HardCritical
+      240: Dead
 
 #persistence 14
 

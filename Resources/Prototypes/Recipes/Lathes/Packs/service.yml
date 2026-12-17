@@ -33,6 +33,7 @@
   - RollingPin
   - BarberScissors
   - CigaretteFilter
+  - ClothingBeltSheath
 
 - type: latheRecipePack
   id: ServiceBoardsStatic
@@ -41,6 +42,7 @@
   - UniformPrinterMachineCircuitboard
   - MicrowaveMachineCircuitboard
   - ReagentGrinderMachineCircuitboard
+  - BeverageBrewerMachineCircuitboard
   - ElectricGrillMachineCircuitboard
   - BoozeDispenserMachineCircuitboard
   - SodaDispenserMachineCircuitboard

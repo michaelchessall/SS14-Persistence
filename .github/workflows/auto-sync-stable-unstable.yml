@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
   schedule:
     #To run weekly
-    - cron: '0 17 * * 2'
+    - cron: '0 10 * * 4'
+      timezone: 'America/Chicago'
 
 jobs:
   sync-unstable:

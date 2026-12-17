@@ -28,6 +28,7 @@
     sound:
       path: /Audio/Ambience/Objects/drain.ogg
   - type: Drain
+    unitsDestroyedPerSecond: 0 # Disabled for Persistence14
   - type: DumpableSolution
     solution: drainBuffer
   - type: Appearance
@@ -51,6 +52,9 @@
   - type: Construction
     graph: FloorDrain
     node: drain
+  - type: DrainableSolution
+    solution: drainBuffer
+
 
 - type: entity
   parent: [SolutionDrain, SolutionNormal]

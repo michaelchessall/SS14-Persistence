@@ -1,0 +1,25 @@
+<Document>
+
+# Beverage Recipes
+
+The Beverage Brewer accepts whole ingredients in its solid chamber and liquid reagents in an input beaker, then fills an output vessel with the finished drink. Insert an empty beaker, an empty glass or bottle, and the required solids, select a recipe, and press Brew when the status says it is ready.
+
+Recipes below are listed per batch. The brewer automatically runs the largest whole number of batches that your loaded ingredients and output vessel can hold, leaving any extra ingredients in the machine. Each extra batch adds 1 second, up to twice the base brewing time.
+
+Some drinks are prepared with the reagent grinder or juicer instead of the brewer. Fruit and vegetable juices come from juicing produce, plant milks from juicing their crops, and animal milks from milking a cow, goat, or sheep. These drinks can then be used in brewer recipes.
+
+Placeholder crops used by the bar include barley, hops, coffee, coconut, pomegranate, cranberry, agave, juniper, wormwood, anise, ginger, sarsaparilla, cinchona, and mint. Their seeds are stocked in the MegaSeed Servitor, and most can be processed directly in the brewer. Coconut must be juiced for coconut water.
+
+<GuideBeverageGroupEmbed Group="Brewed"/>
+
+<GuideBeverageGroupEmbed Group="SoftDrinks"/>
+
+<GuideBeverageGroupEmbed Group="HotDrinks"/>
+
+<GuideBeverageGroupEmbed Group="MilkAndCream"/>
+
+<GuideBeverageGroupEmbed Group="Cocktails"/>
+
+<GuideBeverageGroupEmbed Group="Other"/>
+
+</Document>

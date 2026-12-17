@@ -46,6 +46,7 @@
   - type: ToolRefinable
     refineResult:
     - id: FoodMeat
+      amount: 2
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

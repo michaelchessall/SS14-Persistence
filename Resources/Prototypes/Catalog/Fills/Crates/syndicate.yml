@@ -8,7 +8,7 @@
       totalPrice: 50
 
 - type: entity
-  parent: CrateSyndicate
+  parent: CrateSyndicateSecure
   id: CrateCybersunJuggernautBundle
   name: Cybersun juggernaut bundle
   suffix: Filled

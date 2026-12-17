@@ -25,8 +25,6 @@ namespace Content.Server.Atmos.Reactions
     {
         public ReactionResult React(GasMixture mixture, IGasMixtureHolder? holder, AtmosphereSystem atmosphereSystem, float heatScale)
         {
-            return ReactionResult.NoReaction;
-#pragma warning disable CS0162 // Unreachable code detected
             var energyReleased = 0f;
             var oldHeatCapacity = atmosphereSystem.GetHeatCapacity(mixture, true);
             var temperature = mixture.Temperature;
@@ -34,11 +32,12 @@ namespace Content.Server.Atmos.Reactions
             mixture.ReactionResults[(byte)GasReaction.Fire] = 0;
 
             var initialClF3 = mixture.GetMoles(Gas.ChlorineTrifluoride);
-            if (initialClF3 < Atmospherics.GasMinMoles)
+            if (!float.IsFinite(initialClF3) || initialClF3 < Atmospherics.GasMinMoles)
                 return ReactionResult.NoReaction;
 
             var initialTritium = mixture.GetMoles(Gas.Tritium);
-
+            if (!float.IsFinite(initialTritium) || initialTritium < Atmospherics.GasMinMoles)
+                return ReactionResult.NoReaction;
 
             // Use hotspot temperature if available.
             var reactionTemperature = temperature;
@@ -150,7 +149,6 @@ namespace Content.Server.Atmos.Reactions
                 return ReactionResult.Reacting | ReactionResult.StopReactions;
 
             return ReactionResult.Reacting;
-#pragma warning restore CS0162 // Unreachable code detected
         }
 
         /// <summary>

@@ -41,7 +41,7 @@ public sealed partial class PlantConsumeExudeGasSystem : SharedPlantConsumeExude
             var nutrientToAbsorb = gasPrototype.MaxNutrient * gasPercentage - tray.Comp.Nutrients.GetValueOrDefault(gasPrototype.Nutrient.Value);
             gasAbsorbed = Math.Min(gasAbsorbed, (nutrientToAbsorb / gasPrototype.NutrientAmount).Float());
             if (gasAbsorbed <= 0)
-                return;
+                continue;
             environment.AdjustMoles(gas, -gasAbsorbed);
             _tray.AdjustNutrient(tray.AsNullable(), gasPrototype.NutrientAmount * gasAbsorbed, gasPrototype.Nutrient.Value);
         }

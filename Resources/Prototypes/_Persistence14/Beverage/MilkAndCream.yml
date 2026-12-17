@@ -1,0 +1,73 @@
+# Generated beverage brewer recipes: MilkAndCream
+
+- type: beverageRecipe
+  id: RecipeCream
+  group: MilkAndCream
+  result: Cream
+  amount: 1
+  time: 5
+  reagents:
+    Milk: 2
+
+- type: beverageRecipe
+  id: RecipeCreamOfCoconut
+  group: MilkAndCream
+  result: CreamOfCoconut
+  amount: 3
+  time: 5
+  reagents:
+    CoconutWater: 1
+    Sugar: 1
+    Milk: 1
+
+- type: beverageRecipe
+  id: RecipeEggnog
+  group: MilkAndCream
+  result: Eggnog
+  amount: 10
+  time: 5
+  reagents:
+    Egg: 1
+    Milk: 4
+    Rum: 5
+
+- type: beverageRecipe
+  id: RecipeIceCream
+  group: MilkAndCream
+  result: IceCream
+  amount: 3
+  time: 5
+  reagents:
+    Cream: 1
+    Ice: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeMilkSpoiled
+  group: MilkAndCream
+  result: MilkSpoiled
+  amount: 10
+  time: 5
+  reagents:
+    Milk: 10
+    Vinegar: 1
+
+- type: beverageRecipe
+  id: RecipePilk
+  group: MilkAndCream
+  result: Pilk
+  amount: 2
+  time: 5
+  reagents:
+    Cola: 1
+    Milk: 1
+
+- type: beverageRecipe
+  id: RecipeWhiteGilgamesh
+  group: MilkAndCream
+  result: WhiteGilgamesh
+  amount: 3
+  time: 5
+  reagents:
+    Beer: 2
+    Milk: 1

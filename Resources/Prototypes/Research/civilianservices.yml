@@ -280,6 +280,19 @@
     MiniSyringe: 3
 
 - type: technology
+  id: Hyposprays
+  name: research-technology-Hyposprays
+  icon:
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    state: hypo
+  discipline: CivilianServices
+  tier: 3
+  cost: 90000
+  recipeUnlocks:
+    Hypospray: 1
+    SyndiHypo: 1
+
+- type: technology
   id: AdvancedTelecomms
   name: research-technology-advanced-telecommunications
   icon:

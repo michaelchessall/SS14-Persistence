@@ -226,6 +226,16 @@
     state: icon
 
 - type: rumorReward
+  id: PrecursorHardsuitSyndieCommander
+  name: Syndicate Commander Hardsuit
+  description: "The apex of Blood-Red hardsuits, capable of wistanding the toughest firefights this side of the sector."
+  price: 30000
+  product: CrateSyndicateCommanderBundle
+  icon:
+    sprite: Structures/Storage/Crates/syndicate.rsi
+    state: icon
+
+- type: rumorReward
   id: PrecursorRumorContract
   name: Rumor Contract
   description: A slip containing one CyberSun rumor.

@@ -260,3 +260,27 @@
   - type: Tag
     tags:
     - CorgiWearable
+
+- type: entity
+  parent: ClothingHeadBase
+  id: ClothingHeadHatDoHCapNCC
+  name: nexus central council director of hospitality's formal cap
+  description: A formal, lavish cap, adorned with the NCC emblem. This white one is for the Director of Hospitality.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Clothing/Head/Hats/dohncccap.rsi
+  - type: Clothing
+    sprite: _Persistence14/Clothing/Head/Hats/dohncccap.rsi
+  - type: Item
+    sprite: _Persistence14/Clothing/Head/Hats/dohncccap.rsi
+  - type: Tag
+    tags:
+    - PetWearable
+    - CorgiWearable
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - HamsterWearable
+  - type: SentienceTarget
+    flavorKind: station-event-random-sentience-flavor-inanimate
+    weight: 0.0002 # 5,000 times less likely than 1 regular animal
