@@ -1,0 +1,26 @@
+#Rex's jank
+#For code that works for items that will go on both the neck and belt slots.
+#Just remember to edit the metafiles in the texture of whatever you are trying to add this to,
+#then make a copy of the equipped sprite and rename it to the appropriate name so it can display the sprite
+
+- type: entity
+  abstract: true
+  parent: Clothing
+  id: ClothingNeckBeltBase
+  components:
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Massive
+  - type: Clothing
+    slots:
+    - BELT
+    - NECK
+    equipSound:
+      path: /Audio/Items/belt_equip.ogg
+    quickEquip: false
+ # type: PhysicalComposition
+  #  materialComposition:
+   #   Cloth: 50
+  #- type: StaticPrice
+   # price: 10"""
