@@ -49,11 +49,11 @@
   id: Zenith4
   name: Knight
   rumorRewards:
+    - sollasergun
     - ZenithUpgradeModule
     - TradeGood
     - ZenithCodexFragment
     - ESword
-    - ScramImplanter
     - C-20r
     - GlovesNorthStar
     - ChameleonProjector
