@@ -1105,6 +1105,7 @@
   color: "#d5d5e4"
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.01 ### changed so a 20u dose lasts ~33 minutes. guidebook lists this as primarily treating narcolepsy
       effects:
       - !type:Jitter
       - !type:GenericStatusEffect
@@ -1112,13 +1113,13 @@
         component: StutteringAccent
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
-        time: 10
+        time: 0.1
         type: Remove
       - !type:ResetNarcolepsy
         conditions:
         - !type:ReagentCondition
           reagent: Ethyloxyephedrine
-          min: 10
+          min: 0.1
       - !type:PopupMessage
         visualType: Medium
         messages: ["ethyloxyephedrine-effect-feeling-awake", "ethyloxyephedrine-effect-clear-mind"]
@@ -1135,7 +1136,7 @@
   color: "#b0abaa"
   metabolisms:
     Bloodstream:
-      metabolismRate: 0.1 ###changed from 0.5 to make it last longer###
+      metabolismRate: 0.05 ### changed so a 20u dose lasts ~6 minutes
       effects:
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness

@@ -52,7 +52,10 @@
       effects:
       - !type:Emote
         emote: Yawn
-        probability: 0.1
+        conditions:
+          - !type:RandomInterval
+            min: 600
+            max: 300
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
