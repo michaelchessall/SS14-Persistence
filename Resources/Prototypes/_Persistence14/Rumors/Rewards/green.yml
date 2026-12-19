@@ -144,7 +144,7 @@
     color: Green
 
 - type: rumorReward
-  id: NTlasergun
+  id: NTLaserGun
   name: Antique laser pistol
   description: Nanotrensen has always provided these to their best.
   price: 15000
