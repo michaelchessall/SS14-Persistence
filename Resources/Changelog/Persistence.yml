@@ -583,4 +583,13 @@ Entries:
   id: 71
   time: '2026-12-19T00:11:00.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1106
+- author: Cluckers1
+  changes:
+  - message: Removed all RTGs and generators from rumor maps sorry guys.
+    type: Remove
+  - message: No more guaranteed retro laser pistols or kammerer
+    type: Tweak
+  id: 72
+  time: '2026-12-19T11:28:43.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1112
 Order: 0
