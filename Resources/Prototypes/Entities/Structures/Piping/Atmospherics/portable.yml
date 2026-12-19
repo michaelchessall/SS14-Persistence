@@ -38,6 +38,7 @@
   - type: PortableScrubber
     gasMixture:
       volume: 1250
+    filterGases: [Ammonia, CarbonDioxide, Chlorine, ChlorineTrifluoride, Fluorine, Frezon, Hydrogen, Methane, NitrousOxide, Plasma, Tritium, WaterVapor] #Persi fix
   - type: NodeContainer
     nodes:
       port:
