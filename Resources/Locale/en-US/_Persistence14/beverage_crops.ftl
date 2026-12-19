@@ -12,3 +12,6 @@ seeds-ginger-name = ginger
 seeds-sarsaparilla-name = sarsaparilla
 seeds-cinchona-name = cinchona
 seeds-mint-name = mint
+seeds-frostmint-name = frostmint
+seeds-maltbarley-name = malt barley
+seeds-fireginger-name = fire ginger
