@@ -576,4 +576,11 @@ Entries:
   id: 70
   time: '2026-12-16T19:21:58.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1103
+- author: Cluckers1
+  changes:
+  - message: Fixed rumor market oops.
+    type: Fix
+  id: 71
+  time: '2026-12-19T00:11:00.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1106
 Order: 0
