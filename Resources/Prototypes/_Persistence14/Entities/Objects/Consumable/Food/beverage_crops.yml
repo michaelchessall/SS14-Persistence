@@ -1,7 +1,7 @@
 # Placeholder-art crops used by the Beverage Brewer.
 
 - type: entity
-  parent: ProduceBase
+  parent: ProduceBaseRuminant
   id: FoodBarley
   name: barley
   description: A handful of malting barley.
@@ -15,7 +15,7 @@
     plantId: BarleyPlants
 
 - type: entity
-  parent: ProduceBase
+  parent: ProduceBaseRuminant
   id: FoodHops
   name: hops
   description: Aromatic hop cones, used to bitter and preserve beer.
@@ -29,11 +29,15 @@
     plantId: HopsPlants
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodCoffeeBeans
   name: coffee beans
   description: Fresh coffee beans ready for roasting and brewing.
   components:
+  - type: FlavorProfile
+    flavors:
+      - bitter
+      - coffee
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cocoa.rsi
     color: "#8B5E3C"
@@ -41,13 +45,19 @@
     heldPrefix: produce
   - type: Produce
     plantId: CoffeePlants
+  - type: Tag
+    tags:
+    - Fruit
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodCoconut
   name: coconut
   description: A hard-shelled tropical fruit full of coconut water.
   components:
+  - type: FlavorProfile
+    flavors:
+      - coconut
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/orange.rsi
     color: "#D8C8A8"
@@ -60,13 +70,20 @@
       reagents:
       - ReagentId: CoconutWater
         Quantity: 10
+  - type: Tag
+    tags:
+    - Fruit
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodPomegranate
   name: pomegranate
   description: A tart fruit full of crimson arils.
   components:
+  - type: FlavorProfile
+    flavors:
+      - sour
+      - pomegranate
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/apple.rsi
     color: "#C62828"
@@ -74,13 +91,20 @@
     heldPrefix: produce
   - type: Produce
     plantId: PomegranatePlants
+  - type: Tag
+    tags:
+    - Fruit
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodCranberry
   name: cranberries
   description: Sharp, bright red berries that pair well with citrus.
   components:
+  - type: FlavorProfile
+    flavors:
+      - sour
+      - cranberry
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/berries.rsi
     color: "#B71C1C"
@@ -88,13 +112,20 @@
     heldPrefix: produce
   - type: Produce
     plantId: CranberryPlants
+  - type: Tag
+    tags:
+    - Fruit
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodAgave
   name: agave
   description: A sweet succulent used to make spirits.
   components:
+  - type: FlavorProfile
+    flavors:
+      - sweet
+      - agave
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/wheat.rsi
     color: "#7CB342"
@@ -102,13 +133,20 @@
     heldPrefix: produce
   - type: Produce
     plantId: AgavePlants
+  - type: Tag
+    tags:
+    - Vegetable
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodJuniperBerries
   name: juniper berries
-  description: Piney berries that give gin its characteristic flavour.
+  description: Piney berries that give gin its characteristic flavor.
   components:
+  - type: FlavorProfile
+    flavors:
+      - bitter
+      - juniper
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/berries.rsi
     color: "#3949AB"
@@ -116,9 +154,12 @@
     heldPrefix: produce
   - type: Produce
     plantId: JuniperPlants
+  - type: Tag
+    tags:
+    - Fruit
 
 - type: entity
-  parent: ProduceBase
+  parent: ProduceBaseRuminant
   id: FoodWormwood
   name: wormwood
   description: A bitter herb used in herbal spirits.
@@ -132,11 +173,15 @@
     plantId: WormwoodPlants
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodAnise
   name: anise
-  description: A fragrant seed with a strong liquorice flavour.
+  description: A fragrant seed with a strong licorice flavor.
   components:
+  - type: FlavorProfile
+    flavors:
+      - sweet
+      - anise
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/wheat.rsi
     color: "#8D6E63"
@@ -144,13 +189,20 @@
     heldPrefix: produce
   - type: Produce
     plantId: AnisePlants
+  - type: Tag
+    tags:
+    - Vegetable
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodGinger
   name: ginger root
   description: A pungent, warming root.
   components:
+  - type: FlavorProfile
+    flavors:
+      - spicy
+      - ginger
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/wheat.rsi
     color: "#D7A86E"
@@ -158,6 +210,9 @@
     heldPrefix: produce
   - type: Produce
     plantId: GingerPlants
+  - type: Tag
+    tags:
+    - Vegetable
 
 - type: entity
   parent: ProduceBase
@@ -188,11 +243,15 @@
     plantId: CinchonaPlants
 
 - type: entity
-  parent: ProduceBase
+  parent: FoodProduceBase
   id: FoodMint
   name: mint leaves
   description: Fresh, cooling leaves for drinks and garnishes.
   components:
+  - type: FlavorProfile
+    flavors:
+      - leafy
+      - minty
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/berries.rsi
     color: "#66BB6A"
@@ -200,6 +259,66 @@
     heldPrefix: produce
   - type: Produce
     plantId: MintPlants
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodFrostMint
+  name: frostmint leaves
+  description: Mint leaves with a sharp chill.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - leafy
+      - minty
+      - cold
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#A5E8D8"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: FrostMintPlants
+  - type: Tag
+    tags:
+    - Vegetable
+
+- type: entity
+  parent: ProduceBaseRuminant
+  id: FoodMaltBarley
+  name: malted barley
+  description: Barley malted for brewing.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D9B36C"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: MaltBarleyPlants
+
+- type: entity
+  parent: FoodProduceBase
+  id: FoodFireGinger
+  name: fire ginger root
+  description: A ginger root with a fiery bite.
+  components:
+  - type: FlavorProfile
+    flavors:
+      - spicy
+      - ginger
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D84315"
+  - type: Item
+    heldPrefix: produce
+  - type: Produce
+    plantId: FireGingerPlants
+  - type: Tag
+    tags:
+    - Vegetable
 
 # Seed packets
 
@@ -356,3 +475,36 @@
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/berries.rsi
     color: "#66BB6A"
+
+- type: entity
+  parent: SeedBase
+  id: FrostMintSeeds
+  name: packet of frostmint seeds
+  components:
+  - type: Seed
+    plantId: FrostMintPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#A5E8D8"
+
+- type: entity
+  parent: SeedBase
+  id: MaltBarleySeeds
+  name: packet of malt barley seeds
+  components:
+  - type: Seed
+    plantId: MaltBarleyPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D9B36C"
+
+- type: entity
+  parent: SeedBase
+  id: FireGingerSeeds
+  name: packet of fire ginger seeds
+  components:
+  - type: Seed
+    plantId: FireGingerPlants
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D84315"
