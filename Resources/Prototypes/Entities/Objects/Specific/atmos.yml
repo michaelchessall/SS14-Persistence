@@ -8,12 +8,13 @@
     sprite: Objects/Specific/Atmos/gasanalyzer.rsi
     layers:
       - state: icon
+      - state: working
+        visible: false
         map: ["analyzer"]
   - type: GasAnalyzer
   - type: ActivatableUI
     inHandsOnly: true
     singleUser: true
-    requireActiveHand: false
     key: enum.GasAnalyzerUiKey.Key
   - type: UserInterface
     interfaces:
@@ -24,8 +25,8 @@
     visuals:
         enum.GasAnalyzerVisuals.Enabled:
           enabled:
-            True: { state: working }
-            False: { state: icon }
+            True: { state: working, visible: true } # persi change
+            False: { state: working, visible: false }
   - type: StaticPrice
     price: 80
   - type: PhysicalComposition
