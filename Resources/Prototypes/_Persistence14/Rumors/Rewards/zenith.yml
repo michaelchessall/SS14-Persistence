@@ -50,7 +50,7 @@
     state: icon
 
 - type: rumorReward
-  id: sollasergun
+  id: SolLaserGun
   name: Solar Legion laser pistol
   description: Following a massive breakthrough in reverse engineering, these pistols have been made for those who've proved themselves to the legion.
   price: 15000
