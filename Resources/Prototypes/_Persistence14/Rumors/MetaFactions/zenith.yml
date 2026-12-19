@@ -9,7 +9,7 @@
     - ReceiveMailFriendly
   color: Red
   levels:
-    Zenith2: 0
+    Zenith2: 150
     Zenith3: 500
     Zenith4: 1000
   order: 0
