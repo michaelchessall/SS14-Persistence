@@ -70,7 +70,7 @@
             - material: Uranium
               amount: 2
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
 
         - to: miningWallTemp
           completed:
@@ -79,7 +79,7 @@
           conditions:
             - !type:EntityAnchored
           steps:
-            - tool: Prying 
+            - tool: Prying
               doAfter: 2
 
         - to: silverWall
@@ -92,7 +92,7 @@
             - material: Silver
               amount: 2
             - tool: Welding
-              doAfter: 20
+              doAfter: 10
 
         - to: plasticWall
           completed:
@@ -115,7 +115,7 @@
             - material: Plasma
               amount: 2
             - tool: Welding
-              doAfter: 20
+              doAfter: 10
 
         - to: goldWall
           completed:
@@ -127,7 +127,7 @@
             - material: Gold
               amount: 2
             - tool: Welding
-              doAfter: 20
+              doAfter: 10
 
         - to: bananiumWall
           completed:
@@ -140,7 +140,7 @@
               amount: 2
               doAfter: 2
             - tool: Welding
-              doAfter: 20
+              doAfter: 10
 
         - to: meatWall
           completed:
@@ -164,7 +164,7 @@
               amount: 2
               doAfter: 2
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
 
         - to: bronzeGirder
           completed:
@@ -187,7 +187,7 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
 
     - node: wallChitin
       entity: WallSolidChitin
@@ -199,7 +199,7 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
 
     - node: uraniumWall
       entity: WallUranium
@@ -211,10 +211,10 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
             - tool: Prying
-              doAfter: 10
-    
+              doAfter: 5
+
     - node: miningWallTemp
       entity: Girder
       edges:
@@ -222,7 +222,6 @@
           steps:
           - tool: Screwing
             doAfter: 2
-        
         - to: miningWall
           steps:
           - material: Steel
@@ -232,7 +231,7 @@
             amount: 2
             doAfter: 1
           - tool: Welding
-            doAfter: 8
+            doAfter: 4
 
     - node: miningWall
       entity: WallMining
@@ -247,7 +246,7 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
 
     - node: silverWall
       entity: WallSilver
@@ -259,9 +258,9 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 20
-            - tool: Prying
               doAfter: 10
+            - tool: Prying
+              doAfter: 5
 
     - node: plasticWall
       entity: WallPlastic
@@ -273,7 +272,7 @@
               amount: 2
           steps:
             - tool: Prying
-              doAfter: 10
+              doAfter: 5
 
     - node: plasmaWall
       entity: WallPlasma
@@ -285,9 +284,9 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 20
-            - tool: Prying
               doAfter: 10
+            - tool: Prying
+              doAfter: 5
 
     - node: goldWall
       entity: WallGold
@@ -299,9 +298,9 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 20
-            - tool: Prying
               doAfter: 10
+            - tool: Prying
+              doAfter: 5
 
     - node: bananiumWall
       entity: WallClown
@@ -313,9 +312,9 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 20
-            - tool: Prying
               doAfter: 10
+            - tool: Prying
+              doAfter: 5
 
     - node: meatWall
       entity: WallMeat
@@ -417,7 +416,7 @@
                   key: "enum.ReinforcedWallVisuals.DeconstructionStage"
                   data: 3
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
               completed:
                 - !type:VisualizerDataInt
                   key: "enum.ReinforcedWallVisuals.DeconstructionStage"
@@ -447,9 +446,9 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
             - tool: Prying
-              doAfter: 10
+              doAfter: 5
 
     - node: titaniumShuttleWall
       entity: WallShuttleTitanium
@@ -483,7 +482,7 @@
             key: "enum.ReinforcedWallVisuals.DeconstructionStage"
             data: 3
         - tool: Welding
-          doAfter: 10
+          doAfter: 5
           completed:
           - !type:VisualizerDataInt
               key: "enum.ReinforcedWallVisuals.DeconstructionStage"
@@ -502,7 +501,6 @@
             data: 0
         - tool: Cutting
           doAfter: 1
-        
 
     - node: bronzeGirder
       entity: BronzeGirder
@@ -537,9 +535,9 @@
               amount: 2
           steps:
             - tool: Welding
-              doAfter: 8
+              doAfter: 4
             - tool: Prying
-              doAfter: 8
+              doAfter: 4
 
     - node: reinforcedWallChitin
       entity: WallReinforcedChitin
@@ -606,7 +604,7 @@
               amount: 4
           steps:
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
             - tool: Cutting
               doAfter: 1
               completed:
@@ -630,7 +628,7 @@
                   key: "enum.ShuttleWallVisuals.DeconstructionStage"
                   data: 3
             - tool: Welding
-              doAfter: 10
+              doAfter: 5
               completed:
                 - !type:VisualizerDataInt
                   key: "enum.ShuttleWallVisuals.DeconstructionStage"
