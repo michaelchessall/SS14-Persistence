@@ -592,4 +592,13 @@ Entries:
   id: 72
   time: '2026-12-19T11:28:43.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1112
+- author: Gouzebumps
+  changes:
+  - message: Added Frostmint, Malt Barley, and Fire Ginger mutation variants.
+    type: Add
+  - message: Fixed brewing crops growing without nutrient requirements and their produce being inedible.
+    type: Fix
+  id: 73
+  time: '2026-12-19T11:38:29.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1113
 Order: 0
