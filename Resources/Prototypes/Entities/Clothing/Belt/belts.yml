@@ -73,10 +73,14 @@
 ## Belts without visualizers
 
 - type: entity
-  parent: [ClothingBeltAmmoProviderBase, BaseSecurityBartenderContraband]
+  parent:
+  - ClothingNeckBeltBase  #Enables wearing on belt and neck, look in Miscneck.yml for the component
+  - ClothingBeltHolsterSlot #Added holster function. Look in _Persistence14\Entities\Clothing\Belt
+  - ClothingBeltAmmoProviderBase
+  - BaseSecurityBartenderContraband
   id: ClothingBeltBandolier
   name: bandolier
-  description: A bandolier for holding shotgun ammunition.
+  description: A bandolier for holding shotgun ammunition, fits comfortably around the neck and comes with a holster.
   components:
   - type: Sprite
     sprite: Clothing/Belt/bandolier.rsi
@@ -88,7 +92,7 @@
     whitelist:
       tags:
         - ShellShotgun
-    capacity: 14
+    capacity: 16 #Increased it to 16 so it can hold an entire box of shells
 
 - type: entity
   parent: [ ClothingBeltStorageBase, BaseMagicalContraband ]
@@ -109,9 +113,12 @@
       - WhitelistChameleon
 
 ## Holsters
-
+# Persistence: Added ClothingbeltHolsterJackboot to give them the storage function of the jackboots to give them slightly more utility(Rex)
 - type: entity
-  parent: ClothingBeltStorageBase
+  parent:
+  - ClothingNeckBeltBase #Persistence code , look in Miscneck.yml
+  - ClothingBeltStorageBase
+  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
   id: ClothingBeltHolster
   name: shoulder holster
   description: 'A holster to carry a handgun and ammo. WARNING: Badasses only.'
@@ -120,35 +127,51 @@
     sprite: Clothing/Belt/holster.rsi
   - type: Clothing
     sprite: Clothing/Belt/holster.rsi
+    slots:
+    - BELT
+    - NECK
   - type: Storage
     grid:
     - 0,0,3,1
+
   - type: Item
     size: Ginormous
     shape:
     - 0,0,4,1
 
 - type: entity
-  parent: [ClothingBeltStorageBase, BaseSyndicateContraband]
+  parent:
+  - ClothingNeckBeltBase #Located in Persistence14 Miscneck.yml file to allow it to fit on both the neck and belt slots.
+  - ClothingBeltStorageBase
+  - BaseSyndicateContraband
+  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
   id: ClothingBeltSyndieHolster
   name: syndicate shoulder holster
   description: A deep shoulder holster capable of holding many types of ballistics.
   components:
   - type: Sprite
-    sprite: Clothing/Belt/syndieholster.rsi
+    sprite: Clothing/belt/syndieholster.rsi
   - type: Clothing
     sprite: Clothing/Belt/syndieholster.rsi
+    #slots:
+    #- BELT
+    #- NECK
+    # grid was originally was 0,0,3,3 This was changed because the holster can now be worn on the neck slot and would be overpowered for ammunition storage.
   - type: Storage
     maxItemSize: Huge
     grid:
-    - 0,0,3,3
+    - 0,0,4,2
+    # whitelist components used to contain Gun. Was removed because there is now an actual holstering system, so this is now good for ammunition only.
+    #(The old whitelist and old storage size enabled you to cram an entire L6 into this with only one upgrade.)
     whitelist:
       components:
-      - Gun
       - BallisticAmmoProvider
       - CartridgeAmmo
+    blacklist:
+      components:
+      - Gun
   - type: Item
-    size: Ginormous
+    size: Huge
     shape:
     - 0,0,4,2
   - type: StaticPrice
