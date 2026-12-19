@@ -28,3 +28,13 @@
   - type: Sprite
     sprite: Structures/Wallmounts/posters.rsi
     state: poster69_legit
+
+- type: entity
+  parent: PosterBase
+  id: PosterLegitDream
+  name: "Dream on!"
+  description: "A poster inspiring the viewer to sieze their dreams and look to the future. Note: The text does, in fact, say Dream!"
+  components:
+  - type: Sprite
+    sprite: Structures/Wallmounts/posters.rsi
+    state: poster70_legit
