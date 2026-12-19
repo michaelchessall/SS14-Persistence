@@ -53,7 +53,7 @@
   id: Green4
   name: Executive
   rumorRewards:
-    - NTlasergun
+    - NTLaserGun
     - GreenUpgradeModule
     - GreenCodexFragment
     - TradeGood
