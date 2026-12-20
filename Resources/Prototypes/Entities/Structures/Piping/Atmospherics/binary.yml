@@ -513,6 +513,7 @@
     - state: running
     - state: unlit
       shader: unshaded
+  - type: Rotatable
   - type: AtmosPipeLayers
     spriteLayersRsiPaths:
       enum.PipeVisualLayers.Pipe:

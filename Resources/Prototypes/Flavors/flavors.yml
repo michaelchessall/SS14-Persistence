@@ -405,6 +405,41 @@
   description: flavor-complex-bungo
 
 - type: flavor
+  id: coconut
+  flavorType: Complex
+  description: flavor-complex-coconut
+
+- type: flavor
+  id: pomegranate
+  flavorType: Complex
+  description: flavor-complex-pomegranate
+
+- type: flavor
+  id: cranberry
+  flavorType: Complex
+  description: flavor-complex-cranberry
+
+- type: flavor
+  id: agave
+  flavorType: Complex
+  description: flavor-complex-agave
+
+- type: flavor
+  id: juniper
+  flavorType: Complex
+  description: flavor-complex-juniper
+
+- type: flavor
+  id: anise
+  flavorType: Complex
+  description: flavor-complex-anise
+
+- type: flavor
+  id: ginger
+  flavorType: Complex
+  description: flavor-complex-ginger
+
+- type: flavor
   id: raisins
   flavorType: Complex
   description: flavor-complex-raisins

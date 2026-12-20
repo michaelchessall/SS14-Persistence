@@ -12,13 +12,21 @@
     name: seeds-barley-name
     packetPrototype: BarleySeeds
     productPrototypes: [ FoodBarley ]
+    mutationPrototypes: [ MaltBarleyPlants ]
   - type: Plant
-    lifespan: 50
+    lifespan: 25
     maturation: 6
-    production: 6
+    production: 3
     yield: 3
-  - type: PlantHarvest
-    harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 308 # 35°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment6
+      Flour:
+        id: BasicGrain15
 
 - type: entity
   parent: BasePlant
@@ -39,6 +47,15 @@
     yield: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 308 # 35°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment4
+      Vitamin:
+        id: BasicVitamin5
 
 - type: entity
   parent: BasePlant
@@ -59,6 +76,15 @@
     yield: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Vitamin:
+        id: BasicVitamin4
 
 - type: entity
   parent: BasePlant
@@ -79,6 +105,17 @@
     yield: 2
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      CoconutWater:
+        id: CoconutWaterPlant
+      Vitamin:
+        id: BasicVitamin2
 
 - type: entity
   parent: BasePlant
@@ -99,6 +136,15 @@
     yield: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment4
+      Vitamin:
+        id: BasicVitamin5
 
 - type: entity
   parent: BasePlant
@@ -119,6 +165,14 @@
     yield: 4
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Water:
+        id: BasicWater4
+      Vitamin:
+        id: BasicVitamin2
 
 - type: entity
   parent: BasePlant
@@ -139,6 +193,15 @@
     yield: 2
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 323 # 50°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment2
+      Sugar:
+        id: AgaveSugar
 
 - type: entity
   parent: BasePlant
@@ -159,6 +222,15 @@
     yield: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 273 # 0°C
+    highHeatTolerance: 303 # 30°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment3
+      Vitamin:
+        id: BasicVitamin5
 
 - type: entity
   parent: BasePlant
@@ -179,6 +251,13 @@
     yield: 4
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 308 # 35°C
+  - type: PlantChemicals
+    chemicals:
+      Vitamin:
+        id: BasicVitamin5
 
 - type: entity
   parent: BasePlant
@@ -199,6 +278,15 @@
     yield: 4
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 308 # 35°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment2
+      Vitamin:
+        id: BasicVitamin5
 
 - type: entity
   parent: BasePlant
@@ -212,6 +300,7 @@
     name: seeds-ginger-name
     packetPrototype: GingerSeeds
     productPrototypes: [ FoodGinger ]
+    mutationPrototypes: [ FireGingerPlants ]
   - type: Plant
     lifespan: 45
     maturation: 6
@@ -219,6 +308,15 @@
     yield: 4
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Vitamin:
+        id: BasicVitamin2
 
 - type: entity
   parent: BasePlant
@@ -239,6 +337,15 @@
     yield: 3
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Vitamin:
+        id: BasicVitamin5
 
 - type: entity
   parent: BasePlant
@@ -259,6 +366,17 @@
     yield: 2
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Water:
+        id: BasicWater4
+      Vitamin:
+        id: BasicVitamin2
 
 - type: entity
   parent: BasePlant
@@ -272,6 +390,7 @@
     name: seeds-mint-name
     packetPrototype: MintSeeds
     productPrototypes: [ FoodMint ]
+    mutationPrototypes: [ FrostMintPlants ]
   - type: Plant
     lifespan: 40
     maturation: 5
@@ -279,3 +398,100 @@
     yield: 4
   - type: PlantHarvest
     harvestRepeat: Repeat
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Vitamin:
+        id: BasicVitamin2
+
+- type: entity
+  parent: BasePlant
+  id: FrostMintPlants
+  name: frostmint
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#A5E8D8"
+  - type: PlantData
+    name: seeds-frostmint-name
+    packetPrototype: FrostMintSeeds
+    productPrototypes: [ FoodFrostMint ]
+  - type: Plant
+    lifespan: 40
+    maturation: 5
+    production: 4
+    yield: 4
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 308 # 35°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Vitamin:
+        id: BasicVitamin2
+      FrostOil:
+        id: FrostOil
+
+- type: entity
+  parent: BasePlant
+  id: MaltBarleyPlants
+  name: malt barley
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D9B36C"
+  - type: PlantData
+    name: seeds-maltbarley-name
+    packetPrototype: MaltBarleySeeds
+    productPrototypes: [ FoodMaltBarley ]
+  - type: Plant
+    lifespan: 25
+    maturation: 6
+    production: 3
+    yield: 3
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 308 # 35°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment6
+      Flour:
+        id: BasicGrain15
+      Enzyme:
+        id: MaltBarleyEnzyme
+
+- type: entity
+  parent: BasePlant
+  id: FireGingerPlants
+  name: fire ginger
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/wheat.rsi
+    color: "#D84315"
+  - type: PlantData
+    name: seeds-fireginger-name
+    packetPrototype: FireGingerSeeds
+    productPrototypes: [ FoodFireGinger ]
+  - type: Plant
+    lifespan: 45
+    maturation: 6
+    production: 5
+    yield: 4
+  - type: PlantHarvest
+    harvestRepeat: Repeat
+  - type: PlantAtmospheric
+    lowHeatTolerance: 288 # 15°C
+    highHeatTolerance: 313 # 40°C
+  - type: PlantChemicals
+    chemicals:
+      Nutriment:
+        id: BasicNutriment10
+      Vitamin:
+        id: BasicVitamin2
+      CapsaicinOil:
+        id: CapsaicinOil
