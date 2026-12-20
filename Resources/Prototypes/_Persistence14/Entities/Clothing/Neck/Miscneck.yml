@@ -5,7 +5,7 @@
 
 - type: entity
   abstract: true
-  parent: Clothing
+  parent: [ Clothing, ]
   id: ClothingNeckBeltBase
   components:
   - type: Sprite
