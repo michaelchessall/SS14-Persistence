@@ -223,7 +223,7 @@
     containers:
       storagebase: !type:AllSelector
         children:
-
+# - id: WeaponRevolverInspector # Persistence: Comment fill
         - id: SpeedLoaderMagnum
   - type: ContainerFill # Persistence
     containers:
