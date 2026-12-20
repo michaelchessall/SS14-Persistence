@@ -225,7 +225,7 @@
         children:
 
         - id: SpeedLoaderMagnum
-  - type: ContainerFill
+  - type: ContainerFill # Persistence
     containers:
       item:
       - WeaponRevolverInspector
