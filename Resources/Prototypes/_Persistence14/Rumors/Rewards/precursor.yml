@@ -245,3 +245,13 @@
     sprite: Objects/Misc/bureaucracy.rsi
     state: paper_dotmatrix_words
     color: Purple
+
+- type: rumorReward
+  id: PrecursorSyndicateHolster
+  name: Syndicate Holster
+  description: A deluxe shoulder holster able to carry 2 magazines and a sidearm, perfect for an emergency sidearm.
+  price: 3500
+  product: ClothingBeltSyndieHolster
+  icon:
+    sprite: Clothing/belt/syndieholster.rsi
+    state: icon
