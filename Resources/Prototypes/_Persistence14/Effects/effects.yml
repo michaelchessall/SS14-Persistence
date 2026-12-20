@@ -3,3 +3,55 @@
   effects:
   - !type:ForceEmote
     emote: Sneeze
+
+- type: entityEffect
+  id: PainkillerYawn
+  effects:
+  - !type:Emote
+    emote: Yawn
+
+- type: entityEffect
+  id: PainkillerPopupAceta
+  effects:
+  - !type:PopupMessage # we dont have sanity/mood so this will have to do
+    type: Local
+    visualType: Medium
+    messages:
+    - "painkiller-medicine-effect-painfree"
+    - "painkiller-medicine-effect-drowsy"
+    conditions:
+      - !type:DamageThreshold
+        max: 15
+  - !type:PopupMessage
+    type: Local
+    visualType: Medium
+    messages:
+    - "painkiller-medicine-effect-strength"
+    - "painkiller-medicine-effect-drowsy"
+    conditions:
+    - !type:DamageThreshold
+      min: 16
+
+- type: entityEffect
+  id: PainkillerPopupAlge
+  effects:
+    - !type:PopupMessage # we dont have sanity/mood so this will have to do
+      type: Local
+      visualType: Medium
+      messages:
+      - "painkiller-medicine-effect-painfree"
+      - "painkiller-medicine-effect-drowsy"
+      probability: 0.15
+      conditions:
+      - !type:DamageThreshold
+        max: 80
+    - !type:PopupMessage
+      type: Local
+      visualType: Medium
+      messages:
+      - "painkiller-medicine-effect-strength"
+      - "painkiller-medicine-effect-drowsy"
+      probability: 0.15
+      conditions:
+      - !type:DamageThreshold
+        min: 81
