@@ -74,8 +74,8 @@
 
 - type: entity
   parent:
-  - ClothingNeckBeltBase  #Enables wearing on belt and neck, look in Miscneck.yml for the component
-  - ClothingBeltHolsterSlot #Added holster function. Look in _Persistence14\Entities\Clothing\Belt
+  - ClothingNeckBeltBase  # Persistence: Enables wearing on belt and neck, look in Miscneck.yml for the component
+  - ClothingBeltHolsterSlot # Persistence: Added holster function. Look in _Persistence14\Entities\Clothing\Belt
   - ClothingBeltAmmoProviderBase
   - BaseSecurityBartenderContraband
   id: ClothingBeltBandolier
