@@ -92,7 +92,7 @@
     whitelist:
       tags:
         - ShellShotgun
-    capacity: 16 #Increased it to 16 so it can hold an entire box of shells
+    capacity: 16 # 14 < 16 so it can hold an entire box of shells
 
 
 - type: entity
@@ -113,12 +113,11 @@
       - WizardWand
       - WhitelistChameleon
 
-## Holsters ##Heavily modifed by persistence code. Do not expect these to be anywhere close to vannila when I finish them.
-# Persistence: Added ClothingbeltHolsterJackboot to give them the storage function of the jackboots to give them slightly more utility(Rex)
+## Holsters ##Heavily modifed by persistence code. Do not expect these to be anywhere close to vanilla when I finish them.
 - type: entity
   parent:
   - ClothingNeckBeltBase #Persistence code , look in Miscneck.yml
-  - ClothingNoUpgradeBeltStorageBase #Persistence, belt.yml this prevents upgrades to the storage.
+  - ClothingNoUpgradeBeltStorageBase #Persistence, belt.yml this prevents 4 extra collumns.
   - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
   id: ClothingBeltHolster
   name: shoulder holster
@@ -130,14 +129,14 @@
     sprite: Clothing/Belt/holster.rsi
   - type: Storage
     grid:
-    - 0,0,0,1
-    whitelist:
+    - 0,0,0,1 # 0,0,3,1 < 0,0,0,1
+    whitelist: #Persistence
       components:
       - BallisticAmmoProvider
       - CartridgeAmmo
-    blacklist:
+    blacklist: #Persistence
       components:
-      - Gun
+      - Gun # Stopping shotguns.
   - type: Item
     size: Ginormous
     shape:
@@ -145,9 +144,9 @@
 - type: entity
   parent:
   - ClothingNeckBeltBase #Located in Persistence14 Miscneck.yml file to allow it to fit on both the neck and belt slots.
-  - ClothingNoUpgradeBeltStorageBase #Persistence, belt.yml this prevents upgrades to the storage.
+  - ClothingNoUpgradeBeltStorageBase #Persistence, "belt.yml" this prevents 4 collumns extra space.
   - BaseSyndicateContraband
-  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
+  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14
   id: ClothingBeltSyndieHolster
   name: syndicate shoulder holster
   description: 'A shoulder holster able to hold a handgun and 2 magazines. WARNING: Baddest of Badasses only'
@@ -156,21 +155,18 @@
     sprite: Clothing/belt/syndieholster.rsi
   - type: Clothing
     sprite: Clothing/Belt/syndieholster.rsi
-    # grid was originally was 0,0,3,3 This was changed because the holster can now be worn on the neck slot and would be overpowered for ammunition storage.
   - type: Storage
     maxItemSize: Huge
     grid:
-    - 0,0,0,1
+    - 0,0,0,1 # 0,0,3,3 < 0,0,0,1 & 3,0,3,1
     - 3,0,3,1
-    # Persistence modification: whitelist components used to contain Gun. Was removed because there is now an actual holstering system, so this is now good for ammunition only.
-    #(The old whitelist and old storage size enabled you to cram an entire L6 into this with only one upgrade.)
-    whitelist:
+    whitelist: #persistence
       components:
       - BallisticAmmoProvider
       - CartridgeAmmo
-    blacklist:
+    blacklist: #persistence
       components:
-      - Gun
+      - Gun # Stopping shotguns.
   - type: Item
     size: Huge
     shape:
