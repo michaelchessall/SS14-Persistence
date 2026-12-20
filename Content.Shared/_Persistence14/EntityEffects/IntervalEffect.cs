@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.EntityEffects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -17,11 +18,20 @@ public sealed partial class RandomInterval : EntityEffectBase<RandomInterval>
     [DataField(required: true)]
     public ProtoId<EntityEffectPrototype> Proto;
 
-    // TODO (i dont know how to localize things)
-    // public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
-    // {
-    //    return $"Every {MinIntervalTiming.Seconds} seconds to {MaxIntervalTiming.Seconds} seconds {Proto}";
-    //}
+
+    public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
+    {
+        var proto = prototype.Index(Proto);
+        if (proto.GuidebookText is not { } key)
+            // don't bother with anything else for now...
+            return null;
+        var effectText = Loc.GetString(key, ("chance", Probability));
+        // i dont know how best to format this but it works
+        var thisText = Loc.GetString("guidebook-interval-effect",
+            ("min", MinIntervalTiming.TotalSeconds),
+            ("max", MaxIntervalTiming.TotalSeconds));
+        return effectText + " " + thisText;
+    }
 }
 
 /// System to keep track of randomintervals.
