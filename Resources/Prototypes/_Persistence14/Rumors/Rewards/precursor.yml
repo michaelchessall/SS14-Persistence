@@ -253,5 +253,5 @@
   price: 3500
   product: ClothingBeltSyndieHolster
   icon:
-    sprite: Clothing/belt/syndieholster.rsi
+    sprite: Resources\Textures\Clothing\Belt\syndieholster.rsi
     state: icon
