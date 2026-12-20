@@ -55,3 +55,17 @@
       conditions:
       - !type:DamageThreshold
         min: 81
+
+- type: entityEffect
+  id: NarcolepsyMedSideEffects
+  effects:
+  # coin flip to apply jitters for a bit.
+  - !type:Jitter
+    time: 10
+    probability: 0.50
+  # 85% chance to add stutters for a while.
+  - !type:GenericStatusEffect
+    key: Stutter
+    component: StutteringAccent
+    time: 30
+    probability: 0.85
