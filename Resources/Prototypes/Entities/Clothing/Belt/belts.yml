@@ -116,10 +116,9 @@
 ## Holsters ##Heavily modifed by persistence code. Do not expect these to be anywhere close to vanilla when I finish them.
 - type: entity
   parent:
-  - ClothingNeckBeltBase #Persistence code , look in Miscneck.yml
-  - ClothingNoUpgradeBeltStorageBase #Persistence, belt.yml this prevents 4 extra collumns.
-  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14 for the component
-  id: ClothingBeltHolster
+  - ClothingNeckBeltBase #Persistence code
+  - ClothingNoUpgradeBeltStorageBase #Persistence
+  - ClothingBeltHolsterSlot #Persistence code,
   name: shoulder holster
   description: 'A holster to carry a handgun and two magazines. WARNING: Badasses only.'
   components:
@@ -143,10 +142,10 @@
     - 0,0,1,1
 - type: entity
   parent:
-  - ClothingNeckBeltBase #Located in Persistence14 Miscneck.yml file to allow it to fit on both the neck and belt slots.
-  - ClothingNoUpgradeBeltStorageBase #Persistence, "belt.yml" this prevents 4 collumns extra space.
+  - ClothingNeckBeltBase #Located in Persistence14
+  - ClothingNoUpgradeBeltStorageBase #Persistence
   - BaseSyndicateContraband
-  - ClothingBeltHolsterSlot #Persistence code, check the belt.yml folder in Persistence14
+  - ClothingBeltHolsterSlot #Persistence code
   id: ClothingBeltSyndieHolster
   name: syndicate shoulder holster
   description: 'A shoulder holster able to hold a handgun and 2 magazines. WARNING: Baddest of Badasses only'
