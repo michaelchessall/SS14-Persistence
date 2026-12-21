@@ -105,11 +105,7 @@ public sealed partial class DamageThresholdEntityConditionSystem : EntityConditi
         var entityHpModifier = 1.0;
         if (_entityManager.TryGetComponent<MobThresholdsComponent>(entity, out var mobThresholds))
         {
-            var maxThreshhold = mobThresholds.Thresholds.FirstOrDefault(x =>
-                x.Value == MobState.SoftCritical
-                || x.Value == MobState.Critical
-                || x.Value == MobState.Dead)
-                .Key;
+            var maxThreshhold = mobThresholds.MaxHpThreshold;
 
             if (maxThreshhold != default(FixedPoint2))
                 entityHpModifier = maxThreshhold.Double() / 100;

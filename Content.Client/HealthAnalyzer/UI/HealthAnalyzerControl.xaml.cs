@@ -151,13 +151,9 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
     private static Color GetDamageColor(MobThresholdsComponent? thresholdsComp, FixedPoint2 damage)
     {
         if (thresholdsComp == null)
-            return Color.Black;
+            return Color.White;
 
-        var maxThreshold = thresholdsComp.Thresholds.FirstOrDefault(x =>
-                x.Value == MobState.SoftCritical
-                || x.Value == MobState.Critical
-                || x.Value == MobState.Dead)
-            .Key;
+        var maxThreshold = thresholdsComp.MaxHpThreshold;
         var lowThreshold = maxThreshold == default ? 40 : 40 * maxThreshold / 100;
         var highThreshold = maxThreshold == default ? 90 : 90 * maxThreshold / 100;
 
@@ -168,7 +164,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         if (damage.Int() <= highThreshold)
             return Color.DarkOrange;
         if (damage.Int() > highThreshold)
-            return Color.DarkRed;
+            return Color.Red;
         return Color.White;
     }
 
