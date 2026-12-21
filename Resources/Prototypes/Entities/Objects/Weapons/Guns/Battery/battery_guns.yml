@@ -896,7 +896,7 @@
   name: energy magnum
   parent: [BaseWeaponBatterySmall, BaseGrandTheftContraband]
   id: WeaponEnergyMagnum
-  description: A high powered self-charging energy pistol designed for elite security personnel. It has has three firing modes allowing for either high damage, window piercing, or non-lethal disabling.
+  description: A high powered self-charging energy pistol designed for elite security personnel. It has has three firing modes allowing for either high damage, or non-lethal disabling.
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
@@ -924,20 +924,18 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   - type: BatteryAmmoProvider
-    proto: BulletLaserMagnum
+    proto: BulletLaserWindowPiercingMagnum
     fireCost: 150
   - type: BatteryWeaponFireModes
-    fireModes:
-    - proto: BulletLaserMagnum
-      fireCost: 150
+    fireModes: #Persistence
     - proto: BulletLaserWindowPiercingMagnum
       fireCost: 150
     - proto: BulletDisabler
-      fireCost: 62.5
+      fireCost: 150
       pacifismAllowedMode: true
   - type: BatterySelfRecharger
-    autoRechargeRate: 48
-    autoRechargePauseTime: 10
+    autoRechargeRate: 150
+    autoRechargePauseTime: 1
 
 - type: entity
   name: temperature gun
@@ -1069,7 +1067,7 @@
   id: WeaponRangeFinderXenoborg
   name: xenoborg range finder
   components:
-  - type: Sprite 
+  - type: Sprite
     sprite: Objects/Weapons/Guns/Battery/xenoborg_range_finder.rsi
     layers:
     - state: icon

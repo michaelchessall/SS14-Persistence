@@ -241,7 +241,6 @@
   recipeUnlocks:
     WeaponAdvancedLaser: 1
     PortableRecharger: 2
-    WeaponAntiqueLaser: 1
 
 - type: technology
   id: ThermalWeaponry

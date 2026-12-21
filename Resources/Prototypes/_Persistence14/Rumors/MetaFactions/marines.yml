@@ -51,11 +51,11 @@
   id: Marines4
   name: Commander
   rumorRewards:
+    - Ecutlass
     - MarineUpgradeModule
     - TradeGood
     - MarineCodexFragment
     - MarineL-6SawBundle
-    - ESword
     - EShield
     - RadioJammer
     - C-20r

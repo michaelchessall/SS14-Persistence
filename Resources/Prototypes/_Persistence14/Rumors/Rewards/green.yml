@@ -147,7 +147,7 @@
   id: NTLaserGun
   name: Antique laser pistol
   description: Nanotrensen has always provided these to their best.
-  price: 15000
+  price: 20000
   product: WeaponAntiqueLaser
   icon:
     sprite: Objects/Weapons/Guns/Battery/antiquelasergun.rsi
