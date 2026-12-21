@@ -18,14 +18,13 @@
   id: Zenith2
   name: Associate
   rumorRewards:
-    - SolarSpacerHardsuit
     - ZenithUpgradeModule
     - TradeGood
     - ZenithCodexFragment
     - SoLMerchCrate
     - GrandLottery
     - ZenithRumorContract
-  rewardsToOffer: 5
+  rewardsToOffer: 2
 
 - type: metaFactionLevel
   id: Zenith3
@@ -50,11 +49,11 @@
   id: Zenith4
   name: Knight
   rumorRewards:
+    - SolLaserGun
     - ZenithUpgradeModule
     - TradeGood
     - ZenithCodexFragment
     - ESword
-    - ScramImplanter
     - C-20r
     - GlovesNorthStar
     - ChameleonProjector
