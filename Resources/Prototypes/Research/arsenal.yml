@@ -242,17 +242,6 @@
     WeaponAdvancedLaser: 1
     PortableRecharger: 2
 
-- type: technology
-  id: ThermalWeaponry
-  name: research-technology-thermal-weaponry
-  icon:
-    sprite: Objects/Weapons/Guns/Battery/temp_gun.rsi
-    state: icon
-  discipline: Arsenal
-  tier: 3
-  cost: 75000
-  recipeUnlocks:
-    WeaponTemperatureGun: 1
 
 - type: technology
   id: AdvancedShuttleWeapon
