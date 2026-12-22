@@ -75,3 +75,47 @@
   - type: Storage
     grid:
     - 0,0,9,1
+
+
+ # Persistence: stuff for holsters to have "Jackboot" functionality for sidearms.(Rex)
+- type: entity
+  abstract: true
+  parent: [ClothingBeltBase]
+  id: ClothingBeltHolsterSlot
+  components:
+  - type: Matchbox
+  - type: ItemSlots
+    slots:
+      item:
+        name: clothing-boots-sidearm
+        priority: 3
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - Sidearm
+#Current goal is figuring out how to make this "double up" on one holster so you can hold two pistols in it. For the syndicate holster.
+
+
+#Following code is used to make something have storage WITHOUT it having the ability to be upgraded. This was made with holsters in mind primarily
+- type: entity
+  abstract: true
+  parent: ClothingBeltBase
+  id: ClothingNoUpgradeBeltStorageBase
+  components:
+  - type: Storage
+    maxItemSize: Normal
+    defaultStorageOrientation: Vertical
+    grid:
+    - 0,0,7,1
+  - type: Item
+    size: Ginormous
+    shape:
+    - 0,0,7,1
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
