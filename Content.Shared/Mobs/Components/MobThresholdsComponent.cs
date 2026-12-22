@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Alert;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Systems;
@@ -43,6 +44,16 @@ public sealed partial class MobThresholdsComponent : Component
     /// </summary>
     [DataField]
     public bool AllowRevives;
+
+    /// <summary>
+    /// The effective max HP of this mob before being incapacitated, covers all types of crit/death behavior.
+    /// </summary>
+    public FixedPoint2 MaxHpThreshold =>
+        Thresholds.FirstOrDefault(x =>
+                x.Value == MobState.SoftCritical
+                || x.Value == MobState.Critical
+                || x.Value == MobState.Dead)
+            .Key;
 }
 
 [Serializable, NetSerializable]
