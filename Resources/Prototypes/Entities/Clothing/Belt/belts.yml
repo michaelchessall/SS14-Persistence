@@ -94,7 +94,6 @@
         - ShellShotgun
     capacity: 16 # 14 < 16 so it can hold an entire box of shells
 
-
 - type: entity
   parent: [ ClothingBeltStorageBase, BaseMagicalContraband ]
   id: ClothingBeltWand
@@ -117,10 +116,11 @@
 - type: entity
   parent:
   - ClothingNeckBeltBase #Persistence code
-  - ClothingNoUpgradeBeltStorageBase #Persistence
+  - ClothingBeltStorageBase #Persistence
   - ClothingBeltHolsterSlot #Persistence code,
+  id: ClothingBeltHolster
   name: shoulder holster
-  description: 'A holster to carry a handgun and two magazines. WARNING: Badasses only.'
+  description: 'A holster to carry a handgun and one magazine. WARNING: Badasses only.'
   components:
   - type: Sprite
     sprite: Clothing/Belt/holster.rsi
@@ -140,10 +140,12 @@
     size: Ginormous
     shape:
     - 0,0,1,1
+
+
 - type: entity
   parent:
   - ClothingNeckBeltBase #Located in Persistence14
-  - ClothingNoUpgradeBeltStorageBase #Persistence
+  - ClothingBeltStorageBase #Persistence
   - BaseSyndicateContraband
   - ClothingBeltHolsterSlot #Persistence code
   id: ClothingBeltSyndieHolster
@@ -172,7 +174,6 @@
     - 0,0,4,2
   - type: StaticPrice
     price: 500
-  - type: AllowSuitStorage
 
 ## Webbing
 
