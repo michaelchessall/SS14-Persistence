@@ -8,6 +8,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared.Body;
 
 namespace Content.Shared.StatusEffectNew;
 
@@ -35,8 +36,6 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         SubscribeLocalEvent<StatusEffectContainerComponent, ComponentShutdown>(OnStatusContainerShutdown);
         SubscribeLocalEvent<StatusEffectContainerComponent, EntInsertedIntoContainerMessage>(OnEntityInserted);
         SubscribeLocalEvent<StatusEffectContainerComponent, EntRemovedFromContainerMessage>(OnEntityRemoved);
-
-        SubscribeLocalEvent<RejuvenateRemovedStatusEffectComponent, StatusEffectRelayedEvent<RejuvenateEvent>>(OnRejuvenate);
     }
 
     public override void Update(float frameTime)
@@ -114,11 +113,39 @@ public sealed partial class StatusEffectsSystem : EntitySystem
         Dirty(args.Entity, statusComp);
     }
 
-    private void OnRejuvenate(Entity<RejuvenateRemovedStatusEffectComponent> ent,
-        ref StatusEffectRelayedEvent<RejuvenateEvent> args)
+    // Begin Offbrand Changes
+    [SubscribeLocalEvent]
+    private void OnRejuvenate(Entity<StatusEffectContainerComponent> ent,
+        ref RejuvenateEvent args)
     {
-        PredictedQueueDel(ent.Owner);
+        if (!TryEffectsWithComp<RejuvenateRemovedStatusEffectComponent>(ent, out var effects))
+            return;
+
+        foreach (var effect in effects)
+        {
+            Del(effect);
+        }
     }
+
+    [SubscribeLocalEvent]
+    private void OnRejuvenateRelayed(Entity<StatusEffectContainerComponent> ent,
+        ref BodyRelayedEvent<RejuvenateEvent> args)
+    {
+        if (args.Body.Comp.Organs is not { } containerOrgans)
+            return;
+
+        foreach (var organ in containerOrgans.ContainedEntities)
+        {
+            if (!TryEffectsWithComp<RejuvenateRemovedStatusEffectComponent>(organ, out var effects))
+                continue;
+
+            foreach (var effect in effects)
+            {
+                Del(effect);
+            }
+        }
+    }
+    // End Offbrand Changes
 
     /// <summary>
     /// Applies the status effect, i.e. starts it after it has been added. Ensures delayed start times trigger when they should.

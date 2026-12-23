@@ -16,7 +16,7 @@
     sprite: _Persistence14/Objects/Specific/junction.rsi
   - type: Appearance
   - type: CableJunctionVisualizer
-    directions: 
+    directions:
       Center: 0
       North: n
       South: s
@@ -29,7 +29,7 @@
   - type: Construction
     node: junction
     deconstructionTarget: cable
-      
+
 
 - type: entity
   id: CableJunctionLV
@@ -51,7 +51,7 @@
     - state: lv
       map: [ "enum.CableJunctionVisualLayers.Junction"]
   - type: NodeContainer
-    nodes: 
+    nodes:
       vertical: !type:CableJunctionNode
         nodeGroupID: Apc
         axis: NorthSouth
@@ -61,7 +61,7 @@
   - type: CableJunctionVisualizer
     prefix: lvcable_
   - type: Tag
-    tags: 
+    tags:
     - CableJunctionLV
   - type: Construction
     graph: lvcable
@@ -93,7 +93,7 @@
     - state: mv
       map: [ "enum.CableJunctionVisualLayers.Junction"]
   - type: NodeContainer
-    nodes: 
+    nodes:
       vertical: !type:CableJunctionNode
         nodeGroupID: MVPower
         axis: NorthSouth
@@ -104,11 +104,11 @@
     prefix: mvcable_
     stripePrefix: mvstripes_
   - type: Tag
-    tags: 
+    tags:
     - CableJunctionMV
   - type: Construction
     graph: mvcable
-  
+
 
 - type: entity
   id: CableJunctionHV
@@ -128,7 +128,7 @@
     - state: hv
       map: [ "enum.CableJunctionVisualLayers.Junction"]
   - type: NodeContainer
-    nodes: 
+    nodes:
       vertical: !type:CableJunctionNode
         nodeGroupID: HVPower
         axis: NorthSouth
@@ -138,7 +138,7 @@
   - type: CableJunctionVisualizer
     prefix: hvcable_
   - type: Tag
-    tags: 
+    tags:
     - CableJunctionHV
   - type: Construction
     graph: hvcable

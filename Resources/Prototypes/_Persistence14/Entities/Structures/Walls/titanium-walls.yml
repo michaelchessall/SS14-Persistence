@@ -101,7 +101,7 @@
     mode: Diagonal
     key: walls
     base: diagonal-
-    
+
 - type: entity
   id: GrilleReinforcedFlimsy
   categories: [ HideSpawnMenu ]

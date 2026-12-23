@@ -101,7 +101,7 @@
     back: ClothingBackpackDuffelMedical
     ears: ClothingHeadsetMedical
     eyes: ClothingEyesHudMedical
-    pocket1: HandheldHealthAnalyzer
+    pocket1: HandheldVitalsMonitor # Carpmosia-edit - Offmed port
     pocket2: PillCanisterBicaridine
   inhand:
     - MedkitCombatFilled

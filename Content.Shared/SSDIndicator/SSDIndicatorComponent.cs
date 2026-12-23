@@ -30,7 +30,7 @@ public sealed partial class SSDIndicatorComponent : Component
     /// Persistence: The icon displayed next to the associated entity when it has marked itself as SSD.
     /// </summary>
     [DataField]
-    public ProtoId<SsdIconPrototype> ManualIcon = "SSDIconBlue";
+    public ProtoId<StatusIconPrototype> ManualIcon = "SSDIconBlue";
 
 
     /// <summary>

@@ -15,6 +15,7 @@
     slots:
     - neck
   - type: Stethoscope
+  - type: TargetingHealthDollOnInteract # Offbrand
   - type: PhysicalComposition
     materialComposition:
       Plastic: 25
@@ -33,6 +34,7 @@
     layers:
     - state: icon
   - type: TargetAction
+    repeat: true # Offbrand
   - type: EntityTargetAction
     event: !type:StethoscopeActionEvent
 

@@ -1,0 +1,737 @@
+- type: entity
+  parent: [ SolutionLarge, DrinkBaseMaterialStrongPlastic, DrinkBase, DrinkBaseOpenable, DrinkVisualsAll ] # Carpmosia-edit - Closable Jugs
+  id: Jug
+  name: jug
+  description: Used to contain a very large amount of chemicals or solutions. Chugging is extremely ill-advised.
+  components:
+  - type: Sprite
+    sprite: _Carpmosia/Objects/Specific/Chemistry/jug.rsi # Carpmosia-edit - chem resprite
+  # Carpmosia-start - Closable Jugs
+    layers:
+    - state: icon_empty
+      map: ["enum.OpenableVisuals.Layer"]
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: icon_overlay # Carpmosia-edit - chem resprite
+  # Carpmosia-end - Closable Jugs
+  - type: Item
+    size: Large
+    sprite: _Carpmosia/Objects/Specific/Chemistry/jug.rsi # Carpmosia-edit - chem resprite
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    inHandsMaxFillLevels: 4 # Carpmosia-edit - chem resprite
+  - type: ExaminableSolution
+    exactVolume: true # Chemistry item
+  # Carpmosia-start - Closable Jugs
+  - type: Openable
+    sound:
+      collection: bottleOpenSounds
+    closeable: true
+    closeSound:
+      collection: bottleCloseSounds
+  # Carpmosia-end - Closable Jugs
+  - type: StaticPrice
+    price: 60
+  - type: Tag
+    tags:
+    - ChemDispensable
+
+- type: entity
+  parent: Jug
+  id: JugPunctTranex
+  suffix: punct & tranex
+  components:
+  - type: Label
+    localizedLabel: reagent-name-puncturase-tranexamic
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Puncturase
+        Quantity: 192
+      - ReagentId: TranexamicAcid
+        Quantity: 48
+
+- type: entity
+  parent: Jug
+  id: JugPyraDerma
+  suffix: pyra & derma
+  components:
+  - type: Label
+    localizedLabel: reagent-name-pyrazine-dermaline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Pyrazine
+        Quantity: 60
+      - ReagentId: Dermaline
+        Quantity: 180
+
+- type: entity
+  parent: Jug
+  id: JugDexPlusSaline
+  suffix: dex+ & saline
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dexalin-plus-saline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DexalinPlus
+        Quantity: 120
+      - ReagentId: Saline
+        Quantity: 120
+
+- type: entity
+  parent: Jug
+  id: JugTrico
+  suffix: tricordrazine
+  components:
+  - type: Label
+    localizedLabel: reagent-name-tricordrazine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Tricordrazine
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugBlood
+  suffix: blood
+  components:
+  - type: Label
+    localizedLabel: reagent-name-blood
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  id: JugWater
+  suffix: water
+  components:
+  - type: Label
+    localizedLabel: reagent-name-water
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: carbon
+  id: JugCarbon
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-carbon
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Carbon
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: iodine
+  id: JugIodine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-iodine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Iodine
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: fluorine
+  id: JugFluorine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-fluorine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fluorine
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: chlorine
+  id: JugChlorine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-chlorine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Chlorine
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: aluminium
+  id: JugAluminium
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-aluminium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Aluminium
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: phosphorus
+  id: JugPhosphorus
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-phosphorus
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Phosphorus
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: sulfur
+  id: JugSulfur
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-sulfur
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sulfur
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: silicon
+  id: JugSilicon
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-silicon
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Silicon
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: hydrogen
+  id: JugHydrogen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-hydrogen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Hydrogen
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: lithium
+  id: JugLithium
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-lithium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Lithium
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: sodium
+  id: JugSodium
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-sodium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sodium
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: potassium
+  id: JugPotassium
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-potassium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Potassium
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: radium
+  id: JugRadium
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-radium
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Radium
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: iron
+  id: JugIron
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-iron
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Iron
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: copper
+  id: JugCopper
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-copper
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Copper
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: gold
+  id: JugGold
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-gold
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Gold
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: mercury
+  id: JugMercury
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-mercury
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Mercury
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: silver
+  id: JugSilver
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-silver
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Silver
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: ethanol
+  id: JugEthanol
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-ethanol
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Ethanol
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: sugar
+  id: JugSugar
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-sugar
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Sugar
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: nitrogen
+  id: JugNitrogen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-nitrogen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Nitrogen
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: oxygen
+  id: JugOxygen
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-oxygen
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Oxygen
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: Plant-B-Gone
+  id: JugPlantBGone
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-plant-b-gone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PlantBGone
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: welding fuel
+  id: JugWeldingFuel
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-welding-fuel
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: bicaridine
+  id: JugBicaridine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-bicaridine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bicaridine
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: puncturase
+  id: JugPuncturase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-puncturase
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Puncturase
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: dermaline
+  id: JugDermaline
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dermaline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Dermaline
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: dylovene
+  id: JugDylovene
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dylovene
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Dylovene
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: tranexamic acid
+  id: JugTranexamicAcid
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-tranexamic-acid
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: TranexamicAcid
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: hyronalin
+  id: JugHyronalin
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-hyronalin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Hyronalin
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: saline
+  id: JugSaline
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-saline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Saline
+        Quantity: 240
+
+- type: entity
+  parent: Jug
+  suffix: dexalin plus
+  id: JugDexalinPlus
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dexalin-plus
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: DexalinPlus
+        Quantity: 240
+
+- type: entity
+  parent: [ DrinkBaseMaterialStrongPlastic, BaseItem, DrinkVisualsAll, DrinkBaseEmptyTrash ]
+  id: Fluidbag
+  name: fluid bag
+  description: "Colloquially termed a 'dingus' for it's inconvenience. A single use plastic bag meant to keep a stock of chemicals until you pour it out into literally anything else. The only way to get liquid out is through the attached spigot."
+  components:
+  - type: Sprite
+    sprite: _Carpmosia/Objects/Specific/Chemistry/fluidbag.rsi
+    layers:
+    - state: icon_empty
+    - state: fill-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+    - state: icon_overlay
+  - type: MeleeWeapon
+    soundNoDamage:
+      path: "/Audio/Effects/Fluids/splat.ogg"
+    damage:
+      types:
+        Blunt: 0
+  - type: DnaSubstanceTrace
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,2,1 # 3x2
+  - type: Solution
+    solution:
+      maxVol: 90
+  - type: SolutionContainerVisuals
+    maxFillLevels: 4
+    inHandsMaxFillLevels: 3
+  - type: Edible
+    edible: Drink
+    destroyOnEmpty: false
+    utensil: None
+    solution: &sol drink
+  - type: Spillable
+    solution: *sol
+  - type: DrainableSolution
+    solution: *sol
+  - type: ExaminableSolution
+    solution: *sol
+    exactVolume: true
+  - type: SolutionItemStatus
+    solution: *sol
+  - type: SolutionTransfer
+    canChangeTransferAmount: true
+    transferAmount: 30 # instantly fill bottles, the purpose of the dingus
+  - type: UserInterface
+    interfaces:
+      enum.TransferAmountUiKey.Key:
+        type: TransferAmountBoundUserInterface
+  - type: StaticPrice
+    price: 60
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagBicaridine
+  categories: [ HideSpawnMenu ]
+  suffix: bicaridine
+  components:
+  - type: Label
+    localizedLabel: reagent-name-bicaridine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Bicaridine
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagDexalin
+  categories: [ HideSpawnMenu ]
+  suffix: dexalin
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dexalin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Dexalin
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagDylovene
+  categories: [ HideSpawnMenu ]
+  suffix: dylovene
+  components:
+  - type: Label
+    localizedLabel: reagent-name-dylovene
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Dylovene
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagEpinephrine
+  categories: [ HideSpawnMenu ]
+  suffix: epinephrine
+  components:
+  - type: Label
+    localizedLabel: reagent-name-epinephrine
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Epinephrine
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagHyronalin
+  categories: [ HideSpawnMenu ]
+  suffix: hyronalin
+  components:
+  - type: Label
+    localizedLabel: reagent-name-hyronalin
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Hyronalin
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagInaprovaline
+  categories: [ HideSpawnMenu ]
+  suffix: inaprovaline
+  components:
+  - type: Label
+    localizedLabel: reagent-name-inaprovaline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Inaprovaline
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagKelotane
+  categories: [ HideSpawnMenu ]
+  suffix: kelotane
+  components:
+  - type: Label
+    localizedLabel: reagent-name-kelotane
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Kelotane
+        Quantity: 90
+
+- type: entity
+  parent: Fluidbag
+  id: FluidbagSaline
+  categories: [ HideSpawnMenu ]
+  suffix: saline
+  components:
+  - type: Label
+    localizedLabel: reagent-name-saline
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Saline
+        Quantity: 90

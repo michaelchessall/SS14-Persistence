@@ -8,7 +8,7 @@
   - type: Fulton
     duration: 15s
     applyDuration: 2s
-    whitelist: 
+    whitelist:
       tags:
       - MedFultonable
   - type: Item
@@ -38,7 +38,7 @@
 - type: stack
   id: FultonMedical
   parent: Fulton
-  icon: 
+  icon:
     sprite: _Persistence14/Objects/Tools/fulton-medical.rsi
     state: icon
   spawn: MedicalFulton

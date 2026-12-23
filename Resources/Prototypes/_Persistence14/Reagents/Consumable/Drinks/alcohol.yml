@@ -58,7 +58,7 @@
           probability: 0.1
       metabolites:
         Ethanol: 0.6
-        
+
 - type: reagent
   id: helldiver
   parent: BaseAlcohol

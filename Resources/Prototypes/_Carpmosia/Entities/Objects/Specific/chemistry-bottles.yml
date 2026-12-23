@@ -1,0 +1,51 @@
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ChemistryBottleTraumoxadone
+  suffix: traumoxadone
+  components:
+  - type: Label
+    localizedLabel: reagent-name-traumoxadone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Traumoxadone
+        Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ChemistryBottleStelloxadone
+  suffix: stelloxadone
+  components:
+  - type: Label
+    localizedLabel: reagent-name-stelloxadone
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Stelloxadone
+        Quantity: 30
+
+# - type: entity
+#   parent: BaseChemistryBottleFilled
+#   id: ChemistryBottleTetracordrazine
+#   suffix: tetracordrazine
+#   components:
+#   - type: Label
+#     localizedLabel: reagent-name-tetracordrazine
+#   - type: Solution
+#     solution:
+#       reagents:
+#       - ReagentId: Tetracordrazine
+#         Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ChemistryBottleSaltpetre
+  suffix: saltpetre
+  components:
+  - type: Label
+    localizedLabel: reagent-name-saltpetre
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Saltpetre
+        Quantity: 30

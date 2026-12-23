@@ -1,0 +1,4 @@
+# Offmed
+HandheldHealthAnalyzer: HandheldVitalsMonitor
+HandheldHealthAnalyzerUnpowered: HandheldVitalsMonitor
+HandheldHealthAnalyzerEmpty: HandheldVitalsMonitor

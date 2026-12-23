@@ -772,8 +772,8 @@ ToySpawner: PlushieSpawner50
 SpacemenFigureSpawner: SpacemenFigurineSpawner90
 
 # 2026-01-07
-HandheldHealthAnalyzerUnpowered: HandheldHealthAnalyzer
-HandheldHealthAnalyzerEmpty: HandheldHealthAnalyzer
+# HandheldHealthAnalyzerUnpowered: HandheldHealthAnalyzer # Carpmosia-edit - Offmed port
+# HandheldHealthAnalyzerEmpty: HandheldHealthAnalyzer # Carpmosia-edit - Offmed port
 
 #2026-01-09
 BorgModuleAdvancedChemical: BorgModuleAdvancedTopical
@@ -879,6 +879,8 @@ CrateEngineeringJetpack: CrateSpaceMiniJetpack
 CrateEngineeringMiniJetpack: CrateSpaceMiniJetpack
 CrateEngineeringShuttle: CrateSpaceShuttlePower
 CrateEngineeringThruster: CrateSpaceThruster
+# Offbrand
+Tourniquet: TourniquetOffbrand
 
 # 2026-07-22
 

@@ -13,6 +13,9 @@
     Bloodstream:
       # Main effects
       effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectHeartStrainDesoxyephedrine
+        time: 1
       - !type:HealthChange
         damage:
           types:
@@ -28,7 +31,6 @@
           types:
             Poison: 3 # this is added to the base damage of the meth.
             Asphyxiation: 2
-
       # Main effects
       - !type:MovementSpeedModifier
         walkSpeedModifier: 1.20
@@ -78,6 +80,9 @@
     Bloodstream:
       effects:
       # Main effects
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectHeartStrainEphedrine
+        time: 1
       - !type:MovementSpeedModifier
         walkSpeedModifier: 1.15
         sprintSpeedModifier: 1.15
@@ -152,6 +157,7 @@
   meltingPoint: 170.0
   metabolisms:
     Bloodstream:
+      metabolismRate: 1.0
       effects:
       # Main effects
       - !type:MovementSpeedModifier
@@ -174,6 +180,9 @@
       - !type:ModifyStatusEffect
         effectProto: StatusEffectAdrenaline
         time: 3
+      - !type:ModifyStatusEffect # Offbrand
+        effectProto: StatusEffectHeartStrainHyperzine
+        time: 3.5
       # Side effects
       - !type:Jitter
       # OD
@@ -246,6 +255,10 @@
     Bloodstream:
       effects:
       - !type:ModifyStatusEffect
+        effectProto: StatusEffectHeartStabilizationTHC
+        time: 16
+        type: Add
+      - !type:ModifyStatusEffect
         effectProto: StatusEffectSeeingRainbow
         time: 15 #reduced from 16 new for persistence 14
         type: Add
@@ -261,6 +274,16 @@
   plantMetabolism:
   - !type:PlantAdjustHealth
     amount: -5
+  metabolisms: # Offbrand
+    Bloodstream:
+      effects:
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectHeartStrainNicotine
+        time: 1
+        type: Add
+      - !type:ModifyOrganDamage
+        category: Lungs
+        amount: 0.25
 
 # TODO: Replace these nonstandardized effects with generic brain damage
 - type: reagent
@@ -350,6 +373,9 @@
         effectProto: StatusEffectForcedSleeping
         time: 9
         delay: 5
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPainSuppressionNocturine
+        time: 4
 
 - type: reagent
   id: MuteToxin

@@ -17,13 +17,13 @@
         - !type:ReagentCondition
           reagent: Mnemosyne
           min: 5
-      
+
       # Add protected status effect
       - !type:ModifyStatusEffect
         effectProto: StatusEffectPolymorphProtection
         type: Add
         time: 1
-      
+
       # Remove Polymorphing reagents at the cost of faster drain speed
       - !type:AdjustReagent
         conditions:
@@ -39,7 +39,7 @@
           min: 1
         reagent: Mnemosyne
         amount: -1
-      
+
       - !type:AdjustReagent
         conditions:
         - !type:ReagentCondition

@@ -30,7 +30,7 @@
   - type: AnomalyCapsuleModuleVisualizer
     color: "#1b7ecf"
   - type: TargetingCapsuleModule
-    connectSound: 
+    connectSound:
       path: /Audio/Items/beep.ogg
 
 - type: entity
@@ -62,4 +62,3 @@
     color: "#e25412"
   - type: CategorySpecifierCapsuleModule
     category: Infectious
-    

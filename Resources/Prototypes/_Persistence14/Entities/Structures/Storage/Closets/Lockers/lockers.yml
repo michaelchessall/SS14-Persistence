@@ -80,7 +80,7 @@
     stateDoorOpen: rd-SOL_open
     stateDoorClosed: rd-SOL_door
   - type: AccessReader
-  
+
 # COS
 - type: entity
   id: LockerChiefOfStaffSOL

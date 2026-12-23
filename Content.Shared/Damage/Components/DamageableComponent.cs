@@ -1,3 +1,4 @@
+using Content.Shared._Offbrand.Wounds;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DisplacementMap;
@@ -41,7 +42,7 @@ public sealed partial class DamageableComponent : Component
     ///     If this data-field is specified, this allows damageable components to be initialized with non-zero damage.
     /// </remarks>
     [DataField]
-    [Access(typeof(DamageableSystem), Other = AccessPermissions.None)]
+    [Access(typeof(DamageableSystem), typeof(OffbrandDamageSystem), Other = AccessPermissions.None)] // Offbrand
     public DamageSpecifier Damage = new();
 
     /// <summary>
@@ -75,7 +76,7 @@ public sealed partial class DamageableComponent : Component
     public List<ProtoId<DamageGroupPrototype>> PainDamageGroups = new() { "Brute", "Burn" };
 
     [DataField]
-    public Dictionary<MobState, ProtoId<HealthIconPrototype>> HealthIcons = new()
+    public Dictionary<MobState, ProtoId<StatusIconPrototype>> HealthIcons = new()
     {
         { MobState.Alive, "HealthIconFine" },
         { MobState.Critical, "HealthIconCritical" },
@@ -83,7 +84,7 @@ public sealed partial class DamageableComponent : Component
     };
 
     [DataField]
-    public ProtoId<HealthIconPrototype> RottingIcon = "HealthIconRotting";
+    public ProtoId<StatusIconPrototype> RottingIcon = "HealthIconRotting";
 
     [DataField]
     public FixedPoint2? HealthBarThreshold;

@@ -25,6 +25,8 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     [Dependency] private UserInterfaceSystem _userInterface = default!;
     [Dependency] private SharedMindSystem _mind = default!;
 
+    [Dependency] private Shared.StatusEffectNew.StatusEffectsSystem _statusEffects = default!; // Offbrand
+
     public override void Initialize()
     {
         base.Initialize();
@@ -275,6 +277,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
                 foreach (var faction in transmitStations)
                 {
                     if (TryComp<StationDataComponent>(faction, out var stationData)
+                        && !_statusEffects.HasEffectComp<Content.Shared._Offbrand.StatusEffects.CannotUseHeadsetStatusEffectComponent>(uid) // Offbrand
                         && HasChannelAccess(args.Source, faction, args.Channel))
                     {
                         _radio.SendRadioMessage(uid, args.Message, args.Channel, component.Headset, encryptionID: stationData.UID, transmitterRange: headsetComp.MaxBroadcastRange);

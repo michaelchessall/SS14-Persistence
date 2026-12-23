@@ -1,4 +1,4 @@
-- type: entity  
+- type: entity
   parent: BaseItem
   id: CargoPalletUpgradeBase
   name: cargo pallet upgrade template
@@ -28,7 +28,7 @@
         color: "#7D7D7D"
   - type: Construction
     graph: CargoPalletUpgradeGraph
-  
+
 - type: entity
   parent: CargoPalletUpgradeBase
   id: CargoPalletUpgradeTemplateSell
@@ -41,7 +41,7 @@
     - sprite: _Persistence14/Objects/Specific/cargo-pallet-upgrade.rsi
       state: icon-sell
   - type: Tag
-    tags: 
+    tags:
     - CargoPalletUpgradeTemplateSell
   - type: Construction
     node: sell
@@ -58,7 +58,7 @@
     - sprite: _Persistence14/Objects/Specific/cargo-pallet-upgrade.rsi
       state: icon-buy
   - type: Tag
-    tags: 
+    tags:
     - CargoPalletUpgradeTemplateBuy
   - type: Construction
     node: buy

@@ -27,7 +27,7 @@
       damageContainers:
       - Biological
       damage:
-        types: 
+        types:
           Blunt: -5
           Slash: -5
           Piercing: -5
@@ -39,12 +39,12 @@
         - !type:DamageThreshold
           min: 180
       # Idea behind the sound is that you're installing the cap onto an unused can and breaching it
-      healingBeginSound: 
+      healingBeginSound:
         path: "/Audio/Items/canopen.ogg"
         params:
           volume: 0.75
           variation: 0.125
-      healingEndSound: 
+      healingEndSound:
         path: "/Audio/Effects/spray3.ogg"
         params:
           volume: 1

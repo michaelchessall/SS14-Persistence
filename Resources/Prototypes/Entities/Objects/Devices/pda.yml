@@ -113,7 +113,7 @@
       enum.InstrumentUiKey.Key:
         type: InstrumentBoundUserInterface
       enum.HealthAnalyzerUiKey.Key:
-        type: HealthAnalyzerBoundUserInterface
+        type: HandheldVitalsAnalyzerBoundUserInterface # Carpmosia-edit - Offmed Port
   - type: RemoteStore # PDAs can access uplinks so they need this component.
   - type: Tag
     tags:
@@ -233,7 +233,7 @@
     state: pda-internmed
   - type: GuideHelp
     guides:
-    - MedicalDoctor
+    - OffbrandPhysician # Offbrand
 
 - type: entity
   parent: BaseSecurityPDA
@@ -783,7 +783,7 @@
     state: pda-medical
   - type: GuideHelp
     guides:
-    - MedicalDoctor
+    - OffbrandPhysician # Offbrand
 
 - type: entity
   parent: MedicalPDA

@@ -21,6 +21,9 @@ using Content.Shared.Strip.Components;
 using Content.Shared.Throwing;
 using Content.Shared.Tools.Systems;
 using System.Linq;
+using Content.Shared._Offbrand.Organs;
+using Content.Shared._Offbrand.Wounds;
+using Content.Shared.Popups;
 
 namespace Content.Shared.Mobs.Systems;
 
@@ -252,6 +255,22 @@ public partial class MobStateSystem
         if (IsIncapacitated(ent, ent.Comp))
             args.Incapacitated = true;
     }
+
+    // Start Offmed: Wiring pain & brain to MobState
+    [SubscribeLocalEvent]
+    private void OnShockStateChanged(Entity<MobStateComponent> ent,
+        ref ShockThresholdsSystem.ShockStateChangedEvent args)
+    {
+        ChangeState(ent.Owner, ent.Comp, args.NewMobState, args.Origin);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnBrainStateChanged(Entity<MobStateComponent> ent,
+        ref BrainDamageThresholdsSystem.BrainStateChangedEvent args)
+    {
+        ChangeState(ent.Owner, ent.Comp, args.NewMobState, args.Origin);
+    }
+    // End Offmed
 
     #endregion
 }

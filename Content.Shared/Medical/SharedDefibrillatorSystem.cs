@@ -1,3 +1,4 @@
+using Content.Shared._Offbrand.Organs;
 using Content.Shared.Atmos.Rotting;
 using Content.Shared.Chat;
 using Content.Shared.Damage.Systems;
@@ -17,6 +18,7 @@ using Content.Shared.Timing;
 using Content.Shared.Traits.Assorted;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
+using Content.Shared._Offbrand.Wounds; // Offbrand
 
 namespace Content.Shared.Medical;
 
@@ -41,12 +43,12 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
 
-    private readonly HashSet<EntityUid> _interacters = new();
+    private readonly HashSet<EntityUid> _interactors = new();
 
     [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DefibrillatorComponent> ent, ref AfterInteractEvent args)
     {
-        if (args.Handled || args.Target is not { } target)
+        if (args.Handled || args.Target is not { } target || !args.CanReach)
             return;
 
         args.Handled = TryStartZap(ent.AsNullable(), target, args.User);
@@ -77,7 +79,7 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
     /// <returns>
     /// Returns true if the target is valid to be defibed, false otherwise.
     /// </returns>
-    public bool CanZap(Entity<DefibrillatorComponent?> ent, EntityUid target, EntityUid? user = null, bool targetCanBeAlive = false)
+    public bool CanZap(Entity<DefibrillatorComponent?> ent, EntityUid target, EntityUid? user = null)
     {
         if (!Resolve(ent, ref ent.Comp))
             return false;
@@ -91,16 +93,7 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         if (!TryComp<UseDelayComponent>(ent, out var useDelay) || _useDelay.IsDelayed((ent.Owner, useDelay), ent.Comp.DelayId))
             return false;
 
-        if (!TryComp<MobStateComponent>(target, out var mobState))
-            return false;
-
         if (!_powerCell.HasActivatableCharge(ent.Owner, user: user, predicted: true))
-            return false;
-
-        if (!targetCanBeAlive && _mobState.IsAlive(target, mobState))
-            return false;
-
-        if (!targetCanBeAlive && _mobState.IsCritical(target, mobState))
             return false;
 
         return true;
@@ -166,6 +159,24 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         if (targetEvent.Cancelled || !CanZap(ent, target, user))
             return;
 
+        if (!TryComp<MobStateComponent>(target, out var targetMobState))
+            return;
+
+        TryComp<HeartDefibrillatableComponent>(target, out var heartDefibrillatable); // Offbrand
+
+        _audio.PlayPredicted(ent.Comp.ZapSound, ent.Owner, user);
+        _electrocution.TryDoElectrocution(target, ent.Owner, ent.Comp.ZapDamage, ent.Comp.WritheDuration, true, ignoreInsulation: true);
+
+        _interaction.GetEntitiesInteractingWithTarget(target, _interactors);
+        foreach (var other in _interactors)
+        {
+            if (other == user)
+                continue;
+
+            // Anyone else still operating on the target gets zapped too
+            _electrocution.TryDoElectrocution(other, null, ent.Comp.ZapDamage, ent.Comp.WritheDuration, true);
+        }
+
         if (TryComp<UseDelayComponent>(ent, out var useDelay))
         {
             _useDelay.SetLength((ent.Owner, useDelay), ent.Comp.ZapDelay, id: ent.Comp.DelayId);
@@ -176,8 +187,8 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         Entity<DefibrillatorComponent> defibEnt = (ent, ent.Comp);
         var failedRevive = TryRevive(defibEnt, user, target, true);
 
-        _interaction.GetEntitiesInteractingWithTarget(target, _interacters);
-        foreach (var interactor in _interacters)
+        _interaction.GetEntitiesInteractingWithTarget(target, _interactors);
+        foreach (var interactor in _interactors)
         {
             TryRevive(defibEnt, user, interactor, false);
         }
@@ -187,7 +198,7 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
             : ent.Comp.SuccessSound;
         _audio.PlayPredicted(sound, ent.Owner, user);
 
-        var ev = new TargetDefibrillatedEvent(user, target, (ent.Owner, ent.Comp), _interacters);
+        var ev = new TargetDefibrillatedEvent(user, target, (ent.Owner, ent.Comp), _interactors);
         RaiseLocalEvent(target, ref ev);
 
         // if we don't have enough power left for another shot, turn it off
@@ -198,21 +209,46 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
     private bool TryRevive(Entity<DefibrillatorComponent> ent, EntityUid user, EntityUid target, bool isOriginal)
     {
         bool failedRevive = true;
+        string? message = null;
+
+
+        if (!TryComp<MobStateComponent>(target, out var targetMobState))
+            return false;
+
+        TryComp<HeartDefibrillatableComponent>(target, out var heartDefibrillatable); // Offbrand
+
         if (_rotting.IsRotten(target))
         {
             _chat.TrySendInGameICMessage(ent.Owner, Loc.GetString("defibrillator-rotten"), InGameICChatType.Speak, true);
         }
-        else if (TryComp<UnrevivableComponent>(target, out var unrevivable))
+        else if (heartDefibrillatable is null && TryComp<UnrevivableComponent>(target, out var unrevivable))
         {
             _chat.TrySendInGameICMessage(ent.Owner, Loc.GetString(unrevivable.ReasonMessage), InGameICChatType.Speak, true);
         }
+        // Begin offbrand
+        else if (heartDefibrillatable is not null && _mobState.IsDead(target, targetMobState))
+        {
+            _chat.TrySendInGameICMessage(ent.Owner, Loc.GetString(heartDefibrillatable.TargetIsDead), InGameICChatType.Speak, true);
+        }
+        else if (heartDefibrillatable is not null)
+        {
+            var before = new BeforeTargetDefibrillatedEvent(new());
+            RaiseLocalEvent(target, ref before);
+
+            foreach (var befMessage in before.Messages)
+            {
+                _chat.TrySendInGameICMessage(ent.Owner, Loc.GetString(befMessage), InGameICChatType.Speak, true);
+            }
+        }
+        // End Offbrand
         else
         {
-            TryComp<MobStateComponent>(target, out var targetMobState);
+            // TryComp<MobStateComponent>(target, out var targetMobState);
 
             _damageable.TryChangeDamage(target, ent.Comp.ZapHeal, true, origin: user);
 
-            if (TryComp<MobThresholdsComponent>(target, out var targetThresholds) &&
+            if (_mobState.IsDead(target, targetMobState) && // is the target currently dead
+                TryComp<MobThresholdsComponent>(target, out var targetThresholds) && //do they have a threshold
                 _mobThreshold.TryGetThresholdForState(target, MobState.Dead, out var threshold, targetThresholds) &&
                 _damageable.GetTotalDamage(target) < threshold) //is their current health above their death threshold
             {
@@ -227,7 +263,19 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
                 if (mindComp.CurrentEntity != target)
                     OpenReturnToBodyEui((mindUid, mindComp), playerSession);
             }
+            else
+            {
+                if (HasComp<MindContainerComponent>(target))
+                    message = Loc.GetString("defibrillator-no-mind"); //target can host a mind but doesn't
+                else
+                    message = Loc.GetString("defibrillator-not-living"); //target couldn't have hosted a mind
+            }
         }
+
+        // Only report on the entity the pads were actually placed on. Everything else caught in the chain
+        // (the bed the patient is strapped to, whoever is pulling them) still gets zapped, just silently.
+        if (isOriginal && message != null)
+            _chat.TrySendInGameICMessage(ent.Owner, message, InGameICChatType.Speak, true);
 
         _electrocution.TryDoElectrocution(
             target,

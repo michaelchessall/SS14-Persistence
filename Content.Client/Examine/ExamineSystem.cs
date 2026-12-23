@@ -1,6 +1,8 @@
 using System.Linq;
 using System.Numerics;
 using System.Threading;
+using Content.Client._Offbrand.Examine; // Offbrand - BUIs in examine
+using Content.Client.UserInterface.Controls; // Offbrand - Pinnable examine
 using Content.Client.Verbs;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -42,6 +44,20 @@ namespace Content.Client.Examine
         private CancellationTokenSource? _requestCancelTokenSource;
         private int _idCounter;
 
+        private EntityUid _tooltipFocusEntity; // Offbrand - separate body focus
+        private EntityUid? _requestDisplayTarget; // Offbrand - separate body focus
+        // Begin Offbrand - examine elaboration
+        private readonly Dictionary<Enum, RichTextLabel> _elaborateTooltipLabels = new();
+        private BoxContainer? _elaborateTooltipBox;
+        // End Offbrand - examine elaboration
+        private BoxContainer? _embeddedUserInterfaceBox; // Offbrand - BUIs in examine
+        // Begin Offbrand - pinnable examine
+        private TextureButton? _examineTooltipPinButton;
+        private bool? _examineTooltipPinned;
+        private const string ExamineTooltipIconPinned = "/Textures/Interface/Bwoink/pinned.png";
+        private const string ExamineTooltipIconUnpinned = "/Textures/Interface/Bwoink/pinned2.png";
+        // End Offbrand - pinnable examine
+
         public override void Initialize()
         {
             base.Initialize();
@@ -68,17 +84,25 @@ namespace Content.Client.Examine
             if (_examineTooltipOpen == null)
                 return;
 
-            if (item == _examinedEntity && args.User == _playerManager.LocalEntity)
+            // Begin Offbrand - separate body focus
+            if (item == _tooltipFocusEntity && args.User == _playerManager.LocalEntity)
                 CloseTooltip();
+            // End Offbrand - separate body focus
         }
 
         public override void Update(float frameTime)
         {
-            if (_examineTooltipOpen is not { Visible: true }) return;
-            if (!_examinedEntity.Valid || _playerManager.LocalEntity is not { } player) return;
+            if (_examineTooltipOpen is not {Visible: true}) return;
 
-            if (!CanExamine(player, _examinedEntity))
+            // Begin Offbrand - separate body focus
+            if (!_tooltipFocusEntity.Valid || _playerManager.LocalEntity is not { } player)
+                return;
+
+            if (!CanExamine(player, _tooltipFocusEntity))
+            {
                 CloseTooltip();
+            }
+            // End Offbrand - separate body focus
         }
 
         public override void Shutdown()
@@ -157,23 +181,60 @@ namespace Content.Client.Examine
             // opening at the old tooltip rather than the cursor/another entity,
             // since there's probably one open already if it's coming in from the server.
             var entity = GetEntity(ev.EntityUid);
+            // Begin Offbrand - separate body focus
+            var displayTarget = ev.Id != 0 && _requestDisplayTarget is { } requestDisplayTarget
+                ? requestDisplayTarget
+                : entity;
+            var showBody = ev.ShowBody ||
+                           displayTarget != entity && HasComp<Content.Shared.Body.BodyComponent>(displayTarget);
 
-            OpenTooltip(player.Value, entity, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget);
+            _examinedEntity = entity;
+            OpenTooltip(player.Value, displayTarget, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget, showBody, ev.Pinnable); // Offbrand
+            // End Offbrand - separate body focus
             UpdateTooltipInfo(player.Value, entity, ev.Message, ev.Verbs, getVerbs: false);
         }
 
-        public override void SendExamineTooltip(EntityUid player, EntityUid target, FormattedMessage message, bool getVerbs, bool centerAtCursor)
+        public override void SendExamineTooltip(EntityUid player, EntityUid target, FormattedMessage message, bool getVerbs, bool centerAtCursor, bool showBody, bool pinnable = false) // Offbrand
         {
-            OpenTooltip(player, target, centerAtCursor);
+            _examinedEntity = target; // Offbrand - separate body focus
+            OpenTooltip(player, target, centerAtCursor, showBody: showBody, pinnable: pinnable); // Offbrand
             UpdateTooltipInfo(player, target, message, getVerbs: getVerbs);
         }
+
+        // Begin Offbrand - examine elaboration
+        [SubscribeNetworkEvent]
+        private void OnElaborateExamineTooltip(ExamineSystemMessages.ElaborateExamineTooltipMessage ev)
+        {
+            if (_playerManager.LocalEntity is not { } player)
+                return;
+
+            ElaborateExamineTooltip(player, ev.Key, ev.Message);
+        }
+
+        public override void ElaborateExamineTooltip(EntityUid user, Enum key, FormattedMessage message)
+        {
+            if (_examineTooltipOpen == null || _elaborateTooltipBox == null)
+                return;
+
+            if (_elaborateTooltipLabels.TryGetValue(key, out var existingLabel))
+            {
+                existingLabel.SetMessage(message);
+                return;
+            }
+
+            var label = new RichTextLabel { Margin = new Thickness(4, 4, 0, 4) };
+            label.SetMessage(message);
+            _elaborateTooltipLabels[key] = label;
+            _elaborateTooltipBox.AddChild(label);
+        }
+        // End Offbrand - examine elaboration
 
         /// <summary>
         ///     Opens the tooltip window and sets spriteview/name/etc, but does
         ///     not fill it with information. This is done when the server sends examine info/verbs,
         ///     or immediately if it's entirely clientside.
         /// </summary>
-        public void OpenTooltip(EntityUid player, EntityUid target, bool centeredOnCursor = true, bool openAtOldTooltip = true, bool knowTarget = true)
+        public void OpenTooltip(EntityUid player, EntityUid target, bool centeredOnCursor=true, bool openAtOldTooltip=true, bool knowTarget = true, bool showBody = false, bool pinnable = false) // Offbrand
         {
             // Close any examine tooltip that might already be opened
             // Before we do that, save its position. We'll prioritize opening any new popups there if
@@ -181,8 +242,7 @@ namespace Content.Client.Examine
             ScreenCoordinates? oldTooltipPos = _examineTooltipOpen != null ? _popupPos : null;
             CloseTooltip();
 
-            // cache entity for Update function
-            _examinedEntity = target;
+            _tooltipFocusEntity = target; // Offbrand - separate body focus
 
             const float minWidth = 300;
 
@@ -202,6 +262,8 @@ namespace Content.Client.Examine
 
             // Actually open the tooltip.
             _examineTooltipOpen = new Popup { MaxWidth = 400 };
+            _examineTooltipOpen.OnPopupHide += CloseTooltip; // Offbrand - BUIs in examine
+            _examineTooltipOpen.CloseOnClick = !pinnable || _examineTooltipPinned == null || !_examineTooltipPinned.Value; // Offbrand - Pinnable examine
             _userInterfaceManager.ModalRoot.AddChild(_examineTooltipOpen);
             var panel = new PanelContainer() { Name = "ExaminePopupPanel" };
             panel.AddStyleClass(StyleClassEntityTooltip);
@@ -236,6 +298,29 @@ namespace Content.Client.Examine
                 hBox.AddChild(spriteView);
             }
 
+            if (showBody && HasComp<Content.Shared.Body.BodyComponent>(target))
+            {
+                var doll = new _Offbrand.BodyVisuals.OffbrandHealthDollControl
+                {
+                    OverrideDirection = Direction.South,
+                    SetSize = new Vector2(128, 128),
+                    Scale = new Vector2(4, 4),
+                    HorizontalAlignment = Control.HAlignment.Center,
+                };
+                doll.SetBody(target);
+                vBox.AddChild(doll);
+            }
+
+            // Begin Offbrand - examine elaboration
+            _elaborateTooltipBox = new BoxContainer
+            {
+                Name = "ExamineElaborateVbox",
+                Orientation = LayoutOrientation.Vertical,
+                MaxWidth = _examineTooltipOpen.MaxWidth
+            };
+            vBox.AddChild(_elaborateTooltipBox);
+            // End Offbrand - examine elaboration
+
             if (knowTarget)
             {
                 var itemName = FormattedMessage.EscapeText(Identity.Name(target, EntityManager, player));
@@ -250,6 +335,25 @@ namespace Content.Client.Examine
                 label.SetMessage(FormattedMessage.FromMarkupOrThrow("[bold]???[/bold]"));
                 hBox.AddChild(label);
             }
+
+            // Begin Offbrand - Pinnable examine
+            if (pinnable)
+            {
+                _examineTooltipPinButton = new TextureButton
+                {
+                    Name = "ExamineTooltipPinButton",
+                    TexturePath = _examineTooltipPinned is not null && _examineTooltipPinned.Value
+                        ? ExamineTooltipIconPinned
+                        : ExamineTooltipIconUnpinned,
+                    Pressed = _examineTooltipPinned is not null && _examineTooltipPinned.Value,
+                };
+                _examineTooltipPinButton.OnPressed += ToggleExaminePinned;
+                hBox.AddChild(new HSpacer { HorizontalExpand = true });
+                hBox.AddChild(_examineTooltipPinButton);
+            }
+            else
+                _examineTooltipPinned = null;
+            // End Offbrand - Pinnable examine
 
             panel.Measure(Vector2Helpers.Infinity);
             var size = Vector2.Max(new Vector2(minWidth, 0), panel.DesiredSize);
@@ -307,6 +411,34 @@ namespace Content.Client.Examine
             {
                 totalVerbs.UnionWith(verbs);
             }
+
+            _examineTooltipOpen?.CloseOnClick = !_examineTooltipPinned ?? true; // Offbrand - Pinnable examine
+
+            // Begin Offbrand - BUIs in examine
+            var embeddedUserInterfaceBox = new BoxContainer
+            {
+                Name = "ExamineEmbeddedUserInterfaceVbox",
+                Orientation = LayoutOrientation.Vertical,
+                MaxWidth = _examineTooltipOpen?.MaxWidth ?? 400,
+                Margin = new Thickness(4, 4, 0, 4)
+            };
+
+            _embeddedUserInterfaceBox = embeddedUserInterfaceBox;
+            vBox.AddChild(embeddedUserInterfaceBox);
+
+            var embedEvent = new ExaminableUserInterfaceRequestEvent(
+                player,
+                target,
+                embeddedUserInterfaceBox,
+                IsInDetailsRange(player, target));
+            RaiseLocalEvent(target, ref embedEvent);
+
+            if (!embeddedUserInterfaceBox.Children.Any())
+            {
+                vBox.RemoveChild(embeddedUserInterfaceBox);
+                _embeddedUserInterfaceBox = null;
+            }
+            // End Offbrand - BUIs in examine
 
             AddVerbsToTooltip(totalVerbs);
         }
@@ -400,21 +532,21 @@ namespace Content.Client.Examine
             }
         }
 
-        /// <summary>
-        /// Open and fills by query to server an examine menu with the correct tooltip and menu items.
-        /// </summary>
-        /// <param name="entity">The entity examined.</param>
-        /// <param name="centeredOnCursor">If the popup should be on the cursor or the entity's screen position.</param>
-        /// <param name="userOverride">An optional user object; if null we assume the client's player entity.</param>
-        public void DoExamine(EntityUid entity, bool centeredOnCursor = true, EntityUid? userOverride = null)
+        public void DoExamine(EntityUid entity, bool centeredOnCursor = true, EntityUid? userOverride = null, EntityUid? displayTarget = null, bool pinnable = false)  // Offbrand - Pinnable examine
         {
             var playerEnt = userOverride ?? _playerManager.LocalEntity;
             if (playerEnt == null)
                 return;
 
             FormattedMessage message;
+            var focusTarget = displayTarget ?? entity;
+            var openAtOldTooltip = displayTarget != null;
+            var showBody = displayTarget != null && HasComp<Content.Shared.Body.BodyComponent>(focusTarget);
 
-            OpenTooltip(playerEnt.Value, entity, centeredOnCursor, false);
+            // Begin Offbrand - separate body focus
+            _examinedEntity = entity;
+            OpenTooltip(playerEnt.Value, focusTarget, centeredOnCursor, openAtOldTooltip, showBody: showBody, pinnable: pinnable); // Offbrand - Pinnable examine
+            // End Offbrand - separate body focus
 
             // Always update tooltip info from client first.
             // If we get it wrong, server will correct us later anyway.
@@ -429,7 +561,12 @@ namespace Content.Client.Examine
                 {
                     _idCounter += 1;
                 }
-                RaiseNetworkEvent(new ExamineSystemMessages.RequestExamineInfoMessage(GetNetEntity(entity), _idCounter, true));
+                _requestDisplayTarget = displayTarget; // Offbrand - separate body focus
+                RaiseNetworkEvent(new ExamineSystemMessages.RequestExamineInfoMessage(GetNetEntity(entity), _idCounter, true, pinnable: pinnable)); // Offbrand - Pinnable examine
+            }
+            else
+            {
+                _requestDisplayTarget = null; // Offbrand - separate body focus
             }
 
             RaiseLocalEvent(entity, new ClientExaminedEvent(entity, playerEnt.Value));
@@ -437,6 +574,17 @@ namespace Content.Client.Examine
 
         private void CloseTooltip()
         {
+            // Begin Offbrand - BUIs in examine
+            if (_embeddedUserInterfaceBox != null &&
+                _playerManager.LocalEntity is { } player &&
+                _examinedEntity.Valid)
+            {
+                var embedCloseEvent = new ExaminableUserInterfaceCloseEvent(player);
+                RaiseLocalEvent(_examinedEntity, ref embedCloseEvent);
+                _embeddedUserInterfaceBox = null;
+            }
+            // End Offbrand - BUIs in examine
+
             if (_examineTooltipOpen != null)
             {
                 foreach (var control in _examineTooltipOpen.Children)
@@ -450,11 +598,30 @@ namespace Content.Client.Examine
                 _examineTooltipOpen = null;
             }
 
+            // Begin Offbrand - examine elaboration
+            _elaborateTooltipLabels.Clear();
+            _elaborateTooltipBox = null;
+            // End Offbrand - examine elaboration
+
+            _examineTooltipPinButton?.OnPressed -= ToggleExaminePinned; // Offbrand - Pinnable examine
+
             if (_requestCancelTokenSource != null)
             {
                 _requestCancelTokenSource.Cancel();
                 _requestCancelTokenSource = null;
             }
+        }
+
+        /// <summary>
+        /// Offbrand: Toggle the examine popup's CloseOnClick field
+        /// </summary>
+        /// <param name="args"></param>
+        private void ToggleExaminePinned(BaseButton.ButtonEventArgs args)
+        {
+            _examineTooltipPinned = !args.Button.Pressed;
+            _examineTooltipPinButton?.Pressed = _examineTooltipPinned.Value;
+            _examineTooltipOpen?.CloseOnClick = !_examineTooltipPinned.Value;
+            _examineTooltipPinButton?.TexturePath = _examineTooltipPinned is true ? ExamineTooltipIconPinned : ExamineTooltipIconUnpinned;
         }
     }
 

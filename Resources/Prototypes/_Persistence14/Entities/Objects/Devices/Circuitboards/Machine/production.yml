@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: SolarLegionTechFabCircuitboard
   parent: BaseMachineCircuitboard
   name: solar legion techfab machine board

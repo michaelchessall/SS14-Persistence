@@ -32,9 +32,9 @@
   - type: Construction
     graph: GenericHighCapacityTankGraph
     node: generictankhigh
- 
-# Trough PR (Its a tank but you eat from it) 
-- type: entity 
+
+# Trough PR (Its a tank but you eat from it)
+- type: entity
   id: Trough
   parent: [ GenericTank ]
   name: trough

@@ -14,5 +14,5 @@
   - type: ReactionMixer
     mixMessage: "spoon-mixing-success"
     timeToMix: 0.5
-    reactionTypes: 
+    reactionTypes:
      - Stir

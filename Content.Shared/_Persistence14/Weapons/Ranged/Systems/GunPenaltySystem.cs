@@ -40,8 +40,8 @@ public sealed partial class GunPenaltySystem : EntitySystem
         SubscribeLocalEvent<GunUnwieldedPenaltyComponent, ItemUnwieldedEvent>(OnUnwielded);
         SubscribeLocalEvent<GunUnwieldedPenaltyComponent, ExaminedEvent>(OnUnwieldedExamine);
 
-        SubscribeLocalEvent<GunComponent, GotEquippedHandEvent>(OnGotEquipped);
-        SubscribeLocalEvent<GunComponent, GotUnequippedHandEvent>(OnGotUnequipped);
+        // SubscribeLocalEvent<GunComponent, GotEquippedHandEvent>(OnGotEquipped);
+        // SubscribeLocalEvent<GunComponent, GotUnequippedHandEvent>(OnGotUnequipped);
         SubscribeLocalEvent<HandsComponent, WeightlessnessChangedEvent>(OnWeightlessnessChanged);
     }
 

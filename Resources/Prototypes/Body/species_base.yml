@@ -4,10 +4,13 @@
   parent:
   - BaseMob
   - MobCombat
-  - MobDamageable
+  # - MobDamageable # Offbrand - no thresholds
   - MobPolymorphable
   - StripableInventoryBase
   - BaseSpeciesAppearance
+  - BaseMobWoundable # Offbrand
+  - BaseMobPain # Offbrand
+  - BaseMobSurgery # Offbrand
   id: BaseSpeciesMob
   components:
   - type: DamageVisuals
@@ -72,6 +75,8 @@
   - type: StatusEffects
     allowed:
     - Electrocution
+    - PressureImmunity
+    - Muted
     - Pacified
     - Flashed
     - Adrenaline
@@ -128,7 +133,9 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
-      enum.AcceptDeathUiKey.Key:
+      enum.SurgeryGuideUiKey.Key: # Offbrand
+        type: SurgeryGuideBoundUserInterface
+      enum.AcceptDeathUiKey.Key: # Persistence
         type: AcceptDeathBoundUserInterface
         requireInputValidation: false
   - type: Puller
@@ -152,7 +159,8 @@
     - FootstepSound
     - DoorBumpOpener
     - AnomalyHost
-    - NoGib
+    - CannotSuicide # Carpmosia-edit - Remove Tonguebiting
+    - NoGib # Persistence: No gibbing
   - type: Destructible # Persistence 14: Overwrite blunt gibbing behaviour
     thresholds:
     - trigger:
@@ -170,18 +178,20 @@
         damage: 40
       behaviors:
       - !type:VomitBehavior
-#there are new to Perisitence 14 changes below.
+
 - type: entity
   save: true
   abstract: true
   parent:
-  - MobBloodstream
+  # - MobBloodstream - Offbrand - Replaced by Perfusion & connected systems
   - MobRespirator
   - MobAtmosStandard
   - MobFlammable
   - BaseSpeciesMob
-  - BaseMobDestructible
-  - BaseHungerThirstSlowdown
+  - BaseMobPerfusion # Offbrand
+  - BaseMobBrain # Offbrand
+  - BaseMobCryostasis # Offbrand
+  - BaseMobLungDamage # Offbrand
   id: BaseSpeciesMobOrganic
   components:
   - type: Satiation
@@ -195,22 +205,26 @@
       types:
         Blunt: 0.50
         Heat: 0.1
-  - type: PassiveDamage
-    intervalHaltOnDamageTaken: 5s
-    allowedStates:
-    - Alive
-    damage:
-      types:
-        Heat: -0.007 #so for posterity, all these values have been divided by 10 for the whole "slower metabolism" thing. The original values were 0.07 and 0.05, respectively.
-        Blunt: -0.005
-        Piercing: -0.005
-        Slash: -0.005
+  # Start Offbrand - we handle this
+#  - type: PassiveDamage
+#    intervalHaltOnDamageTaken: 5s
+#    allowedStates:
+#    - Alive
+#    damage:
+#      types:
+#        Heat: -0.007 #so for posterity, all these values have been divided by 10 for the whole "slower metabolism" thing. The original values were 0.07 and 0.05, respectively.
+#        Blunt: -0.005
+#        Piercing: -0.005
+#        Slash: -0.005
+  # End Offbrand - we handle this
   - type: Fingerprint
   - type: Blindable
   - type: Temperature
+    currentTemperature: 310.15
+    specificHeat: 42
   - type: TemperatureDamage
-    heatDamageThreshold: 316.15
-    coldDamageThreshold: 273.15
+    heatDamageThreshold: 325
+    coldDamageThreshold: 260
     coldDamage:
       types:
         Cold: 0.1 #per second, scales with temperature & other constants

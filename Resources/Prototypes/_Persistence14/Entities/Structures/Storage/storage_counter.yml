@@ -32,7 +32,7 @@
     key: counter
     base: white
   - type: Tag
-    tags: 
+    tags:
     - StorageCounter
   - type: Construction
     graph: StorageCounterGraph

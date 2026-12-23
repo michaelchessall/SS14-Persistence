@@ -1,4 +1,5 @@
-using System.Linq;
+﻿using System.Linq;
+using Content.Shared._Offbrand.IV; // Offbrand - IV ripping
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Popups;
@@ -39,6 +40,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private PersistentIdentifierSystem _pid = default!;
     [Dependency] private LinkedEntitySystem _link = default!;
+    [Dependency] private IVSystem _iv = default!; // Offbrand - IV ripping
 
     private const string PortalFixture = "portalFixture";
     private const string ProjectileFixture = "projectile";
@@ -129,6 +131,8 @@ public abstract partial class SharedPortalSystem : EntitySystem
             return;
         }
 
+        _iv.RipOutIV(subject); // Offbrand - IV ripping
+
         if (TryComp<LinkedEntityComponent>(ent, out var link) && link.LinkedEntities.Count != 0)
         {
             // check prediction
@@ -140,7 +144,7 @@ public abstract partial class SharedPortalSystem : EntitySystem
             if (!_pid.TryResolveId(target, out var targetEnt))
             {
                 _link.TrySever(ent.Owner, target);
-                return; // TODO: It would make more sense to pick another...
+                return; // Persistence TODO: It would make more sense to pick another...
             }
 
             if (HasComp<PortalComponent>(targetEnt.Owner))

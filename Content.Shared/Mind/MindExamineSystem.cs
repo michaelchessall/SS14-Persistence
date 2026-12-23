@@ -2,8 +2,10 @@ using Content.Shared.Examine;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.StatusEffectNew; // Offmed
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes; // Offmed
 
 namespace Content.Shared.Mind;
 
@@ -13,6 +15,10 @@ public sealed partial class MindExamineSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
+
+    [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!; // Offmed
+
+    private readonly EntProtoId _brainDeadEffectProto = "StatusEffectFatalBrainDamage"; // Offmed
 
     public override void Initialize()
     {
@@ -94,14 +100,17 @@ public sealed partial class MindExamineSystem : EntitySystem
         var hasUserId = mindComp?.UserId;
         var hasActiveSession = hasUserId != null && _player.ValidSessionId(hasUserId.Value);
 
+        var braindead = _statusEffectsSystem.HasStatusEffect(ent, _brainDeadEffectProto); // Offmed
+
         // Scenarios:
         // 1. Dead + No User ID: Entity is dead and has no mind attached
+        // Offmed: 1 also includes full braindeath
         // 2. Dead + Has User ID + No Session: Player died and disconnected
         // 3. Dead + Has Session: Player is dead but still connected
         // 4. Alive + No User ID: Entity is alive but has no mind attached to it
         // 5. Alive + No Session: Player disconnected while alive (SSD)
 
-        if (dead && hasUserId == null)
+        if (dead && hasUserId == null || braindead) // Offmed: Add || braindead
             ent.Comp.State = MindState.Irrecoverable;
         else if (dead && !hasActiveSession)
             ent.Comp.State = MindState.DeadSSD;
