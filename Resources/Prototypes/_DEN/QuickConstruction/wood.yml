@@ -4,19 +4,23 @@
   - Barricade
   - WoodDoor
   categoryEntries:
-  - WoodFloors
+#  - WoodFloors # Persistance 14 - Have not ported this with the quick construction PR
   - WoodFences
 
-- type: quickConstructionCategory
-  id: WoodFloors
-  name: quickconstruction-category-wood-floors
-  icon: { sprite: _DEN/Objects/Tiles/wood.rsi, state: wood}
-  constructionEntries:
-  - TileWoodStandardRegular
-  - TileWoodStandardBlack
-  - TileWoodStandardDark
-  - TileWoodStandardLight
-  - TileWoodStandardRed
+# Persistance 14 start - Have not ported this with the quick construction PR
+#
+#- type: quickConstructionCategory
+#  id: WoodFloors
+#  name: quickconstruction-category-wood-floors
+#  icon: { sprite: _DEN/Objects/Tiles/wood.rsi, state: wood}
+#  constructionEntries:
+#  - TileWoodStandardRegular
+#  - TileWoodStandardBlack
+#  - TileWoodStandardDark
+#  - TileWoodStandardLight
+#  - TileWoodStandardRed
+#
+# Peristance 14 end
 
 - type: quickConstructionCategory
   id: WoodFences
