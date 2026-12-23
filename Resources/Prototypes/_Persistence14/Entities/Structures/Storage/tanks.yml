@@ -45,9 +45,20 @@
   - type: Transform
     noRot: false
     anchored: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.41,0,0.41,0.47"
+        density: 190
+        hard: true
+        mask:
+        - MachineMask
+        layer:
+        - BulletImpassable
   - type: StaticPrice
     price: 150
-  - type: Fixtures
   - type: Sprite
     sprite: _Persistence14/Structures/storage/Tanks/trough.rsi
     noRot: false
