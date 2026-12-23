@@ -25,7 +25,7 @@ public sealed partial class AdminFrozenSystem : EntitySystem
         SubscribeLocalEvent<AdminFrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<AdminFrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<AdminFrozenComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, AttackAttemptEvent>(OnAttempt);
@@ -93,6 +93,11 @@ public sealed partial class AdminFrozenSystem : EntitySystem
         UpdateCanMove(uid, component, args);
     }
 
+    private void OnShutdown(EntityUid uid, AdminFrozenComponent component, ComponentShutdown args)
+    {
+        UpdateCanMove(uid, component);
+    }
+
     private void OnUpdateCanMove(EntityUid uid, AdminFrozenComponent component, UpdateCanMoveEvent args)
     {
         if (component.LifeStage > ComponentLifeStage.Running)
@@ -102,6 +107,11 @@ public sealed partial class AdminFrozenSystem : EntitySystem
     }
 
     private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
+    {
+        UpdateCanMove(uid, component);
+    }
+
+    private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component)
     {
         _blocker.UpdateCanMove(uid);
     }
