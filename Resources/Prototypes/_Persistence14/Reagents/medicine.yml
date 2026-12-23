@@ -50,9 +50,11 @@
     Bloodstream:
       metabolismRate: 0.01
       effects:
-      - !type:Emote
-        emote: Yawn
-        probability: 0.1
+      - !type:RandomInterval
+        min: 10
+        max: 30
+        proto: PainkillerYawn
+
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
@@ -82,26 +84,11 @@
         - !type:ReagentCondition
           reagent: Acetaminophen
           min: 25
-      - !type:PopupMessage # we dont have sanity/mood so this will have to do
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-painfree"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            max: 15
-      - !type:PopupMessage
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-strength"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            min: 16
+      - !type:RandomInterval
+        min: 5
+        max: 15
+        proto: PainkillerPopupAceta
+
 
 - type: reagent
   id: Algesiprol
@@ -125,9 +112,10 @@
             max: 16
           - !type:DamageThreshold
             max: 80
-      - !type:Emote
-        emote: Yawn
-        probability: 0.1
+      - !type:RandomInterval
+        min: 10
+        max: 30
+        proto: PainkillerYawn
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.5
         sprintSpeedModifier: 0.45
@@ -154,23 +142,7 @@
         - !type:ReagentCondition
           reagent: Algesiprol
           min: 10
-      - !type:PopupMessage # we dont have sanity/mood so this will have to do
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-painfree"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            max: 80
-      - !type:PopupMessage
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-strength"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            min: 81
+      - !type:RandomInterval
+        min: 10
+        max: 30
+        proto: PainkillerPopupAlge
