@@ -12,7 +12,7 @@ public sealed class AACBoundUserInterface : BoundUserInterface
     [ViewVariables]
     private AACWindow? _window;
 
-    private static readonly ProtoId<TypingIndicatorPrototype> AACTypingIndicator = "aac";
+    //private static readonly ProtoId<TypingIndicatorPrototype> AACTypingIndicator = "aac";
 
     private TypingIndicatorSystem? _typing;
 

@@ -64,17 +64,7 @@
 
 - type: quickPhrase
   parent: BaseCommandJobPhrase
-  id: CentralCommandOfficialPhrase
-  text: job-name-centcomoff
-
-- type: quickPhrase
-  parent: BaseCommandJobPhrase
-  id: AdminAssistantPhrase
-  text: job-name-admin-assistant
-
-- type: quickPhrase
-  parent: BaseCommandJobPhrase
-  id: StationAIPhrase 
+  id: StationAIPhrase
   text: job-name-station-ai
 
 # Engineering
@@ -105,11 +95,6 @@
   parent: BaseEpistemicsJobPhrase
   id: MystagoguePhrase
   text: job-name-rd
-
-- type: quickPhrase
-  parent: BaseEpistemicsJobPhrase
-  id: PsionicMantisPhrase
-  text: job-name-mantis
 
 - type: quickPhrase
   parent: BaseEpistemicsJobPhrase
@@ -158,37 +143,12 @@
   id: SalvageSpecialistPhrase
   text: job-name-salvagespec
 
-- type: quickPhrase
-  parent: BaseLogisticsJobPhrase
-  id: CourierPhrase
-  text: job-name-courier
-
-- type: quickPhrase
-  parent: BaseLogisticsJobPhrase
-  id: CargoAssistantPhrase
-  text: job-name-cargo-assistant
-
 # Justice
-
-- type: quickPhrase
-  parent: BaseJusticeJobPhrase
-  id: ChiefJusticePhrase
-  text: job-name-chief-justice
 
 - type: quickPhrase
   parent: BaseJusticeJobPhrase
   id: LawyerPhrase
   text: job-name-lawyer
-
-- type: quickPhrase
-  parent: BaseJusticeJobPhrase
-  id: ProsecutorPhrase
-  text: job-name-prosecutor
-
-- type: quickPhrase
-  parent: BaseJusticeJobPhrase
-  id: ClerkPhrase
-  text: job-name-clerk
 
 # Medical
 
@@ -216,11 +176,6 @@
   parent: BaseMedicalJobPhrase
   id: MedicalInternPhrase
   text: job-name-intern
-
-- type: quickPhrase
-  parent: BaseMedicalJobPhrase
-  id: SurgeonPhrase
-  text: job-name-surgeon
 
 # Security
 
@@ -330,18 +285,8 @@
 
 - type: quickPhrase
   parent: BaseCivilianJobPhrase
-  id: MartialArtistPhease
-  text: job-name-martialartist
-
-- type: quickPhrase
-  parent: BaseCivilianJobPhrase
   id: PrisonerPhrase
   text: job-name-prisoner
-
-- type: quickPhrase
-  parent: BaseCivilianJobPhrase
-  id: GladiatorPhrase
-  text: job-name-gladiator
 
 - type: quickPhrase
   parent: BaseSecurityJobPhrase

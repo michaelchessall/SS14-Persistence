@@ -79,16 +79,6 @@
   text: damage-type-shock
 
 - type: quickPhrase
-  id: DamageRadiantPhrase
-  parent: BaseDamageTypePhrase
-  text: damage-type-radiant
-
-- type: quickPhrase
-  id: DamageSoulPhrase
-  parent: BaseDamageTypePhrase
-  text: damage-type-soul
-
-- type: quickPhrase
   id: TopicalPhrase
   parent: BaseMedicinePhrase
   text: phrase-topical
