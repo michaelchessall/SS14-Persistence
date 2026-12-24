@@ -1,0 +1,5 @@
+- type: quickConstructionCategory
+  id: Plasteel
+  constructionEntries:
+  - ClosetSteelSecure
+  - ClosetFreezer

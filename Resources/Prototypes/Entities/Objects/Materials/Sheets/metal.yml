@@ -30,7 +30,7 @@
     - ExpandingRepairingStation
 
 - type: entity
-  parent: SheetMetalBase
+  parent: [SheetMetalBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: SheetSteel
   name: steel
   suffix: Full
@@ -66,6 +66,8 @@
         Quantity: 9
       - ReagentId: Carbon
         Quantity: 1
+  - type: QuickConstructable # DEN quick construction
+    category: Steel
 
 - type: entity
   parent: SheetSteel
@@ -92,7 +94,7 @@
     count: 1
 
 - type: entity
-  parent: SheetMetalBase
+  parent: [SheetMetalBase, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: SheetBrass
   name: brass
   description: A sheet of brass, primarily used by clockwork enthusiasts and the remnants of Ratvarian cults.
@@ -129,6 +131,8 @@
       reagents:
       - ReagentId: Brass
         Quantity: 10
+  - type: QuickConstructable # Persistance 14 - quick construction
+    category: Brass
 
 - type: entity
   parent: SheetBrass
@@ -155,7 +159,7 @@
     count: 1
 
 - type: entity
-  parent: SheetMetalBase
+  parent: [SheetMetalBase, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: SheetPlasteel
   name: plasteel
   suffix: Full
@@ -193,6 +197,8 @@
         Quantity: 9
       - ReagentId: Carbon
         Quantity: 1
+  - type: QuickConstructable # Persistance 14 - quick construction
+    category: Plasteel
 
 - type: entity
   parent: SheetPlasteel
@@ -219,7 +225,7 @@
     count: 1
 
 - type: entity
-  parent: SheetMetalBase
+  parent: [SheetMetalBase, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: SheetTitanium
   name: titanium
   description: A sheet of titanium, tough and lightweight.
@@ -258,6 +264,8 @@
       reagents:
       - ReagentId: Titanium
         Quantity: 10
+  - type: QuickConstructable # Persistance 14 - quick construction
+    category: Titanium
 
 - type: entity
   parent: SheetTitanium
@@ -350,7 +358,7 @@
     count: 1
 
 - type: entity
-  parent: SheetMetalBase
+  parent: [SheetMetalBase, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: SheetBronze
   name: bronze
   description: A sheet of bronze, a copper-tin alloy known for durability and versatility.
@@ -391,6 +399,8 @@
         Quantity: 6.7
       - ReagentId: Tin
         Quantity: 3.3
+  - type: QuickConstructable # Persistance 14 - quick construction
+    category: Bronze
 
 - type: entity
   parent: SheetBronze

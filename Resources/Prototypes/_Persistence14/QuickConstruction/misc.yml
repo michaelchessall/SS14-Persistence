@@ -1,0 +1,5 @@
+- type: quickConstructionCategory
+  id: TitaniumRod
+  constructionEntries:
+  - ReinforcedGrille
+  - ReinforcedGrilleDiagonal

@@ -1,0 +1,5 @@
+# Idk why i did this. It's not like brass is accesible... Let's call it future proofing
+- type: quickConstructionCategory
+  id: Brass
+  constructionEntries:
+  - ChairBrass

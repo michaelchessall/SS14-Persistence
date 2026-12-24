@@ -1,0 +1,1 @@
+quickconstruction-category-steel-crates = Steel Crates and Lockers

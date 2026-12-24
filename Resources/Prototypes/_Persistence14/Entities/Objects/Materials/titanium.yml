@@ -1,5 +1,5 @@
 - type: entity
-  parent: PartBase
+  parent: [PartBase, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: PartRodTitanium
   name: titanium rod
   description: A heavy duty construction material that also seconds as a very poor bludgen.
@@ -50,6 +50,8 @@
   - type: Tag
     tags:
     - ConstructionMaterial
+  - type: QuickConstructable # Peristance 14 - quick construction
+    category: TitaniumRod
 
 - type: entity
   parent: PartRodTitanium
