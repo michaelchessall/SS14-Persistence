@@ -2,7 +2,7 @@ using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._DV.AACTablet;
+namespace Content.Shared.DeltaV.AACTablet;
 
 [Serializable, NetSerializable]
 public sealed class AACTabletBuiState(HashSet<ProtoId<RadioChannelPrototype>> radioChannels) : BoundUserInterfaceState

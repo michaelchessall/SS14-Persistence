@@ -1,6 +1,6 @@
 using Content.Client.Chat.TypingIndicator;
-using Content.Shared._DV.AACTablet;
-using Content.Shared._DV.QuickPhrase;
+using Content.Shared.DeltaV.AACTablet;
+using Content.Shared.DeltaV.QuickPhrase;
 using Content.Shared.Chat.TypingIndicator;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;

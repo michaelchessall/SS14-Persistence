@@ -1,4 +1,4 @@
-using Content.Shared._DV.QuickPhrase;
+using Content.Shared.DeltaV.QuickPhrase;
 using Content.Shared.Radio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
