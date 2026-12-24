@@ -21,10 +21,10 @@
 
                         <Control SetWidth="170" Margin="8 0 0 0"/>
 
-                        <OptionButton Name="RadioChannels"
+                        <!-- <OptionButton Name="RadioChannels"
                                       StyleClasses="OpenBoth"
                                       SetWidth="120"
-                                      Margin="8 0 0 0"/>
+                                      Margin="8 0 0 0"/> - Persi14 Removed radio systems -->
                         </BoxContainer>
 
                     <!-- Buffer Display and Controls -->

@@ -42,15 +42,17 @@ public sealed partial class AACWindow : FancyWindow
         SearchBar.OnTextChanged += FilterSearch;
         SendButton.OnPressed += SendBuffer;
         ClearButton.OnPressed += BackspaceBuffer;
-        RadioChannels.OnItemSelected += OnChannelSelected;
+        // RadioChannels.OnItemSelected += OnChannelSelected;
         PopulateGui();
         FilterSearch(null);
     }
 
+    /*
     private void OnChannelSelected(OptionButton.ItemSelectedEventArgs args)
     {
         RadioChannels.SelectId(args.Id);
     }
+    */
 
     private void BackspaceBuffer(BaseButton.ButtonEventArgs obj)
     {
@@ -80,7 +82,7 @@ public sealed partial class AACWindow : FancyWindow
         SubmitPressed?.Invoke();
     }
 
-    private string Prefix => (string?)RadioChannels.SelectedMetadata ?? SharedChatSystem.LocalPrefix.ToString();
+    private string Prefix => ">"; // (string?)RadioChannels.SelectedMetadata ?? SharedChatSystem.LocalPrefix.ToString();
 
     private void FilterSearch(LineEdit.LineEditEventArgs? obj)
     {
@@ -248,6 +250,7 @@ public sealed partial class AACWindow : FancyWindow
 
     internal void Update(AACTabletBuiState msg)
     {
+        /*
         RadioChannels.Clear();
 
         var id = 0;
@@ -260,5 +263,6 @@ public sealed partial class AACWindow : FancyWindow
             RadioChannels.AddItem(channelProto.LocalizedName, ++id);
             RadioChannels.SetItemMetadata(RadioChannels.GetIdx(id), string.Concat(SharedChatSystem.RadioChannelPrefix, channelProto.KeyCode));
         }
+        */
     }
 }
