@@ -5,10 +5,11 @@
   - Computer
   - Girder
   - MetalRod
-  - CrateGenericSteel
+#  - CrateGenericSteel - Persistance 14 - quick construction - comented out
   categoryEntries:
   - Pipes
   - SteelTiles
+  - SteelCrates # Persistance 14 - quick construction
 
 - type: quickConstructionCategory
   id: Pipes

@@ -1,0 +1,12 @@
+- type: quickConstructionCategory
+  id: SteelCrates
+  name: quickconstruction-category-steel-crates
+  icon: { sprite: Structures/Storage/Crates/generic.rsi, state: icon }
+  constructionEntries:
+  - CrateGenericSteel
+  - CrateSecure
+  - CrateFreezer
+  - ClosetWall
+  - ClosetWallSecure
+  - SuitStorageUnit
+#  - CrateFakeBottom  # It was decided it should not be so "in your face"

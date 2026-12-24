@@ -289,7 +289,7 @@
 # Phoron glass (alloy variant)
 
 - type: entity
-  parent: SheetGlassBase
+  parent: [SheetGlassBase, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: SheetPhoronGlass
   name: phoron glass
   description: A sheet of phoron alloy-infused glass.
@@ -360,6 +360,8 @@
       - ReagentId: Phoron
         Quantity: .5 # 1 phoron glass to 1 Phoron reagent, max expected yield with chem recipes of 1.1u
       canReact: false
+  - type: QuickConstructable # Persistance 14 - quick construction
+    category: PhoronGlass
 
 - type: entity
   parent: SheetPhoronGlass
@@ -374,7 +376,7 @@
     count: 1
 
 - type: entity
-  parent: SheetPhoronGlass
+  parent: [SheetPhoronGlass, BaseQuickConstructionMaterial] # Persistance 14 - add quick construction parent
   id: SheetRPhoronGlass
   name: reinforced phoron glass
   description: A reinforced sheet of phoron alloy-infused glass.
@@ -445,6 +447,8 @@
       - ReagentId: Phoron
         Quantity: .5 # Max expected yield of 1.1
       canReact: false
+  - type: QuickConstructable # Persistance 14 - quick construction
+    category: ReinforcedPhoronGlass
 
 - type: entity
   parent: SheetRPhoronGlass

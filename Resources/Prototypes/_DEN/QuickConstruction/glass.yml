@@ -11,12 +11,15 @@
   - ReinforcedWindow
   - ReinforcedWindowDiagonal
   - WindowReinforcedDirectional
+  - MiningWindowDiagonal # Persistance 14 - quick construction
+  - MiningWindow # Persistance 14 - quick construction
 
 - type: quickConstructionCategory
   id: UraniumGlass
   constructionEntries:
   - UraniumWindow
   - UraniumWindowDiagonal
+  - UraniumWindowDirectional # Persistance 14 - quick construction
 
 - type: quickConstructionCategory
   id: ReinforcedUraniumGlass

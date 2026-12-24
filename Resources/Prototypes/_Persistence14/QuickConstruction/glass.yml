@@ -1,0 +1,11 @@
+- type: quickConstructionCategory
+  id: PhoronGlass
+  constructionEntries:
+  - PhoronGlassWindow
+  - PhoronGlassWindowDirectional
+
+- type: quickConstructionCategory
+  id: ReinforcedPhoronGlass
+  constructionEntries:
+  - ReinforcedPhoronGlassWindow
+  - ReinforcedPhoronGlassWindowDirectional
