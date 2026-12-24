@@ -17,18 +17,6 @@ using Content.Shared.Timing;
 using Content.Shared.Traits.Assorted;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes; // funky
-using Robust.Shared.Random; // funky
-using System.Linq; // funky
-using Robust.Shared.Configuration; // funky
-using Robust.Shared.Network; // funky
-using Content.Shared.Inventory; // funky
-using Content.Shared.FixedPoint; // funky
-using Content.Shared.EntityEffects.Effects.StatusEffects; // funky
-using Content.Shared.Chemistry.EntitySystems; // funky
-using Content.Shared.Chemistry.Reagent; // funky
-using Content.Shared.Body.Components; // funky
-using Content.Shared._Funkystation.CCVar; // funky
 
 namespace Content.Shared.Medical;
 
@@ -52,23 +40,8 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
-    [Dependency] private InventorySystem _inventory = default!; // funky
-    [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!; // funky
-    [Dependency] private IRobustRandom _random = default!; // funky
-    [Dependency] private IConfigurationManager _config = default!; // funky
-    [Dependency] private INetManager _net = default!; // funky
 
     private readonly HashSet<EntityUid> _interacters = new();
-
-    private float _reviveChance; // funky
-    private float _adrenalineCostPerShock; // funky
-
-    public override void Initialize()
-    {
-        base.Initialize(); // funky
-        _config.OnValueChanged(DefibrillatorCVars.ReviveChance, value => _reviveChance = value, true); // funky
-        _config.OnValueChanged(DefibrillatorCVars.AdrenalineCost, value => _adrenalineCostPerShock = value, true); // funky
-    }
 
     [SubscribeLocalEvent]
     private void OnAfterInteract(Entity<DefibrillatorComponent> ent, ref AfterInteractEvent args)
@@ -130,14 +103,7 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
         if (!targetCanBeAlive && _mobState.IsCritical(target, mobState))
             return false;
 
-        // funky, gotta take off their hardsuit or coat
-        if (!_inventory.TryGetSlotEntity(target, "outerClothing", out _))
-            return true;
-
-        _popup.PopupEntity(Loc.GetString("defibrillator-clothing-blocking"), target);
-
-        return false;
-
+        return true;
     }
 
     /// <summary>
@@ -246,65 +212,7 @@ public abstract partial class SharedDefibrillatorSystem : EntitySystem
 
             _damageable.TryChangeDamage(target, ent.Comp.ZapHeal, true, origin: user);
 
-            // funky start, need an adrenaline reagent in their system to kick the heart back on
-            var canRevive = true;
-            if (_mobState.IsDead(target, targetMobState))
-            {
-                canRevive = false;
-                var hasAdrenaline = false;
-
-                if (TryComp<BloodstreamComponent>(target, out var bloodstream))
-                {
-                    var bloodSolution = bloodstream.BloodSolution;
-
-                    if (_solutionContainer.ResolveSolution(target, bloodstream.BloodSolutionName, ref bloodSolution))
-                    {
-                        var contents = bloodSolution.Value.Comp.Solution.Contents;
-
-                        // check reagents in bloodstream
-                        foreach (var (reagentId, quantity) in contents)
-                        {
-                            if (quantity <= FixedPoint2.Zero)
-                                continue;
-
-                            // check effects
-                            if (!ProtoMan.TryIndex<ReagentPrototype>(reagentId.Prototype, out var reagentProto))
-                                continue;
-
-                            if (reagentProto.Metabolisms == null || !reagentProto.Metabolisms.Metabolisms.TryGetValue("Bloodstream", out var metabolism))
-                                continue;
-
-                            var isAdrenaline = metabolism.Effects.Any(effect => effect is ModifyStatusEffect modify && // forky
-                            modify.EffectProto.Id == "StatusEffectAdrenaline"); //forky
-
-
-                            // if this reagent grants adrenaline, consume it and roll for revival
-                            if (!isAdrenaline)
-                                continue;
-
-                            hasAdrenaline = true;
-
-                            // removes the adrenaline cost amount
-                            _solutionContainer.RemoveReagent(bloodSolution.Value, reagentId, FixedPoint2.New(_adrenalineCostPerShock));
-
-                            // server-only roll to prevent client mispredicting a successful revival
-                            canRevive = _net.IsServer && _random.Prob(_reviveChance);
-
-                            break;
-                        }
-                    }
-                }
-
-                // if they have no adrenaline reagent, popup
-                if (!hasAdrenaline)
-                {
-                    _popup.PopupClient(Loc.GetString("defibrillator-no-adrenaline"), target, user);
-                }
-            }
-            // funky end
-
-            if (canRevive && // funky
-                TryComp<MobThresholdsComponent>(target, out var targetThresholds) && // funky
+            if (TryComp<MobThresholdsComponent>(target, out var targetThresholds) &&
                 _mobThreshold.TryGetThresholdForState(target, MobState.Dead, out var threshold, targetThresholds) &&
                 _damageable.GetTotalDamage(target) < threshold) //is their current health above their death threshold
             {

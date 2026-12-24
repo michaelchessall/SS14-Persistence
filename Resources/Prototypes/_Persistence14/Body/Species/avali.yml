@@ -189,13 +189,11 @@
   - type: MobThresholds # Small bird + Hollow bones means you have less health to work with
     thresholds:
       0: Alive
-      80: SoftCritical
-      130: HardCritical
+      80: Critical
       180: Dead
     stateAlertDict:
       Alive: HumanHealth
-      SoftCritical: HumanCrit
-      HardCritical: HumanCrit
+      Critical: HumanCrit
       Dead: HumanDead
   - type: TemperatureSpeed
     thresholds:

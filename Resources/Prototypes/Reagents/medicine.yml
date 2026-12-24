@@ -375,9 +375,9 @@
         amount: -5
       - !type:HealthChange
         conditions:
-          # they gotta be in soft or hard crit first
+          # they gotta be in crit first
         - !type:MobStateCondition
-          mobstate: SoftCritical
+          mobstate: Critical
         - !type:ReagentCondition
           reagent: Epinephrine
           max: 20
@@ -387,32 +387,9 @@
             Poison: -0.5
       - !type:EvenHealthChange
         conditions:
-          # they gotta be in soft or hard crit first
+          # they gotta be in crit first
         - !type:MobStateCondition
-          mobstate: SoftCritical
-        - !type:ReagentCondition
-          reagent: Epinephrine
-          max: 20
-        damage:
-          Brute: -0.5
-          Burn: -0.5
-      - !type:HealthChange
-        conditions:
-          # they gotta be in soft or hard crit first
-        - !type:MobStateCondition
-          mobstate: HardCritical
-        - !type:ReagentCondition
-          reagent: Epinephrine
-          max: 20
-        damage:
-          types:
-            Asphyxiation: -3
-            Poison: -0.5
-      - !type:EvenHealthChange
-        conditions:
-          # they gotta be in soft or hard crit first
-        - !type:MobStateCondition
-          mobstate: HardCritical
+          mobstate: Critical
         - !type:ReagentCondition
           reagent: Epinephrine
           max: 20
@@ -529,17 +506,9 @@
       effects:
       - !type:HealthChange
         conditions:
-          # they gotta be in soft or hard crit first
+          # they gotta be in crit first
         - !type:MobStateCondition
-          mobstate: SoftCritical
-        damage:
-          types:
-            Asphyxiation: -2
-      - !type:HealthChange
-        conditions:
-          # they gotta be in soft or hard crit first
-        - !type:MobStateCondition
-          mobstate: HardCritical
+          mobstate: Critical
         damage:
           types:
             Asphyxiation: -2

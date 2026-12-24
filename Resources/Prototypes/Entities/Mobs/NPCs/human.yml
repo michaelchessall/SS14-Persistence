@@ -94,8 +94,7 @@
     currentState: Dead
     allowedStates:
     - Alive
-    - SoftCritical
-    - HardCritical
+    - Critical
     - Dead
 
 - type: entity
@@ -126,7 +125,7 @@
     damage:
       types:
         Slash: 99
-        Blunt: 45
+
   - type: Loadout
     prototypes:
         - ZombieCivilian
@@ -155,8 +154,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      250: SoftCritical
-      400: HardCritical
+      250: Critical
       500: Dead
 
 #Persistence 14
