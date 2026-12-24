@@ -1,0 +1,263 @@
+# Generated beverage brewer recipes: SoftDrinks
+
+- type: beverageRecipe
+  id: RecipeArnoldPalmer
+  group: SoftDrinks
+  result: ArnoldPalmer
+  amount: 2
+  time: 5
+  reagents:
+    IcedTea: 1
+    Lemonade: 1
+
+- type: beverageRecipe
+  id: RecipeCherryLimeade
+  group: SoftDrinks
+  result: CherryLimeade
+  amount: 6
+  time: 5
+  reagents:
+    Grenadine: 1
+    Sugar: 1
+    JuiceLime: 2
+    Water: 2
+
+- type: beverageRecipe
+  id: RecipeCola
+  group: SoftDrinks
+  result: Cola
+  amount: 4
+  time: 5
+  reagents:
+    Ipecac: 1
+    Oxygen: 1
+    Water: 1
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeDrGibb
+  group: SoftDrinks
+  result: DrGibb
+  amount: 10
+  time: 8
+  solids:
+    FoodOrange: 1
+    FoodCherry: 1
+    FoodGrape: 1
+  reagents:
+    SodaWater: 8
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeEnergyDrink
+  group: SoftDrinks
+  result: EnergyDrink
+  amount: 10
+  time: 5
+  reagents:
+    SodaWater: 6
+    Coffee: 4
+    Sugar: 2
+    Vitamin: 1
+
+- type: beverageRecipe
+  id: RecipeGrapeSoda
+  group: SoftDrinks
+  result: GrapeSoda
+  amount: 10
+  time: 5
+  reagents:
+    SodaWater: 6
+    JuiceGrape: 4
+    Sugar: 2
+
+- type: beverageRecipe
+  id: RecipeLemonLime
+  group: SoftDrinks
+  result: LemonLime
+  amount: 3
+  time: 5
+  reagents:
+    JuiceLemon: 1
+    JuiceLime: 1
+    SodaWater: 1
+
+- type: beverageRecipe
+  id: RecipeLemonLimeCranberry
+  group: SoftDrinks
+  result: LemonLimeCranberry
+  amount: 10
+  time: 8
+  solids:
+    FoodCranberry: 2
+  reagents:
+    JuiceLemon: 3
+    JuiceLime: 3
+    SodaWater: 4
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeLemonade
+  group: SoftDrinks
+  result: Lemonade
+  amount: 3
+  time: 5
+  reagents:
+    JuiceLemon: 1
+    Sugar: 1
+    Water: 1
+
+- type: beverageRecipe
+  id: RecipeOrangeLimeSoda
+  group: SoftDrinks
+  result: OrangeLimeSoda
+  amount: 3
+  time: 5
+  reagents:
+    JuiceLime: 1
+    JuiceOrange: 1
+    SodaWater: 1
+
+- type: beverageRecipe
+  id: RecipePwrGame
+  group: SoftDrinks
+  result: PwrGame
+  amount: 10
+  time: 5
+  reagents:
+    SodaWater: 8
+    Coffee: 1
+    JuiceGrape: 1
+    Sugar: 2
+
+- type: beverageRecipe
+  id: RecipeRootBeer
+  group: SoftDrinks
+  result: RootBeer
+  amount: 10
+  time: 8
+  solids:
+    FoodSarsaparillaRoot: 1
+  reagents:
+    SodaWater: 8
+    Sugar: 2
+
+- type: beverageRecipe
+  id: RecipeRootBeerFloat
+  group: SoftDrinks
+  result: RootBeerFloat
+  amount: 3
+  time: 5
+  reagents:
+    RootBeer: 2
+    IceCream: 1
+
+- type: beverageRecipe
+  id: RecipeRoyRogers
+  group: SoftDrinks
+  result: RoyRogers
+  amount: 3
+  time: 5
+  reagents:
+    Cola: 2
+    Grenadine: 1
+
+- type: beverageRecipe
+  id: RecipeShamblersJuice
+  group: SoftDrinks
+  result: ShamblersJuice
+  amount: 10
+  time: 5
+  reagents:
+    JuiceBerry: 4
+    JuiceOrange: 3
+    JuiceLime: 2
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeShirleyTemple
+  group: SoftDrinks
+  result: ShirleyTemple
+  amount: 3
+  time: 5
+  reagents:
+    SolDry: 2
+    Grenadine: 1
+
+- type: beverageRecipe
+  id: RecipeSodaWater
+  group: SoftDrinks
+  result: SodaWater
+  amount: 6
+  time: 5
+  reagents:
+    Water: 5
+    CarbonDioxide: 1
+
+- type: beverageRecipe
+  id: RecipeSolDry
+  group: SoftDrinks
+  result: SolDry
+  amount: 10
+  time: 8
+  solids:
+    FoodGinger: 1
+  reagents:
+    SodaWater: 8
+    Sugar: 2
+
+- type: beverageRecipe
+  id: RecipeSpaceMountainWind
+  group: SoftDrinks
+  result: SpaceMountainWind
+  amount: 10
+  time: 6
+  solids:
+    FoodMint: 1
+  reagents:
+    SodaWater: 8
+    Sugar: 1
+    JuiceLime: 1
+
+- type: beverageRecipe
+  id: RecipeSpaceUp
+  group: SoftDrinks
+  result: SpaceUp
+  amount: 10
+  time: 5
+  reagents:
+    SodaWater: 8
+    Sugar: 1
+    JuiceLemon: 2
+
+- type: beverageRecipe
+  id: RecipeStarkist
+  group: SoftDrinks
+  result: Starkist
+  amount: 3
+  time: 5
+  reagents:
+    Cola: 1
+    JuiceOrange: 2
+
+- type: beverageRecipe
+  id: RecipeTonicWater
+  group: SoftDrinks
+  result: TonicWater
+  amount: 10
+  time: 8
+  solids:
+    FoodCinchonaBark: 1
+  reagents:
+    SodaWater: 8
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeTortuga
+  group: SoftDrinks
+  result: Tortuga
+  amount: 2
+  time: 5
+  reagents:
+    IcedTea: 1
+    Sugar: 1

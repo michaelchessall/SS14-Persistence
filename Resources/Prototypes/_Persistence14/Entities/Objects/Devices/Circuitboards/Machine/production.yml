@@ -28,3 +28,16 @@
     stackRequirements:
       Manipulator: 2
       Glass: 1
+
+- type: entity
+  id: GyroscopeFloorMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: subfloor gyroscope machine board
+  components:
+  - type: Sprite
+    state: supply
+  - type: MachineBoard
+    prototype: GyroscopeFloor
+    stackRequirements:
+      Manipulator: 1
+      Glass: 1

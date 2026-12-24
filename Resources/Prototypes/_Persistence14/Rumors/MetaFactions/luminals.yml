@@ -37,6 +37,8 @@
     - Python
     - Jaws
     - Microwave
+    - StealthBox
+    - Chameleon
     - Hypopen
     - HyperzinePen
   rewardsToOffer: 2
@@ -51,8 +53,6 @@
     - VoiceMaskImplanter
     - StorageImplanter
     - ScramImplanter
-    - StealthBox
     - GlovesNorthStar
     - EDagger
-    - Chameleon
   rewardsToOffer: 2

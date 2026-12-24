@@ -60,6 +60,16 @@
   - type: Upgradeable
     upgrades:
       LatheSpeedPrecursor : 0
+# SL Start: Lighting Update
+  - type: LitOnPowered
+  - type: PointLight
+    autoRot: true
+    color: "#2f6b2b"
+    radius: 2
+    energy: 1.5
+    castShadows: false
+# SL End
+
 
 # a lathe that can be sped up with space lube / slowed down with glue
 - type: entity
@@ -138,6 +148,7 @@
     - ToolsStatic
     - PartsStatic
     - AtmosStatic
+    - FlasksStatic
     - CablesStatic
     - PaperworkStatic
     - TowelsStatic
@@ -298,6 +309,9 @@
     - CameraBoards
     - MechBoards
     - ShuttleBoards
+    # Persistence14 Start
+    - PersonalCryoPod
+    # Persistence14 End
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - SecurityBoards

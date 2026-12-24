@@ -1,0 +1,33 @@
+# Circuit-imprinter recipe for the requisitions console board. Locked until the "Requisitions Logistics"
+# technology is researched (see _Persistence14/Research/requisitions.yml). Computer/Service category, so it
+# shows under the imprinter's Service tab, and is pulled in via the ServiceBoards dynamic pack.
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseServiceComputerRecipeCategory ]
+  id: RequisitionsConsoleCircuitboard
+  result: RequisitionsConsoleCircuitboard
+
+# Personal Cryo Pods! Reseached as a T3 industrial research Remote Cryostasis
+- type: latheRecipe
+  parent: [ BaseSilverCircuitboardRecipe ]
+  id: PersonalCryoMachineCircuitboard
+  result: PersonalCryoMachineCircuitboard
+
+# Wallmount thrusters, researched as part of shuttlecraft.
+- type: latheRecipe
+  parent: [ BaseElectronicsRecipe, BaseCircuitryRecipeCategory ]
+  id: ThrusterWallmountCircuitboard
+  result: ThrusterWallmountCircuitboard
+  unlockUses: 8
+
+# Subfloor gyroscopes, researched as part of shuttlecraft.
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseSupplyMachineRecipeCategory ]
+  id: GyroscopeFloorMachineCircuitboard
+  result: GyroscopeFloorMachineCircuitboard
+  unlockUses: 2
+
+# IFF consoles, researched as part of shuttlecraft.
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseCircuitryRecipeCategory ]
+  id: ComputerIFFCircuitboard
+  result: ComputerIFFCircuitboard

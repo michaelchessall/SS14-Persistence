@@ -7,6 +7,8 @@ using Content.Shared.EntityConditions;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;
 using Content.Shared._Persistence14.Localization;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 
 namespace Content.Shared._Persistence14.EntityConditions;
 
@@ -96,9 +98,20 @@ public sealed partial class DamageThreshold : EntityConditionBase<DamageThreshol
 public sealed partial class DamageThresholdEntityConditionSystem : EntityConditionSystem<DamageableComponent, DamageThreshold>
 {
     [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly EntityManager _entityManager = default!;
 
     protected override void Condition(Entity<DamageableComponent> entity, ref EntityConditionEvent<DamageThreshold> args)
     {
+        var entityHpModifier = 1.0;
+        if (_entityManager.TryGetComponent<MobThresholdsComponent>(entity, out var mobThresholds))
+        {
+            var maxThreshhold = mobThresholds.MaxHpThreshold;
+
+            if (maxThreshhold != default(FixedPoint2))
+                entityHpModifier = maxThreshhold.Double() / 100;
+        }
+
+
         // Look, this is a necessary component of this condition. I do not care that offmed is *eventually* coming. I need this *now*.
 #pragma warning disable CS0618 // Type or member is obsolete
         var damage = _damageable.GetAllDamage((entity, entity.Comp));
@@ -106,7 +119,7 @@ public sealed partial class DamageThresholdEntityConditionSystem : EntityConditi
 
         var totalDamage = damage.GetTotal();
 
-        if (totalDamage < args.Condition.TotalMinimumDamage || totalDamage > args.Condition.TotalMaximumDamage)
+        if (totalDamage < args.Condition.TotalMinimumDamage * entityHpModifier || totalDamage > args.Condition.TotalMaximumDamage * entityHpModifier)
         {
             args.Result = false;
             return;
@@ -127,7 +140,7 @@ public sealed partial class DamageThresholdEntityConditionSystem : EntityConditi
                     value += damageValue;
             }
 
-            if (value < state.MinimumDamageThreshold || value > state.MaximumDamageThreshold)
+            if (value < state.MinimumDamageThreshold * entityHpModifier || value > state.MaximumDamageThreshold * entityHpModifier)
             {
                 args.Result = false;
                 return;

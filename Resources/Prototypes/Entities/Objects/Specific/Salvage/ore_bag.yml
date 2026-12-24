@@ -8,7 +8,9 @@
     sprite: Objects/Specific/Mining/ore_bag.rsi
     layers:
     - state: icon
+    - state: icon-on
       map: ["enum.ToggleableVisuals.Layer"] # Persistence: Add magnet toggle to ore bag
+      visible: false
   - type: Clothing
     sprite: Objects/Specific/Mining/ore_bag.rsi
     quickEquip: false
@@ -33,14 +35,15 @@
       - OreProcessor
   - type: MagnetPickup
     slotFlags: null
+    active: false
 # Start Persistence: add magnet toggle to ore bag
   - type: Appearance
   - type: GenericVisualizer
     visuals:
       enum.MagnetPickupVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          True: { state: icon-on }
-          False: { state: icon }
+          True: { visible: true }
+          False: { visible: false }
 # End Persistence
 
 - type: entity

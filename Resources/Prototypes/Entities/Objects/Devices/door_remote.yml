@@ -10,6 +10,8 @@
   - type: Item
     storedRotation: -90
   - type: Access
+  - type: Paintable
+    group: DoorRemotes
   - type: DoorRemote
     includeUserAccess: true
     options:

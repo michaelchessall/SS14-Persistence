@@ -105,7 +105,7 @@ public sealed class TeleporterRowControl : PanelContainer
             buttonLoc = "teleporter-console-user-interface-no-power";
         else if (!teleporter.CanConnect)
             buttonLoc = "teleporter-console-user-interface-connection-oor";
-        else if (linked)
+        else if (linked) // Persistence
             buttonLoc = "teleporter-console-user-interface-cut-connection";
 
         LinkButton = new TeleporterButton
@@ -115,7 +115,9 @@ public sealed class TeleporterRowControl : PanelContainer
             Coordinates = coordinates,
             HorizontalAlignment = HAlignment.Right,
             SetWidth = 200f,
-            Disabled = !teleporter.Powered || !teleporter.CanConnect,
+
+            // Existing links can always be manually removed.
+            Disabled = !linked && (!teleporter.Powered || !teleporter.CanConnect), // Persistence: Add !linked &&
         };
         rightBox.AddChild(LinkButton);
     }

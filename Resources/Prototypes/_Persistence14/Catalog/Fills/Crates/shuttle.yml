@@ -2,7 +2,7 @@
   parent: CrateEngineering
   id: CrateEngineeringShuttleStarterKit
   name: shuttle starter kit crate
-  description: contains 4 thrusters, a gyroscope, a generator, and a shuttle console board!
+  description: contains 4 thrusters, a gyroscope, a generator, a shuttle console , and an IFF console!
   components:
   - type: StorageFill
     contents:
@@ -12,4 +12,5 @@
       - id: ThrusterFlatpack
       - id: GyroscopeFlatpack
       - id: PortableGeneratorJrPacmanFlatpack
-      - id: ShuttleConsoleCircuitboard
+      - id: ShuttleComputerFlatpack
+      - id: IFFComputerFlatpack

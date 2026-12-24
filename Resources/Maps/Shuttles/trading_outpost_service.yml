@@ -1,10 +1,17 @@
 meta:
   format: 7
   category: Grid
+<<<<<<< HEAD
   engineVersion: 290.0.0
   forkId: ""
   forkVersion: ""
   time: 11/21/2026 19:49:12
+=======
+  engineVersion: 295.0.1
+  forkId: ""
+  forkVersion: ""
+  time: 12/01/2026 16:19:25
+>>>>>>> origin/staging-stable
   entityCount: 1421
 maps: []
 grids:
@@ -318,6 +325,7 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-13C8-42FC
     - type: DeviceList
       devices:
@@ -325,6 +333,15 @@ entities:
       - 904
       - 901
       - 906
+=======
+      address: AIR-5778-04B3
+    - type: DeviceList
+      devices:
+      - 902
+      - 898
+      - 895
+      - 900
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 555904827
   - uid: 3
@@ -335,11 +352,19 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-1369-619F
     - type: DeviceList
       devices:
       - 900
       - 907
+=======
+      address: AIR-505F-FC2C
+    - type: DeviceList
+      devices:
+      - 894
+      - 901
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 679323498
   - uid: 4
@@ -351,6 +376,7 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-19E0-43FF
     - type: DeviceList
       devices:
@@ -358,6 +384,15 @@ entities:
       - 902
       - 915
       - 903
+=======
+      address: AIR-665C-9E0C
+    - type: DeviceList
+      devices:
+      - 903
+      - 896
+      - 909
+      - 897
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 1890906078
   - uid: 5
@@ -369,6 +404,7 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-5B4C-D7E5
     - type: DeviceList
       devices:
@@ -378,6 +414,17 @@ entities:
       - 898
       - 913
       - 897
+=======
+      address: AIR-515B-93E8
+    - type: DeviceList
+      devices:
+      - 906
+      - 890
+      - 905
+      - 892
+      - 907
+      - 891
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 1654433563
   - uid: 6
@@ -389,6 +436,7 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-242B-22E2
     - type: DeviceList
       devices:
@@ -396,6 +444,15 @@ entities:
       - 914
       - 905
       - 910
+=======
+      address: AIR-3628-9F50
+    - type: DeviceList
+      devices:
+      - 893
+      - 908
+      - 899
+      - 904
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 1514561314
   - uid: 7
@@ -409,7 +466,11 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-0040-AE75
+=======
+      address: AIR-422B-96B1
+>>>>>>> origin/staging-stable
     - type: DeviceList
       devices:
       - 26
@@ -430,7 +491,11 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: AIR-45AB-FE6D
+=======
+      address: AIR-6F14-1AE0
+>>>>>>> origin/staging-stable
     - type: DeviceList
       devices:
       - 25
@@ -451,7 +516,11 @@ entities:
       wireSeed: 1873333240
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 3CBF-1E4C
+=======
+      address: 6430-24F1
+>>>>>>> origin/staging-stable
 - proto: AirlockEngineering
   entities:
   - uid: 10
@@ -463,7 +532,11 @@ entities:
       wireSeed: 1097427526
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 7554-1617
+=======
+      address: 7004-7317
+>>>>>>> origin/staging-stable
   - uid: 11
     components:
     - type: Transform
@@ -473,7 +546,11 @@ entities:
       wireSeed: 1655803018
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 15F6-C6C0
+=======
+      address: 3404-0EA2
+>>>>>>> origin/staging-stable
 - proto: AirlockExternalGlass
   entities:
   - uid: 12
@@ -485,7 +562,11 @@ entities:
       wireSeed: 1649071689
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 28EE-FCA5
+=======
+      address: 3230-EC48
+>>>>>>> origin/staging-stable
   - uid: 13
     components:
     - type: Transform
@@ -495,7 +576,11 @@ entities:
       wireSeed: 795557503
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 7C1E-9907
+=======
+      address: 11F6-704A
+>>>>>>> origin/staging-stable
   - uid: 14
     components:
     - type: Transform
@@ -506,7 +591,11 @@ entities:
       wireSeed: 1830434088
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 65B7-3CF9
+=======
+      address: 45FE-A175
+>>>>>>> origin/staging-stable
   - uid: 15
     components:
     - type: Transform
@@ -517,7 +606,11 @@ entities:
       wireSeed: 38891102
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 6757-33FA
+=======
+      address: 08F6-E100
+>>>>>>> origin/staging-stable
 - proto: AirlockFancyGlass
   entities:
   - uid: 16
@@ -529,7 +622,11 @@ entities:
       wireSeed: 1836817690
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 27AE-D189
+=======
+      address: 1087-F920
+>>>>>>> origin/staging-stable
   - uid: 17
     components:
     - type: Transform
@@ -539,7 +636,11 @@ entities:
       wireSeed: 2036237374
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 74C3-E4FA
+=======
+      address: 4256-E509
+>>>>>>> origin/staging-stable
   - uid: 18
     components:
     - type: Transform
@@ -549,7 +650,11 @@ entities:
       wireSeed: 1553874591
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 0036-643D
+=======
+      address: 5BDF-6FE7
+>>>>>>> origin/staging-stable
 - proto: AirlockGlass
   entities:
   - uid: 19
@@ -562,7 +667,11 @@ entities:
       wireSeed: 2101474297
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 7011-BC80
+=======
+      address: 1751-D8A8
+>>>>>>> origin/staging-stable
   - uid: 20
     components:
     - type: Transform
@@ -572,7 +681,11 @@ entities:
       wireSeed: 690364551
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 11C6-91FC
+=======
+      address: 205A-0A84
+>>>>>>> origin/staging-stable
   - uid: 21
     components:
     - type: Transform
@@ -582,7 +695,11 @@ entities:
       wireSeed: 805084948
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 613D-CA4F
+=======
+      address: 035C-35CB
+>>>>>>> origin/staging-stable
 - proto: AirlockHydroponics
   entities:
   - uid: 22
@@ -595,7 +712,11 @@ entities:
       wireSeed: 1070221295
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 3AC6-85FE
+=======
+      address: 1248-F29A
+>>>>>>> origin/staging-stable
 - proto: AirlockShuttle
   entities:
   - uid: 23
@@ -608,7 +729,11 @@ entities:
       wireSeed: 1271828213
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 30D7-776B
+=======
+      address: 4C67-12E3
+>>>>>>> origin/staging-stable
   - uid: 24
     components:
     - type: Transform
@@ -619,7 +744,11 @@ entities:
       wireSeed: 35297870
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 75AC-933E
+=======
+      address: 744A-5EE6
+>>>>>>> origin/staging-stable
 - proto: AirSensor
   entities:
   - uid: 25
@@ -633,7 +762,11 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 8
+<<<<<<< HEAD
       address: SNS-3340-9412
+=======
+      address: SNS-0066-F966
+>>>>>>> origin/staging-stable
   - uid: 26
     components:
     - type: Transform
@@ -645,7 +778,11 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 7
+<<<<<<< HEAD
       address: SNS-5965-6EEA
+=======
+      address: SNS-4382-F891
+>>>>>>> origin/staging-stable
 - proto: APCMediumCapacity
   entities:
   - uid: 27
@@ -1255,7 +1392,11 @@ entities:
       pos: 13.5,23.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 3331-60C7
+=======
+      address: 6D43-7042
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: 2700daaa-75c1-491b-a6c9-c27816b5f05f
   - uid: 139
@@ -1266,7 +1407,11 @@ entities:
       pos: 17.5,23.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 3CE4-8656
+=======
+      address: 5C78-4CAC
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: fe3f3bc0-8f79-4e87-ada5-414757816da4
 - proto: BookIanAntarctica
@@ -1332,362 +1477,650 @@ entities:
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 1.5,4.5
+=======
+      pos: 14.5,12.5
+>>>>>>> origin/staging-stable
   - uid: 149
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 0.5,4.5
+=======
+      pos: 1.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 150
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -0.5,4.5
+=======
+      pos: 0.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 151
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 2.5,4.5
+=======
+      pos: -0.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 152
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -0.5,3.5
+=======
+      pos: 2.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 153
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -0.5,2.5
+=======
+      pos: -0.5,3.5
+>>>>>>> origin/staging-stable
   - uid: 154
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -0.5,1.5
+=======
+      pos: -0.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 155
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -0.5,5.5
+=======
+      pos: -0.5,1.5
+>>>>>>> origin/staging-stable
   - uid: 156
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,4.5
+=======
+      pos: -0.5,5.5
+>>>>>>> origin/staging-stable
   - uid: 157
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,5.5
+=======
+      pos: -2.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 158
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,6.5
+=======
+      pos: -2.5,5.5
+>>>>>>> origin/staging-stable
   - uid: 159
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,7.5
+=======
+      pos: -2.5,6.5
+>>>>>>> origin/staging-stable
   - uid: 160
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,8.5
+=======
+      pos: -2.5,7.5
+>>>>>>> origin/staging-stable
   - uid: 161
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,9.5
+=======
+      pos: -2.5,8.5
+>>>>>>> origin/staging-stable
   - uid: 162
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -2.5,10.5
+=======
+      pos: -2.5,9.5
+>>>>>>> origin/staging-stable
   - uid: 163
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -3.5,10.5
+=======
+      pos: -2.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 164
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -4.5,10.5
+=======
+      pos: -3.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 165
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -5.5,10.5
+=======
+      pos: -4.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 166
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -6.5,10.5
+=======
+      pos: -5.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 167
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -7.5,10.5
+=======
+      pos: -6.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 168
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -8.5,10.5
+=======
+      pos: -7.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 169
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: -9.5,10.5
+=======
+      pos: -8.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 170
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 2.5,2.5
+=======
+      pos: -9.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 171
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 3.5,2.5
+=======
+      pos: 2.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 172
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 4.5,2.5
+=======
+      pos: 3.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 173
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 5.5,2.5
+=======
+      pos: 4.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 174
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 6.5,2.5
+=======
+      pos: 5.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 175
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,2.5
+=======
+      pos: 6.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 176
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 8.5,2.5
+=======
+      pos: 7.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 177
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 9.5,2.5
+=======
+      pos: 8.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 178
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 10.5,2.5
+=======
+      pos: 9.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 179
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 11.5,2.5
+=======
+      pos: 10.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 180
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,3.5
+=======
+      pos: 11.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 181
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,4.5
+=======
+      pos: 7.5,3.5
+>>>>>>> origin/staging-stable
   - uid: 182
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,5.5
+=======
+      pos: 7.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 183
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,6.5
+=======
+      pos: 7.5,5.5
+>>>>>>> origin/staging-stable
   - uid: 184
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,7.5
+=======
+      pos: 7.5,6.5
+>>>>>>> origin/staging-stable
   - uid: 185
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,8.5
+=======
+      pos: 7.5,7.5
+>>>>>>> origin/staging-stable
   - uid: 186
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,9.5
+=======
+      pos: 7.5,8.5
+>>>>>>> origin/staging-stable
   - uid: 187
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,10.5
+=======
+      pos: 7.5,9.5
+>>>>>>> origin/staging-stable
   - uid: 188
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,11.5
+=======
+      pos: 7.5,10.5
+>>>>>>> origin/staging-stable
   - uid: 189
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,12.5
+=======
+      pos: 7.5,11.5
+>>>>>>> origin/staging-stable
   - uid: 190
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,13.5
+=======
+      pos: 7.5,12.5
+>>>>>>> origin/staging-stable
   - uid: 191
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,14.5
+=======
+      pos: 7.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 192
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,15.5
+=======
+      pos: 7.5,14.5
+>>>>>>> origin/staging-stable
   - uid: 193
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,16.5
+=======
+      pos: 7.5,15.5
+>>>>>>> origin/staging-stable
   - uid: 194
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,17.5
+=======
+      pos: 7.5,16.5
+>>>>>>> origin/staging-stable
   - uid: 195
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,18.5
+=======
+      pos: 7.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 196
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,19.5
+=======
+      pos: 7.5,18.5
+>>>>>>> origin/staging-stable
   - uid: 197
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 8.5,8.5
+=======
+      pos: 7.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 198
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 9.5,8.5
+=======
+      pos: 8.5,8.5
+>>>>>>> origin/staging-stable
   - uid: 199
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 6.5,8.5
+=======
+      pos: 9.5,8.5
+>>>>>>> origin/staging-stable
   - uid: 200
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 9.5,13.5
+=======
+      pos: 6.5,8.5
+>>>>>>> origin/staging-stable
   - uid: 201
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 8.5,13.5
+=======
+      pos: 9.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 202
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,13.5
+=======
+      pos: 8.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 203
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 6.5,13.5
+=======
+      pos: 7.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 204
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 6.5,19.5
+=======
+      pos: 6.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 205
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 7.5,19.5
+=======
+      pos: 6.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 206
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 8.5,19.5
+=======
+      pos: 7.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 207
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 9.5,19.5
+=======
+      pos: 8.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 208
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 10.5,19.5
+=======
+      pos: 9.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 209
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 11.5,19.5
+=======
+      pos: 10.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 210
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 12.5,19.5
+=======
+      pos: 11.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 211
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 13.5,19.5
+=======
+      pos: 12.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 212
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,19.5
+=======
+      pos: 13.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 213
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 15.5,19.5
+=======
+      pos: 14.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 214
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,19.5
+=======
+      pos: 15.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 215
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,13.5
+=======
+      pos: 16.5,19.5
+>>>>>>> origin/staging-stable
   - uid: 216
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,14.5
+=======
+      pos: 16.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 217
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,15.5
+=======
+      pos: 16.5,14.5
+>>>>>>> origin/staging-stable
   - uid: 218
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,16.5
+=======
+      pos: 16.5,15.5
+>>>>>>> origin/staging-stable
   - uid: 219
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,17.5
+=======
+      pos: 16.5,16.5
+>>>>>>> origin/staging-stable
   - uid: 220
     components:
     - type: Transform
@@ -1697,77 +2130,137 @@ entities:
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 15.5,17.5
+=======
+      pos: 16.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 222
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,17.5
+=======
+      pos: 15.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 223
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 13.5,17.5
+=======
+      pos: 14.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 224
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 16.5,17.5
+=======
+      pos: 13.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 225
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 17.5,17.5
+=======
+      pos: 16.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 226
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 18.5,17.5
+=======
+      pos: 17.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 227
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,0.5
+=======
+      pos: 18.5,17.5
+>>>>>>> origin/staging-stable
   - uid: 228
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,1.5
+=======
+      pos: 14.5,0.5
+>>>>>>> origin/staging-stable
   - uid: 229
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,2.5
+=======
+      pos: 14.5,1.5
+>>>>>>> origin/staging-stable
   - uid: 230
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,3.5
+=======
+      pos: 14.5,2.5
+>>>>>>> origin/staging-stable
   - uid: 231
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,4.5
+=======
+      pos: 14.5,3.5
+>>>>>>> origin/staging-stable
   - uid: 232
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,5.5
+=======
+      pos: 14.5,4.5
+>>>>>>> origin/staging-stable
   - uid: 233
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,6.5
+=======
+      pos: 14.5,5.5
+>>>>>>> origin/staging-stable
   - uid: 234
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,13.5
+=======
+      pos: 14.5,6.5
+>>>>>>> origin/staging-stable
   - uid: 235
     components:
     - type: Transform
       parent: 1
+<<<<<<< HEAD
       pos: 14.5,12.5
+=======
+      pos: 14.5,13.5
+>>>>>>> origin/staging-stable
   - uid: 236
     components:
     - type: Transform
@@ -4332,7 +4825,11 @@ entities:
       pos: 0.5071945,16.578407
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 2DEF-7EC4
+=======
+      address: 1D43-32C5
+>>>>>>> origin/staging-stable
 - proto: ClothingUniformJumpskirtColorBlue
   entities:
   - uid: 646
@@ -4342,7 +4839,11 @@ entities:
       pos: 0.8665695,16.453407
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 77B6-189F
+=======
+      address: 7BC4-77EB
+>>>>>>> origin/staging-stable
 - proto: ClothingUniformJumpskirtRedTurtleneckDress
   entities:
   - uid: 647
@@ -4352,7 +4853,11 @@ entities:
       pos: 0.7415695,15.437782
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 01DC-0BDA
+=======
+      address: 4F73-016D
+>>>>>>> origin/staging-stable
 - proto: ClothingUniformJumpsuitAncient
   entities:
   - uid: 642
@@ -4366,7 +4871,11 @@ entities:
       user: 640
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 3B2C-C340
+=======
+      address: 34AE-0CF8
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: ClothingUniformJumpsuitClown
@@ -4382,7 +4891,11 @@ entities:
       user: 628
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 75EC-08D9
+=======
+      address: 549C-DA62
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: ClothingUniformJumpsuitColorRed
@@ -4394,7 +4907,11 @@ entities:
       pos: 0.33531952,15.469032
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 799C-2E88
+=======
+      address: 22E4-21C5
+>>>>>>> origin/staging-stable
 - proto: ClothingUniformJumpsuitCurator
   entities:
   - uid: 635
@@ -4408,7 +4925,11 @@ entities:
       user: 633
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 7AAC-584B
+=======
+      address: 79AC-9D68
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: ClothingUniformJumpsuitFlannel
@@ -4424,7 +4945,11 @@ entities:
       user: 637
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 5459-E0EF
+=======
+      address: 1AB4-0F24
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: ClothingUniformJumpsuitHawaiBlue
@@ -4436,7 +4961,11 @@ entities:
       pos: 0.22594452,16.469032
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 550E-75AF
+=======
+      address: 4113-9670
+>>>>>>> origin/staging-stable
 - proto: ClothingUniformJumpsuitLawyerRed
   entities:
   - uid: 650
@@ -4446,7 +4975,11 @@ entities:
       pos: 0.49156952,15.672157
     - type: DeviceNetwork
       transmitFrequency: 1262
+<<<<<<< HEAD
       address: 0E8C-1188
+=======
+      address: 6430-9937
+>>>>>>> origin/staging-stable
 - proto: ComputerCargoBounty
   entities:
   - uid: 651
@@ -4473,7 +5006,11 @@ entities:
       pos: -0.5,9.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 297B-7174
+=======
+      address: 19E0-E253
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 1454306218
 - proto: ComputerInvoicePrinter
@@ -4566,7 +5103,11 @@ entities:
       receiveFrequency: 1280
       configurators:
       - invalid
+<<<<<<< HEAD
       address: 5E5A-85A0
+=======
+      address: 016B-654E
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: deb77bea-7df1-4109-86f9-7f87471d079e
   - uid: 662
@@ -4578,7 +5119,11 @@ entities:
       receiveFrequency: 1280
       configurators:
       - invalid
+<<<<<<< HEAD
       address: 5611-60C7
+=======
+      address: 281D-85E0
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: 9cf7a49f-ac0e-476c-9b06-10e9e00d09b4
   - uid: 663
@@ -4590,7 +5135,11 @@ entities:
       receiveFrequency: 1280
       configurators:
       - invalid
+<<<<<<< HEAD
       address: 18F6-7AE4
+=======
+      address: 56A5-1584
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: 024968d7-d202-43c2-9523-a894af6b9b2c
   - uid: 664
@@ -4601,7 +5150,11 @@ entities:
       pos: 17.5,21.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 7EDD-2093
+=======
+      address: 2E9A-171B
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: b8c9ca6d-62f9-46aa-81fa-8400a61b2777
   - uid: 665
@@ -4612,7 +5165,11 @@ entities:
       pos: 17.5,22.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 0FAF-FB8F
+=======
+      address: 5C3B-BA96
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: 296a2164-c223-420d-88d0-07d8f93e65a7
   - uid: 666
@@ -4623,7 +5180,11 @@ entities:
       pos: 17.5,23.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 59A6-81DF
+=======
+      address: 6747-176A
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: cf03e249-7bfe-48c0-bc36-23a6727f0acf
   - uid: 667
@@ -4635,7 +5196,11 @@ entities:
       receiveFrequency: 1280
       configurators:
       - invalid
+<<<<<<< HEAD
       address: 1AA4-84D8
+=======
+      address: 24F9-8BE4
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: dcb55842-3aa3-4ada-8b5f-7c20934c077e
   - uid: 668
@@ -4646,7 +5211,11 @@ entities:
       pos: 17.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 0566-E23D
+=======
+      address: 3E72-74D3
+>>>>>>> origin/staging-stable
     - type: PersistentIdentifier
       id: f5bf1be2-79a5-4a70-b50a-d6bcf6c4cb40
 - proto: CrateHydroponicsSeeds
@@ -4692,6 +5261,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 12.280514,3.9156742
+<<<<<<< HEAD
   - uid: 675
     components:
     - type: Transform
@@ -4703,11 +5273,26 @@ entities:
     components:
     - type: Transform
       parent: 676
+=======
+- proto: FoodBowlBig
+  entities:
+  - uid: 676
+    components:
+    - type: Transform
+      parent: 675
+    - type: Physics
+      canCollide: False
+  - uid: 677
+    components:
+    - type: Transform
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
   - uid: 678
     components:
     - type: Transform
+<<<<<<< HEAD
       parent: 676
     - type: Physics
       canCollide: False
@@ -4748,12 +5333,35 @@ entities:
 - proto: FoodCakeApple
   entities:
   - uid: 695
+=======
+      parent: 675
+    - type: Physics
+      canCollide: False
+- proto: FoodBurgerBacon
+  entities:
+  - uid: 1414
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.747164,2.4890356
+- proto: FoodBurgerMcguffin
+  entities:
+  - uid: 1413
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.356539,3.0046606
+- proto: FoodCakeApple
+  entities:
+  - uid: 690
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.512355,4.4163218
 - proto: FoodJellyAmanita
   entities:
+<<<<<<< HEAD
   - uid: 696
     components:
     - type: Transform
@@ -4762,19 +5370,34 @@ entities:
 - proto: FoodMealRibs
   entities:
   - uid: 697
+=======
+  - uid: 1412
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.538039,2.7859106
+- proto: FoodMealRibs
+  entities:
+  - uid: 691
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.606105,3.6819468
 - proto: FoodPizzaPineapple
   entities:
+<<<<<<< HEAD
   - uid: 698
+=======
+  - uid: 692
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 5.473337,5.7288218
 - proto: FoodPlate
   entities:
+<<<<<<< HEAD
   - uid: 680
     components:
     - type: Transform
@@ -4785,25 +5408,55 @@ entities:
     components:
     - type: Transform
       parent: 676
+=======
+  - uid: 679
+    components:
+    - type: Transform
+      parent: 675
+    - type: Physics
+      canCollide: False
+  - uid: 680
+    components:
+    - type: Transform
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: FoodPlateMuffinTin
   entities:
+<<<<<<< HEAD
   - uid: 682
     components:
     - type: Transform
       parent: 676
+=======
+  - uid: 681
+    components:
+    - type: Transform
+      parent: 675
+    - type: Physics
+      canCollide: False
+  - uid: 682
+    components:
+    - type: Transform
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
   - uid: 683
     components:
     - type: Transform
+<<<<<<< HEAD
       parent: 676
+=======
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
   - uid: 684
     components:
     - type: Transform
+<<<<<<< HEAD
       parent: 676
     - type: Physics
       canCollide: False
@@ -4811,10 +5464,14 @@ entities:
     components:
     - type: Transform
       parent: 676
+=======
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: FoodPlateSmall
   entities:
+<<<<<<< HEAD
   - uid: 686
     components:
     - type: Transform
@@ -4825,19 +5482,45 @@ entities:
     components:
     - type: Transform
       parent: 676
+=======
+  - uid: 685
+    components:
+    - type: Transform
+      parent: 675
+    - type: Physics
+      canCollide: False
+  - uid: 686
+    components:
+    - type: Transform
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
 - proto: FoodPlateTin
   entities:
+<<<<<<< HEAD
   - uid: 688
     components:
     - type: Transform
       parent: 676
+=======
+  - uid: 687
+    components:
+    - type: Transform
+      parent: 675
+    - type: Physics
+      canCollide: False
+  - uid: 688
+    components:
+    - type: Transform
+      parent: 675
+>>>>>>> origin/staging-stable
     - type: Physics
       canCollide: False
   - uid: 689
     components:
     - type: Transform
+<<<<<<< HEAD
       parent: 676
     - type: Physics
       canCollide: False
@@ -4848,13 +5531,23 @@ entities:
     - type: Physics
       canCollide: False
   - uid: 699
+=======
+      parent: 675
+    - type: Physics
+      canCollide: False
+  - uid: 693
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.280514,4.368799
 - proto: GasMixerFlipped
   entities:
+<<<<<<< HEAD
   - uid: 700
+=======
+  - uid: 694
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4862,13 +5555,22 @@ entities:
     - type: GasMixer
       inletTwoConcentration: 0.78
       inletOneConcentration: 0.22
+<<<<<<< HEAD
+=======
+      enabled: True
+      desiredEnabled: True
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
 - proto: GasOutletInjector
   entities:
+<<<<<<< HEAD
   - uid: 701
+=======
+  - uid: 695
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4877,7 +5579,11 @@ entities:
       color: '#5E7CFFFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 702
+=======
+  - uid: 696
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4889,7 +5595,11 @@ entities:
       pipeLayer: Tertiary
 - proto: GasPassiveVent
   entities:
+<<<<<<< HEAD
   - uid: 703
+=======
+  - uid: 697
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4899,7 +5609,11 @@ entities:
       color: '#5E7CFFFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 704
+=======
+  - uid: 698
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4909,7 +5623,11 @@ entities:
       color: '#FF1A1AFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 705
+=======
+  - uid: 699
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4921,7 +5639,11 @@ entities:
       pipeLayer: Tertiary
 - proto: GasPipeBendAlt1
   entities:
+<<<<<<< HEAD
   - uid: 706
+=======
+  - uid: 700
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4929,14 +5651,22 @@ entities:
       pos: -3.5,2.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 707
+=======
+  - uid: 701
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 1.5,2.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 708
+=======
+  - uid: 702
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4944,7 +5674,11 @@ entities:
       pos: -0.5,1.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 709
+=======
+  - uid: 703
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4952,7 +5686,11 @@ entities:
       pos: -0.5,4.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 710
+=======
+  - uid: 704
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4960,7 +5698,11 @@ entities:
       pos: 1.5,3.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 711
+=======
+  - uid: 705
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4968,7 +5710,11 @@ entities:
       pos: -4.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 712
+=======
+  - uid: 706
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4976,7 +5722,11 @@ entities:
       pos: 8.5,3.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 713
+=======
+  - uid: 707
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4984,14 +5734,22 @@ entities:
       pos: 8.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 714
+=======
+  - uid: 708
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 715
+=======
+  - uid: 709
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -4999,7 +5757,11 @@ entities:
       pos: 15.5,15.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 716
+=======
+  - uid: 710
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5007,7 +5769,11 @@ entities:
       pos: 1.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 717
+=======
+  - uid: 711
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5017,7 +5783,11 @@ entities:
       color: '#0055CCFF'
 - proto: GasPipeBendAlt2
   entities:
+<<<<<<< HEAD
   - uid: 718
+=======
+  - uid: 712
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5025,14 +5795,22 @@ entities:
       pos: -3.5,2.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 719
+=======
+  - uid: 713
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,2.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 720
+=======
+  - uid: 714
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5040,7 +5818,11 @@ entities:
       pos: 14.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 721
+=======
+  - uid: 715
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5048,7 +5830,11 @@ entities:
       pos: 8.5,3.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 722
+=======
+  - uid: 716
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5056,14 +5842,22 @@ entities:
       pos: 8.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 723
+=======
+  - uid: 717
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 724
+=======
+  - uid: 718
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5071,7 +5865,11 @@ entities:
       pos: 15.5,15.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 725
+=======
+  - uid: 719
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5079,7 +5877,11 @@ entities:
       pos: 1.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 726
+=======
+  - uid: 720
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5087,7 +5889,11 @@ entities:
       pos: 2.5,9.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 727
+=======
+  - uid: 721
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5097,7 +5903,11 @@ entities:
       color: '#990000FF'
 - proto: GasPipeFourwayAlt1
   entities:
+<<<<<<< HEAD
   - uid: 728
+=======
+  - uid: 722
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5106,7 +5916,11 @@ entities:
       color: '#0055CCFF'
 - proto: GasPipeFourwayAlt2
   entities:
+<<<<<<< HEAD
   - uid: 729
+=======
+  - uid: 723
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5115,7 +5929,11 @@ entities:
       color: '#990000FF'
 - proto: GasPipeSensorAlt1
   entities:
+<<<<<<< HEAD
   - uid: 730
+=======
+  - uid: 724
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5123,12 +5941,20 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: SNS-21B5-EE53
+=======
+      address: SNS-09E9-9D6C
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
 - proto: GasPipeSensorAlt2
   entities:
+<<<<<<< HEAD
   - uid: 731
+=======
+  - uid: 725
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5137,12 +5963,20 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: SNS-201D-4F68
+=======
+      address: SNS-625A-9D0B
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
 - proto: GasPipeStraightAlt1
   entities:
+<<<<<<< HEAD
   - uid: 732
+=======
+  - uid: 726
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5150,7 +5984,11 @@ entities:
       pos: -2.5,2.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 733
+=======
+  - uid: 727
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5158,7 +5996,11 @@ entities:
       pos: -1.5,2.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 734
+=======
+  - uid: 728
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5166,7 +6008,11 @@ entities:
       pos: -0.5,2.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 735
+=======
+  - uid: 729
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5174,7 +6020,11 @@ entities:
       pos: 0.5,2.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 736
+=======
+  - uid: 730
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5182,7 +6032,11 @@ entities:
       pos: -1.5,1.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 737
+=======
+  - uid: 731
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5190,7 +6044,11 @@ entities:
       pos: -1.5,3.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 738
+=======
+  - uid: 732
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5198,7 +6056,11 @@ entities:
       pos: 0.5,3.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 739
+=======
+  - uid: 733
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5206,21 +6068,33 @@ entities:
       pos: -0.5,3.5
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 740
+=======
+  - uid: 734
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,2.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 741
+=======
+  - uid: 735
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,3.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 742
+=======
+  - uid: 736
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5228,7 +6102,11 @@ entities:
       pos: 0.5,4.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 743
+=======
+  - uid: 737
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5236,7 +6114,11 @@ entities:
       pos: -0.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 744
+=======
+  - uid: 738
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5244,7 +6126,11 @@ entities:
       pos: -1.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 745
+=======
+  - uid: 739
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5252,7 +6138,11 @@ entities:
       pos: -2.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 746
+=======
+  - uid: 740
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5260,7 +6150,11 @@ entities:
       pos: -3.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 747
+=======
+  - uid: 741
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5268,7 +6162,11 @@ entities:
       pos: -4.5,7.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 748
+=======
+  - uid: 742
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5276,7 +6174,11 @@ entities:
       pos: -4.5,9.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 749
+=======
+  - uid: 743
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5284,7 +6186,11 @@ entities:
       pos: -4.5,8.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 750
+=======
+  - uid: 744
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5292,7 +6198,11 @@ entities:
       pos: 6.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 751
+=======
+  - uid: 745
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5300,7 +6210,11 @@ entities:
       pos: 7.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 752
+=======
+  - uid: 746
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5308,7 +6222,11 @@ entities:
       pos: 2.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 753
+=======
+  - uid: 747
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5316,7 +6234,11 @@ entities:
       pos: 3.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 754
+=======
+  - uid: 748
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5324,7 +6246,11 @@ entities:
       pos: 4.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 755
+=======
+  - uid: 749
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5332,7 +6258,11 @@ entities:
       pos: 5.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 756
+=======
+  - uid: 750
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5340,7 +6270,11 @@ entities:
       pos: 9.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 757
+=======
+  - uid: 751
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5348,7 +6282,11 @@ entities:
       pos: 10.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 758
+=======
+  - uid: 752
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5356,7 +6294,11 @@ entities:
       pos: 11.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 759
+=======
+  - uid: 753
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5364,7 +6306,11 @@ entities:
       pos: 12.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 760
+=======
+  - uid: 754
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5372,7 +6318,11 @@ entities:
       pos: 13.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 761
+=======
+  - uid: 755
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5380,7 +6330,11 @@ entities:
       pos: 14.5,5.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 762
+=======
+  - uid: 756
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5388,7 +6342,11 @@ entities:
       pos: 14.5,4.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 763
+=======
+  - uid: 757
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5396,7 +6354,11 @@ entities:
       pos: 14.5,3.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 764
+=======
+  - uid: 758
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5404,7 +6366,11 @@ entities:
       pos: 14.5,7.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 765
+=======
+  - uid: 759
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5412,7 +6378,11 @@ entities:
       pos: 14.5,8.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 766
+=======
+  - uid: 760
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5420,21 +6390,33 @@ entities:
       pos: 14.5,9.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 767
+=======
+  - uid: 761
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,5.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 768
+=======
+  - uid: 762
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,4.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 769
+=======
+  - uid: 763
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5442,63 +6424,99 @@ entities:
       pos: 9.5,3.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 770
+=======
+  - uid: 764
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,7.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 771
+=======
+  - uid: 765
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,8.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 772
+=======
+  - uid: 766
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,9.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 773
+=======
+  - uid: 767
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,10.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 774
+=======
+  - uid: 768
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,11.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 775
+=======
+  - uid: 769
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,13.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 776
+=======
+  - uid: 770
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,14.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 777
+=======
+  - uid: 771
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,15.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 778
+=======
+  - uid: 772
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5506,7 +6524,11 @@ entities:
       pos: 8.5,17.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 779
+=======
+  - uid: 773
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5514,7 +6536,11 @@ entities:
       pos: 8.5,18.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 780
+=======
+  - uid: 774
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5522,7 +6548,11 @@ entities:
       pos: 9.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 781
+=======
+  - uid: 775
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5530,7 +6560,11 @@ entities:
       pos: 10.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 782
+=======
+  - uid: 776
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5538,7 +6572,11 @@ entities:
       pos: 11.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 783
+=======
+  - uid: 777
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5546,7 +6584,11 @@ entities:
       pos: 12.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 784
+=======
+  - uid: 778
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5554,7 +6596,11 @@ entities:
       pos: 7.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 785
+=======
+  - uid: 779
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5562,7 +6608,11 @@ entities:
       pos: 6.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 786
+=======
+  - uid: 780
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5570,7 +6620,11 @@ entities:
       pos: 13.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 787
+=======
+  - uid: 781
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5578,28 +6632,44 @@ entities:
       pos: 14.5,19.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 788
+=======
+  - uid: 782
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,18.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 789
+=======
+  - uid: 783
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,17.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 790
+=======
+  - uid: 784
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 791
+=======
+  - uid: 785
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5607,7 +6677,11 @@ entities:
       pos: 5.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 792
+=======
+  - uid: 786
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5615,7 +6689,11 @@ entities:
       pos: 16.5,15.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 793
+=======
+  - uid: 787
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5623,7 +6701,11 @@ entities:
       pos: 4.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 794
+=======
+  - uid: 788
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5631,42 +6713,66 @@ entities:
       pos: 3.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 795
+=======
+  - uid: 789
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,15.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 796
+=======
+  - uid: 790
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,14.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 797
+=======
+  - uid: 791
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,12.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 798
+=======
+  - uid: 792
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,11.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 799
+=======
+  - uid: 793
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,10.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 800
+=======
+  - uid: 794
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5674,7 +6780,11 @@ entities:
       pos: 1.5,13.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 801
+=======
+  - uid: 795
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5682,7 +6792,11 @@ entities:
       pos: 0.5,13.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 802
+=======
+  - uid: 796
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5690,7 +6804,11 @@ entities:
       pos: -0.5,13.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 803
+=======
+  - uid: 797
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5698,7 +6816,11 @@ entities:
       pos: -1.5,13.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 804
+=======
+  - uid: 798
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5706,7 +6828,11 @@ entities:
       pos: 1.5,17.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 805
+=======
+  - uid: 799
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5714,14 +6840,22 @@ entities:
       pos: 1.5,18.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 806
+=======
+  - uid: 800
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,5.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 807
+=======
+  - uid: 801
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5731,7 +6865,19 @@ entities:
       color: '#0055CCFF'
 - proto: GasPipeStraightAlt2
   entities:
+<<<<<<< HEAD
   - uid: 808
+=======
+  - uid: 802
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 5.5,16.5
+    - type: AtmosPipeColor
+      color: '#990000FF'
+  - uid: 803
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5739,7 +6885,11 @@ entities:
       pos: -1.5,2.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 809
+=======
+  - uid: 804
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5747,7 +6897,11 @@ entities:
       pos: -0.5,2.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 810
+=======
+  - uid: 805
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5755,7 +6909,11 @@ entities:
       pos: -2.5,2.5
     - type: AtmosPipeColor
       color: '#FF1A1AFF'
+<<<<<<< HEAD
   - uid: 811
+=======
+  - uid: 806
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5763,7 +6921,11 @@ entities:
       pos: -0.5,4.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 812
+=======
+  - uid: 807
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5771,7 +6933,11 @@ entities:
       pos: -0.5,3.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 813
+=======
+  - uid: 808
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5779,7 +6945,11 @@ entities:
       pos: -0.5,2.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 814
+=======
+  - uid: 809
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5787,7 +6957,11 @@ entities:
       pos: -0.5,0.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 815
+=======
+  - uid: 810
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5795,7 +6969,11 @@ entities:
       pos: -1.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 816
+=======
+  - uid: 811
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5803,7 +6981,11 @@ entities:
       pos: -2.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 817
+=======
+  - uid: 812
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5811,7 +6993,11 @@ entities:
       pos: -3.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 818
+=======
+  - uid: 813
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5819,7 +7005,11 @@ entities:
       pos: 1.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 819
+=======
+  - uid: 814
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5827,7 +7017,11 @@ entities:
       pos: 2.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 820
+=======
+  - uid: 815
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5835,7 +7029,11 @@ entities:
       pos: 3.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 821
+=======
+  - uid: 816
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5843,7 +7041,11 @@ entities:
       pos: 4.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 822
+=======
+  - uid: 817
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5851,7 +7053,11 @@ entities:
       pos: 5.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 823
+=======
+  - uid: 818
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5859,7 +7065,11 @@ entities:
       pos: 6.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 824
+=======
+  - uid: 819
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5867,7 +7077,11 @@ entities:
       pos: 7.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 825
+=======
+  - uid: 820
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5875,7 +7089,11 @@ entities:
       pos: 9.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 826
+=======
+  - uid: 821
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5883,7 +7101,11 @@ entities:
       pos: 10.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 827
+=======
+  - uid: 822
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5891,7 +7113,11 @@ entities:
       pos: 11.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 828
+=======
+  - uid: 823
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5899,7 +7125,11 @@ entities:
       pos: 12.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 829
+=======
+  - uid: 824
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5907,7 +7137,11 @@ entities:
       pos: 13.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 830
+=======
+  - uid: 825
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5915,7 +7149,11 @@ entities:
       pos: 14.5,9.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 831
+=======
+  - uid: 826
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5923,7 +7161,11 @@ entities:
       pos: 14.5,7.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 832
+=======
+  - uid: 827
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5931,7 +7173,11 @@ entities:
       pos: 14.5,8.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 833
+=======
+  - uid: 828
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5939,7 +7185,11 @@ entities:
       pos: 15.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 834
+=======
+  - uid: 829
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5947,7 +7197,11 @@ entities:
       pos: 16.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 835
+=======
+  - uid: 830
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5955,7 +7209,11 @@ entities:
       pos: 17.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 836
+=======
+  - uid: 831
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5963,21 +7221,33 @@ entities:
       pos: 18.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 837
+=======
+  - uid: 832
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,5.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 838
+=======
+  - uid: 833
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,4.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 839
+=======
+  - uid: 834
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5985,7 +7255,11 @@ entities:
       pos: 7.5,3.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 840
+=======
+  - uid: 835
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -5993,7 +7267,11 @@ entities:
       pos: 6.5,3.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 841
+=======
+  - uid: 836
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6001,49 +7279,77 @@ entities:
       pos: 5.5,3.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 842
+=======
+  - uid: 837
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,7.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 843
+=======
+  - uid: 838
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,8.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 844
+=======
+  - uid: 839
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,9.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 845
+=======
+  - uid: 840
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 846
+=======
+  - uid: 841
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,11.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 847
+=======
+  - uid: 842
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,13.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 848
+=======
+  - uid: 843
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6051,21 +7357,33 @@ entities:
       pos: 7.5,12.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 849
+=======
+  - uid: 844
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,14.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 850
+=======
+  - uid: 845
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,15.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 851
+=======
+  - uid: 846
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6073,7 +7391,11 @@ entities:
       pos: 8.5,17.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 852
+=======
+  - uid: 847
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6081,7 +7403,11 @@ entities:
       pos: 8.5,18.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 853
+=======
+  - uid: 848
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6089,7 +7415,11 @@ entities:
       pos: 7.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 854
+=======
+  - uid: 849
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6097,7 +7427,11 @@ entities:
       pos: 9.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 855
+=======
+  - uid: 850
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6105,7 +7439,11 @@ entities:
       pos: 10.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 856
+=======
+  - uid: 851
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6113,7 +7451,11 @@ entities:
       pos: 11.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 857
+=======
+  - uid: 852
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6121,7 +7463,11 @@ entities:
       pos: 12.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 858
+=======
+  - uid: 853
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6129,7 +7475,11 @@ entities:
       pos: 13.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 859
+=======
+  - uid: 854
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6137,28 +7487,44 @@ entities:
       pos: 14.5,19.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 860
+=======
+  - uid: 855
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,18.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 861
+=======
+  - uid: 856
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,17.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 862
+=======
+  - uid: 857
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 863
+=======
+  - uid: 858
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6166,7 +7532,11 @@ entities:
       pos: 6.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 864
+=======
+  - uid: 859
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6174,6 +7544,7 @@ entities:
       pos: 14.5,15.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 865
     components:
     - type: Transform
@@ -6183,6 +7554,9 @@ entities:
     - type: AtmosPipeColor
       color: '#990000FF'
   - uid: 866
+=======
+  - uid: 860
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6190,7 +7564,11 @@ entities:
       pos: 4.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 867
+=======
+  - uid: 861
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6198,42 +7576,66 @@ entities:
       pos: 3.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 868
+=======
+  - uid: 862
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,15.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 869
+=======
+  - uid: 863
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,14.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 870
+=======
+  - uid: 864
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,12.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 871
+=======
+  - uid: 865
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,11.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 872
+=======
+  - uid: 866
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,10.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 873
+=======
+  - uid: 867
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6241,7 +7643,11 @@ entities:
       pos: 1.5,9.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 874
+=======
+  - uid: 868
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6249,7 +7655,11 @@ entities:
       pos: 1.5,13.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 875
+=======
+  - uid: 869
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6257,7 +7667,11 @@ entities:
       pos: 0.5,13.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 876
+=======
+  - uid: 870
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6265,7 +7679,11 @@ entities:
       pos: -0.5,13.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 877
+=======
+  - uid: 871
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6273,7 +7691,11 @@ entities:
       pos: -1.5,13.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 878
+=======
+  - uid: 872
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6283,21 +7705,33 @@ entities:
       color: '#990000FF'
 - proto: GasPipeTJunctionAlt1
   entities:
+<<<<<<< HEAD
   - uid: 879
+=======
+  - uid: 873
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 1.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 880
+=======
+  - uid: 874
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 881
+=======
+  - uid: 875
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6305,7 +7739,11 @@ entities:
       pos: 14.5,6.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 882
+=======
+  - uid: 876
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6313,7 +7751,11 @@ entities:
       pos: 8.5,12.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 883
+=======
+  - uid: 877
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6321,14 +7763,22 @@ entities:
       pos: 8.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 884
+=======
+  - uid: 878
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,16.5
     - type: AtmosPipeColor
       color: '#0055CCFF'
+<<<<<<< HEAD
   - uid: 885
+=======
+  - uid: 879
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6338,21 +7788,33 @@ entities:
       color: '#0055CCFF'
 - proto: GasPipeTJunctionAlt2
   entities:
+<<<<<<< HEAD
   - uid: 886
+=======
+  - uid: 880
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 887
+=======
+  - uid: 881
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 888
+=======
+  - uid: 882
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6360,7 +7822,11 @@ entities:
       pos: 14.5,6.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 889
+=======
+  - uid: 883
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6368,7 +7834,11 @@ entities:
       pos: 8.5,12.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 890
+=======
+  - uid: 884
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6376,14 +7846,22 @@ entities:
       pos: 8.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 891
+=======
+  - uid: 885
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,16.5
     - type: AtmosPipeColor
       color: '#990000FF'
+<<<<<<< HEAD
   - uid: 892
+=======
+  - uid: 886
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6393,7 +7871,11 @@ entities:
       color: '#990000FF'
 - proto: GasPort
   entities:
+<<<<<<< HEAD
   - uid: 893
+=======
+  - uid: 887
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6403,7 +7885,11 @@ entities:
       pipeLayer: Secondary
     - type: AtmosPipeColor
       color: '#5E7CFFFF'
+<<<<<<< HEAD
   - uid: 894
+=======
+  - uid: 888
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6415,7 +7901,11 @@ entities:
       color: '#FF1A1AFF'
 - proto: GasValveAlt2
   entities:
+<<<<<<< HEAD
   - uid: 895
+=======
+  - uid: 889
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6427,7 +7917,11 @@ entities:
       color: '#990000FF'
 - proto: GasVentPump
   entities:
+<<<<<<< HEAD
   - uid: 896
+=======
+  - uid: 890
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6437,12 +7931,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 5
+<<<<<<< HEAD
       address: VNT-3B00-4534
+=======
+      address: VNT-6F6C-067B
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 897
+=======
+  - uid: 891
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6453,12 +7955,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 5
+<<<<<<< HEAD
       address: VNT-4FD1-2714
+=======
+      address: VNT-1880-5C66
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 898
+=======
+  - uid: 892
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6468,12 +7978,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 5
+<<<<<<< HEAD
       address: VNT-7789-630D
+=======
+      address: VNT-33AD-3C43
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 899
+=======
+  - uid: 893
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6484,12 +8002,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 6
+<<<<<<< HEAD
       address: VNT-67AF-FAA3
+=======
+      address: VNT-1C0D-587B
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 900
+=======
+  - uid: 894
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6499,12 +8025,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 3
+<<<<<<< HEAD
       address: VNT-0B03-70E3
+=======
+      address: VNT-1E71-98DE
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 901
+=======
+  - uid: 895
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6515,12 +8049,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 2
+<<<<<<< HEAD
       address: VNT-6DE6-3F51
+=======
+      address: VNT-3482-4818
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 902
+=======
+  - uid: 896
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6530,12 +8072,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 4
+<<<<<<< HEAD
       address: VNT-0F93-C0A9
+=======
+      address: VNT-0E1D-5F5C
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 903
+=======
+  - uid: 897
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6546,12 +8096,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 4
+<<<<<<< HEAD
       address: VNT-2181-FC41
+=======
+      address: VNT-601A-F400
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 904
+=======
+  - uid: 898
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6562,12 +8120,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 2
+<<<<<<< HEAD
       address: VNT-5532-D58D
+=======
+      address: VNT-66E3-B8B2
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
+<<<<<<< HEAD
   - uid: 905
+=======
+  - uid: 899
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6578,14 +8144,22 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 6
+<<<<<<< HEAD
       address: VNT-3DCA-1EF8
+=======
+      address: VNT-1D3D-E23F
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#0055CCFF'
     - type: AtmosPipeLayers
       pipeLayer: Secondary
 - proto: GasVentScrubber
   entities:
+<<<<<<< HEAD
   - uid: 906
+=======
+  - uid: 900
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6596,7 +8170,11 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 2
+<<<<<<< HEAD
       address: SCR-73F8-FA8E
+=======
+      address: SCR-38E7-2E0E
+>>>>>>> origin/staging-stable
     - type: Construction
       step: 1
       edge: 0
@@ -6604,7 +8182,11 @@ entities:
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 907
+=======
+  - uid: 901
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6615,12 +8197,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 3
+<<<<<<< HEAD
       address: SCR-7B40-4F33
+=======
+      address: SCR-4BD0-1C3B
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 908
+=======
+  - uid: 902
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6631,7 +8221,11 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 2
+<<<<<<< HEAD
       address: SCR-0AA3-4974
+=======
+      address: SCR-13EE-6B1E
+>>>>>>> origin/staging-stable
     - type: Construction
       step: 1
       edge: 0
@@ -6639,7 +8233,11 @@ entities:
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 909
+=======
+  - uid: 903
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6650,7 +8248,11 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 4
+<<<<<<< HEAD
       address: SCR-552F-8AD8
+=======
+      address: SCR-5A61-3744
+>>>>>>> origin/staging-stable
     - type: Construction
       step: 1
       edge: 0
@@ -6658,7 +8260,11 @@ entities:
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 910
+=======
+  - uid: 904
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6669,12 +8275,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 6
+<<<<<<< HEAD
       address: SCR-0CFC-60C6
+=======
+      address: SCR-6591-B687
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 911
+=======
+  - uid: 905
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6685,12 +8299,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 5
+<<<<<<< HEAD
       address: SCR-37E5-B5D6
+=======
+      address: SCR-63B0-D32B
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 912
+=======
+  - uid: 906
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6700,12 +8322,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 5
+<<<<<<< HEAD
       address: SCR-67EB-75CE
+=======
+      address: SCR-4088-F018
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 913
+=======
+  - uid: 907
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6716,12 +8346,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 5
+<<<<<<< HEAD
       address: SCR-0371-84CC
+=======
+      address: SCR-3E4C-1020
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 914
+=======
+  - uid: 908
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6732,12 +8370,20 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 6
+<<<<<<< HEAD
       address: SCR-10CB-CB9A
+=======
+      address: SCR-0EB8-D445
+>>>>>>> origin/staging-stable
     - type: AtmosPipeColor
       color: '#990000FF'
     - type: AtmosPipeLayers
       pipeLayer: Tertiary
+<<<<<<< HEAD
   - uid: 915
+=======
+  - uid: 909
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -6748,7 +8394,11 @@ entities:
       receiveFrequency: 1621
       deviceLists:
       - 4
+<<<<<<< HEAD
       address: SCR-22F2-7CCE
+=======
+      address: SCR-2D72-E254
+>>>>>>> origin/staging-stable
     - type: Construction
       step: 1
       edge: 0
@@ -6758,573 +8408,969 @@ entities:
       pipeLayer: Tertiary
 - proto: GravityGeneratorMini
   entities:
+<<<<<<< HEAD
   - uid: 916
+=======
+  - uid: 910
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,9.5
 - proto: Grille
   entities:
+<<<<<<< HEAD
   - uid: 917
+=======
+  - uid: 911
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 6.5,0.5
+<<<<<<< HEAD
   - uid: 918
+=======
+  - uid: 912
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 7.5,0.5
+<<<<<<< HEAD
   - uid: 919
+=======
+  - uid: 913
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,0.5
+<<<<<<< HEAD
   - uid: 920
+=======
+  - uid: 914
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 9.5,0.5
+<<<<<<< HEAD
   - uid: 921
+=======
+  - uid: 915
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 10.5,0.5
+<<<<<<< HEAD
   - uid: 922
+=======
+  - uid: 916
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 5.5,0.5
+<<<<<<< HEAD
   - uid: 923
+=======
+  - uid: 917
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.5,0.5
+<<<<<<< HEAD
   - uid: 924
+=======
+  - uid: 918
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,0.5
+<<<<<<< HEAD
   - uid: 925
+=======
+  - uid: 919
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,0.5
+<<<<<<< HEAD
   - uid: 926
+=======
+  - uid: 920
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 21.5,12.5
+<<<<<<< HEAD
   - uid: 927
+=======
+  - uid: 921
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 21.5,11.5
+<<<<<<< HEAD
   - uid: 928
+=======
+  - uid: 922
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 21.5,10.5
+<<<<<<< HEAD
   - uid: 929
+=======
+  - uid: 923
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 21.5,9.5
+<<<<<<< HEAD
   - uid: 930
+=======
+  - uid: 924
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 21.5,8.5
+<<<<<<< HEAD
   - uid: 931
+=======
+  - uid: 925
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 20.5,13.5
+<<<<<<< HEAD
   - uid: 932
+=======
+  - uid: 926
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 20.5,7.5
+<<<<<<< HEAD
   - uid: 933
+=======
+  - uid: 927
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,3.5
+<<<<<<< HEAD
   - uid: 934
+=======
+  - uid: 928
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,1.5
+<<<<<<< HEAD
   - uid: 935
+=======
+  - uid: 929
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,15.5
+<<<<<<< HEAD
   - uid: 936
+=======
+  - uid: 930
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,16.5
+<<<<<<< HEAD
   - uid: 937
+=======
+  - uid: 931
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,17.5
+<<<<<<< HEAD
   - uid: 938
+=======
+  - uid: 932
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,18.5
+<<<<<<< HEAD
   - uid: 939
+=======
+  - uid: 933
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,19.5
+<<<<<<< HEAD
   - uid: 940
+=======
+  - uid: 934
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -7.5,-2.5
+<<<<<<< HEAD
   - uid: 941
+=======
+  - uid: 935
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,8.5
+<<<<<<< HEAD
   - uid: 942
+=======
+  - uid: 936
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,7.5
+<<<<<<< HEAD
   - uid: 943
+=======
+  - uid: 937
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,5.5
+<<<<<<< HEAD
   - uid: 944
+=======
+  - uid: 938
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,4.5
+<<<<<<< HEAD
   - uid: 945
+=======
+  - uid: 939
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,3.5
+<<<<<<< HEAD
   - uid: 946
+=======
+  - uid: 940
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,2.5
+<<<<<<< HEAD
   - uid: 947
+=======
+  - uid: 941
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,1.5
+<<<<<<< HEAD
   - uid: 948
+=======
+  - uid: 942
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,0.5
+<<<<<<< HEAD
   - uid: 949
+=======
+  - uid: 943
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,-0.5
+<<<<<<< HEAD
   - uid: 950
+=======
+  - uid: 944
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,-1.5
+<<<<<<< HEAD
   - uid: 951
+=======
+  - uid: 945
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,-2.5
+<<<<<<< HEAD
   - uid: 952
+=======
+  - uid: 946
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,6.5
+<<<<<<< HEAD
   - uid: 953
+=======
+  - uid: 947
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,-2.5
+<<<<<<< HEAD
   - uid: 954
+=======
+  - uid: 948
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -5.5,-2.5
+<<<<<<< HEAD
   - uid: 955
+=======
+  - uid: 949
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -4.5,-2.5
+<<<<<<< HEAD
   - uid: 956
+=======
+  - uid: 950
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,-2.5
+<<<<<<< HEAD
   - uid: 957
+=======
+  - uid: 951
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -2.5,-2.5
+<<<<<<< HEAD
   - uid: 958
+=======
+  - uid: 952
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -1.5,-2.5
+<<<<<<< HEAD
   - uid: 959
+=======
+  - uid: 953
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -0.5,-2.5
+<<<<<<< HEAD
   - uid: 960
+=======
+  - uid: 954
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 0.5,-2.5
+<<<<<<< HEAD
   - uid: 961
+=======
+  - uid: 955
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-2.5
+<<<<<<< HEAD
   - uid: 962
+=======
+  - uid: 956
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 2.5,-2.5
+<<<<<<< HEAD
   - uid: 963
+=======
+  - uid: 957
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 3.5,-2.5
+<<<<<<< HEAD
   - uid: 964
+=======
+  - uid: 958
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 4.5,-2.5
+<<<<<<< HEAD
   - uid: 965
+=======
+  - uid: 959
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 5.5,-2.5
+<<<<<<< HEAD
   - uid: 966
+=======
+  - uid: 960
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 6.5,-2.5
+<<<<<<< HEAD
   - uid: 967
+=======
+  - uid: 961
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 7.5,-2.5
+<<<<<<< HEAD
   - uid: 968
+=======
+  - uid: 962
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 8.5,-2.5
+<<<<<<< HEAD
   - uid: 969
+=======
+  - uid: 963
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 9.5,-2.5
+<<<<<<< HEAD
   - uid: 970
+=======
+  - uid: 964
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 10.5,-2.5
+<<<<<<< HEAD
   - uid: 971
+=======
+  - uid: 965
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 11.5,-2.5
+<<<<<<< HEAD
   - uid: 972
+=======
+  - uid: 966
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 12.5,-2.5
+<<<<<<< HEAD
   - uid: 973
+=======
+  - uid: 967
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 13.5,-2.5
+<<<<<<< HEAD
   - uid: 974
+=======
+  - uid: 968
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 14.5,-2.5
+<<<<<<< HEAD
   - uid: 975
+=======
+  - uid: 969
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 15.5,-2.5
+<<<<<<< HEAD
   - uid: 976
+=======
+  - uid: 970
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 16.5,-2.5
+<<<<<<< HEAD
   - uid: 977
+=======
+  - uid: 971
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 17.5,-2.5
+<<<<<<< HEAD
   - uid: 978
+=======
+  - uid: 972
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 18.5,-2.5
+<<<<<<< HEAD
   - uid: 979
+=======
+  - uid: 973
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,-2.5
+<<<<<<< HEAD
   - uid: 980
+=======
+  - uid: 974
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,-1.5
+<<<<<<< HEAD
   - uid: 981
+=======
+  - uid: 975
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,-0.5
+<<<<<<< HEAD
   - uid: 982
+=======
+  - uid: 976
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,0.5
+<<<<<<< HEAD
   - uid: 983
+=======
+  - uid: 977
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,1.5
+<<<<<<< HEAD
   - uid: 984
+=======
+  - uid: 978
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,2.5
+<<<<<<< HEAD
   - uid: 985
+=======
+  - uid: 979
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,3.5
+<<<<<<< HEAD
   - uid: 986
+=======
+  - uid: 980
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,4.5
+<<<<<<< HEAD
   - uid: 987
+=======
+  - uid: 981
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,5.5
+<<<<<<< HEAD
   - uid: 988
+=======
+  - uid: 982
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,6.5
+<<<<<<< HEAD
   - uid: 989
+=======
+  - uid: 983
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 4.5,24.5
+<<<<<<< HEAD
   - uid: 990
+=======
+  - uid: 984
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 3.5,24.5
+<<<<<<< HEAD
   - uid: 991
+=======
+  - uid: 985
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 2.5,24.5
+<<<<<<< HEAD
   - uid: 992
+=======
+  - uid: 986
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,24.5
+<<<<<<< HEAD
   - uid: 993
+=======
+  - uid: 987
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 0.5,24.5
+<<<<<<< HEAD
   - uid: 994
+=======
+  - uid: 988
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -0.5,24.5
+<<<<<<< HEAD
   - uid: 995
+=======
+  - uid: 989
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -1.5,24.5
+<<<<<<< HEAD
   - uid: 996
+=======
+  - uid: 990
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -2.5,24.5
+<<<<<<< HEAD
   - uid: 997
+=======
+  - uid: 991
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -3.5,24.5
+<<<<<<< HEAD
   - uid: 998
+=======
+  - uid: 992
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -4.5,24.5
+<<<<<<< HEAD
   - uid: 999
+=======
+  - uid: 993
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -5.5,24.5
+<<<<<<< HEAD
   - uid: 1000
+=======
+  - uid: 994
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,24.5
+<<<<<<< HEAD
   - uid: 1001
+=======
+  - uid: 995
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -7.5,24.5
+<<<<<<< HEAD
   - uid: 1002
+=======
+  - uid: 996
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,24.5
+<<<<<<< HEAD
   - uid: 1003
+=======
+  - uid: 997
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,23.5
+<<<<<<< HEAD
   - uid: 1004
+=======
+  - uid: 998
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,22.5
+<<<<<<< HEAD
   - uid: 1005
+=======
+  - uid: 999
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,21.5
+<<<<<<< HEAD
   - uid: 1006
+=======
+  - uid: 1000
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,20.5
+<<<<<<< HEAD
   - uid: 1007
+=======
+  - uid: 1001
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,19.5
+<<<<<<< HEAD
   - uid: 1008
+=======
+  - uid: 1002
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,18.5
+<<<<<<< HEAD
   - uid: 1009
+=======
+  - uid: 1003
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,17.5
+<<<<<<< HEAD
   - uid: 1010
+=======
+  - uid: 1004
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,16.5
+<<<<<<< HEAD
   - uid: 1011
+=======
+  - uid: 1005
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,15.5
+<<<<<<< HEAD
   - uid: 1012
+=======
+  - uid: 1006
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,14.5
+<<<<<<< HEAD
   - uid: 1013
+=======
+  - uid: 1007
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -8.5,13.5
+<<<<<<< HEAD
   - uid: 1014
+=======
+  - uid: 1008
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7332,13 +9378,21 @@ entities:
       pos: -8.5,12.5
 - proto: GrilleDiagonal
   entities:
+<<<<<<< HEAD
   - uid: 1015
+=======
+  - uid: 1009
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,13.5
+<<<<<<< HEAD
   - uid: 1016
+=======
+  - uid: 1010
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7346,7 +9400,11 @@ entities:
       pos: 21.5,7.5
 - proto: HydroponicsToolClippers
   entities:
+<<<<<<< HEAD
   - uid: 1017
+=======
+  - uid: 1011
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7354,7 +9412,11 @@ entities:
       pos: 13.20378,12.53404
 - proto: HydroponicsToolMiniHoe
   entities:
+<<<<<<< HEAD
   - uid: 1018
+=======
+  - uid: 1012
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7362,7 +9424,11 @@ entities:
       pos: 12.54753,11.12779
 - proto: HydroponicsToolScythe
   entities:
+<<<<<<< HEAD
   - uid: 1019
+=======
+  - uid: 1013
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7370,7 +9436,11 @@ entities:
       pos: 12.48503,11.81529
 - proto: HydroponicsToolSpade
   entities:
+<<<<<<< HEAD
   - uid: 1020
+=======
+  - uid: 1014
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7378,49 +9448,81 @@ entities:
       pos: 12.500655,11.893415
 - proto: HydroponicsTrayEmpty
   entities:
+<<<<<<< HEAD
   - uid: 1021
+=======
+  - uid: 1015
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 16.5,12.5
+<<<<<<< HEAD
   - uid: 1022
+=======
+  - uid: 1016
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 17.5,12.5
+<<<<<<< HEAD
   - uid: 1023
+=======
+  - uid: 1017
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 18.5,12.5
+<<<<<<< HEAD
   - uid: 1024
+=======
+  - uid: 1018
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,12.5
+<<<<<<< HEAD
   - uid: 1025
+=======
+  - uid: 1019
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 16.5,8.5
+<<<<<<< HEAD
   - uid: 1026
+=======
+  - uid: 1020
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 17.5,8.5
+<<<<<<< HEAD
   - uid: 1027
+=======
+  - uid: 1021
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 18.5,8.5
+<<<<<<< HEAD
   - uid: 1028
+=======
+  - uid: 1022
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7428,36 +9530,59 @@ entities:
       pos: 19.5,8.5
 - proto: KitchenElectricGrill
   entities:
+<<<<<<< HEAD
   - uid: 1029
+=======
+  - uid: 1023
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 13.5,1.5
 - proto: KitchenMicrowave
   entities:
+<<<<<<< HEAD
   - uid: 1030
+=======
+  - uid: 1024
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,2.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 5ADC-EC50
 - proto: KitchenReagentGrinder
   entities:
   - uid: 1031
+=======
+      address: 2F23-37C9
+- proto: KitchenReagentGrinder
+  entities:
+  - uid: 1025
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,3.5
+<<<<<<< HEAD
   - uid: 1032
+=======
+  - uid: 1026
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,12.5
 - proto: LockerEngineerFilled
   entities:
+<<<<<<< HEAD
   - uid: 1033
+=======
+  - uid: 1027
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7626,114 +9751,213 @@ entities:
           occludes: False
 - proto: MixingMachineEmpty
   entities:
+<<<<<<< HEAD
   - uid: 1034
+=======
+  - uid: 1028
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 15.5,4.5
+<<<<<<< HEAD
 - proto: PlasticFlapsAirtightClear
   entities:
   - uid: 1035
+=======
+- proto: NitrogenCanister
+  entities:
+  - uid: 1029
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,1.5
+      anchored: True
+    - type: Physics
+      bodyType: Static
+- proto: OxygenCanister
+  entities:
+  - uid: 1030
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,1.5
+      anchored: True
+    - type: Physics
+      bodyType: Static
+- proto: PlasticFlapsAirtightClear
+  entities:
+  - uid: 1031
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 13.5,21.5
+<<<<<<< HEAD
   - uid: 1036
+=======
+  - uid: 1032
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 17.5,21.5
 - proto: PlushieDiona
   entities:
+<<<<<<< HEAD
   - uid: 1037
+=======
+  - uid: 1033
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.31049347,19.129402
 - proto: PlushieHampter
   entities:
+<<<<<<< HEAD
   - uid: 1038
+=======
+  - uid: 1034
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.72612476,17.419565
 - proto: PlushieLizardInversed
   entities:
+<<<<<<< HEAD
   - uid: 1039
+=======
+  - uid: 1035
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.77924347,20.770027
 - proto: PlushieLizardJobBotanist
   entities:
+<<<<<<< HEAD
   - uid: 1040
+=======
+  - uid: 1036
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.635136,10.737337
+<<<<<<< HEAD
 - proto: PlushieLizardJobChef
   entities:
   - uid: 1041
+=======
+- proto: PlushieLizardJobCargotechnician
+  entities:
+  - uid: 1415
+    components:
+    - type: Transform
+      parent: 1
+      pos: -4.20405,13.779444
+- proto: PlushieLizardJobChef
+  entities:
+  - uid: 1037
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.266886,3.9808903
 - proto: PlushieLizardJobPassenger
   entities:
+<<<<<<< HEAD
   - uid: 1042
+=======
+  - uid: 1038
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.656715,16.50782
 - proto: PlushieLizardJobServiceworker
   entities:
+<<<<<<< HEAD
   - uid: 1043
+=======
+  - uid: 1039
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 10.495436,5.5860825
 - proto: PlushieLizardJobStationengineer
   entities:
+<<<<<<< HEAD
   - uid: 1044
+=======
+  - uid: 1040
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.2044077,9.662211
 - proto: PlushieMoth
   entities:
+<<<<<<< HEAD
   - uid: 1045
+=======
+  - uid: 1041
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.51361847,20.191902
 - proto: PlushieSharkGrey
   entities:
+<<<<<<< HEAD
   - uid: 1046
+=======
+  - uid: 1042
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.50737476,17.825815
 - proto: PlushieSpawner50
   entities:
+<<<<<<< HEAD
   - uid: 1047
+=======
+  - uid: 1043
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,20.5
+<<<<<<< HEAD
   - uid: 1048
+=======
+  - uid: 1044
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 1.5,20.5
+<<<<<<< HEAD
   - uid: 1049
+=======
+  - uid: 1045
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,19.5
 - proto: PosterContrabandAmbrosiaVulgaris
   entities:
+<<<<<<< HEAD
   - uid: 1050
+=======
+  - uid: 1046
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7741,7 +9965,11 @@ entities:
       pos: 17.5,13.5
 - proto: PosterContrabandClown
   entities:
+<<<<<<< HEAD
   - uid: 1051
+=======
+  - uid: 1047
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7749,7 +9977,11 @@ entities:
       pos: 11.5,12.5
 - proto: PosterContrabandEAT
   entities:
+<<<<<<< HEAD
   - uid: 1052
+=======
+  - uid: 1048
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7757,7 +9989,11 @@ entities:
       pos: 4.5,7.5
 - proto: PosterContrabandGreyTide
   entities:
+<<<<<<< HEAD
   - uid: 1053
+=======
+  - uid: 1049
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7765,7 +10001,11 @@ entities:
       pos: 4.5,15.5
 - proto: PosterContrabandSpaceCola
   entities:
+<<<<<<< HEAD
   - uid: 1054
+=======
+  - uid: 1050
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7773,7 +10013,11 @@ entities:
       pos: 11.5,17.5
 - proto: PosterLegitHelio
   entities:
+<<<<<<< HEAD
   - uid: 1055
+=======
+  - uid: 1051
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7781,7 +10025,11 @@ entities:
       pos: -0.5,15.5
 - proto: PosterLegitHighClassMartini
   entities:
+<<<<<<< HEAD
   - uid: 1056
+=======
+  - uid: 1052
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7789,7 +10037,11 @@ entities:
       pos: 11.5,7.5
 - proto: PosterLegitSafetyMothHardhat
   entities:
+<<<<<<< HEAD
   - uid: 1057
+=======
+  - uid: 1053
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7797,7 +10049,11 @@ entities:
       pos: -4.5,12.5
 - proto: PosterLegitSafetyMothPiping
   entities:
+<<<<<<< HEAD
   - uid: 1058
+=======
+  - uid: 1054
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7805,7 +10061,11 @@ entities:
       pos: -1.5,5.5
 - proto: PosterLegitTyrone
   entities:
+<<<<<<< HEAD
   - uid: 1059
+=======
+  - uid: 1055
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7813,14 +10073,22 @@ entities:
       pos: 2.5,7.5
 - proto: PottedPlant16
   entities:
+<<<<<<< HEAD
   - uid: 1060
+=======
+  - uid: 1056
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,14.5
 - proto: Poweredlight
   entities:
+<<<<<<< HEAD
   - uid: 1061
+=======
+  - uid: 1057
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7828,8 +10096,13 @@ entities:
       pos: 15.5,2.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 3612-95A6
   - uid: 1062
+=======
+      address: 0F31-A32B
+  - uid: 1058
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7837,8 +10110,13 @@ entities:
       pos: 15.5,5.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 0F49-1D29
   - uid: 1063
+=======
+      address: 2080-E9CF
+  - uid: 1059
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7846,16 +10124,26 @@ entities:
       pos: 0.5,1.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 6360-9B35
   - uid: 1064
+=======
+      address: 0D5E-445C
+  - uid: 1060
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,6.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 19F9-4089
   - uid: 1065
+=======
+      address: 024E-A829
+  - uid: 1061
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7863,8 +10151,13 @@ entities:
       pos: -2.5,10.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 062A-0DEB
   - uid: 1066
+=======
+      address: 66E1-D536
+  - uid: 1062
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7872,8 +10165,13 @@ entities:
       pos: -2.5,7.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 4F15-A85F
   - uid: 1067
+=======
+      address: 0126-20F3
+  - uid: 1063
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7881,8 +10179,13 @@ entities:
       pos: -4.5,13.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 3A43-63B6
   - uid: 1068
+=======
+      address: 00E1-A9CA
+  - uid: 1064
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7890,24 +10193,39 @@ entities:
       pos: -1.5,13.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 506F-F548
   - uid: 1069
+=======
+      address: 25C3-87A2
+  - uid: 1065
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 23A7-3243
   - uid: 1070
+=======
+      address: 7D4E-04A6
+  - uid: 1066
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 71F7-A70C
   - uid: 1071
+=======
+      address: 6282-ED74
+  - uid: 1067
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7915,8 +10233,13 @@ entities:
       pos: 0.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 5186-A382
   - uid: 1072
+=======
+      address: 4B0E-F47C
+  - uid: 1068
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7924,8 +10247,13 @@ entities:
       pos: 0.5,15.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 71DC-CA58
   - uid: 1073
+=======
+      address: 00EA-9AA6
+  - uid: 1069
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7933,8 +10261,13 @@ entities:
       pos: -0.5,10.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 009D-BB76
   - uid: 1074
+=======
+      address: 4267-1D73
+  - uid: 1070
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7942,8 +10275,13 @@ entities:
       pos: 3.5,10.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 635C-5BDE
   - uid: 1075
+=======
+      address: 4F34-CC0E
+  - uid: 1071
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7951,24 +10289,39 @@ entities:
       pos: 4.5,16.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 76F2-29E0
   - uid: 1076
+=======
+      address: 0049-9B50
+  - uid: 1072
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,19.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 158A-86CD
   - uid: 1077
+=======
+      address: 477C-BB9A
+  - uid: 1073
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,12.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 1EF2-444D
   - uid: 1078
+=======
+      address: 3C6E-D6DA
+  - uid: 1074
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7976,18 +10329,30 @@ entities:
       pos: 12.5,8.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 5549-9BA3
 - proto: PoweredlightLED
   entities:
   - uid: 1079
+=======
+      address: 77C9-C910
+- proto: PoweredlightLED
+  entities:
+  - uid: 1075
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 5.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 757D-C697
   - uid: 1080
+=======
+      address: 466D-1182
+  - uid: 1076
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -7995,32 +10360,52 @@ entities:
       pos: 5.5,13.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 4731-ADB5
   - uid: 1081
+=======
+      address: 1133-1817
+  - uid: 1077
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 10.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 68AE-16B0
   - uid: 1082
+=======
+      address: 33F6-DF36
+  - uid: 1078
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,20.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 0BF8-98F0
   - uid: 1083
+=======
+      address: 6873-E84C
+  - uid: 1079
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,6.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 2BCA-9ADB
   - uid: 1084
+=======
+      address: 3393-8C4D
+  - uid: 1080
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8028,8 +10413,13 @@ entities:
       pos: 12.5,14.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 20E8-F011
   - uid: 1085
+=======
+      address: 185A-028D
+  - uid: 1081
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8037,16 +10427,26 @@ entities:
       pos: 18.5,14.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 0041-0974
   - uid: 1086
+=======
+      address: 13C1-C7E2
+  - uid: 1082
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,6.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 7CF1-76E6
   - uid: 1087
+=======
+      address: 205A-683E
+  - uid: 1083
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8054,8 +10454,13 @@ entities:
       pos: 5.5,7.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 1690-F149
   - uid: 1088
+=======
+      address: 218E-35F1
+  - uid: 1084
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8063,8 +10468,13 @@ entities:
       pos: 3.5,1.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 57DA-EE7C
   - uid: 1089
+=======
+      address: 204F-B711
+  - uid: 1085
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8072,8 +10482,13 @@ entities:
       pos: 10.5,7.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 3088-5023
   - uid: 1090
+=======
+      address: 642D-9148
+  - uid: 1086
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8081,8 +10496,13 @@ entities:
       pos: 10.5,13.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 26FA-045F
   - uid: 1091
+=======
+      address: 75EC-E13F
+  - uid: 1087
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8090,16 +10510,26 @@ entities:
       pos: 11.5,1.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 2241-71FB
   - uid: 1092
+=======
+      address: 1FC3-E607
+  - uid: 1088
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,12.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 24B8-1F19
   - uid: 1093
+=======
+      address: 1A0B-5A62
+  - uid: 1089
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8107,16 +10537,27 @@ entities:
       pos: 15.5,8.5
     - type: DeviceNetwork
       receiveFrequency: 1173
+<<<<<<< HEAD
       address: 05A3-92E3
 - proto: Rack
   entities:
   - uid: 1094
+=======
+      address: 3871-FD79
+- proto: Rack
+  entities:
+  - uid: 1090
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 0.5,16.5
+<<<<<<< HEAD
   - uid: 1095
+=======
+  - uid: 1091
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8124,130 +10565,222 @@ entities:
       pos: 0.5,15.5
 - proto: ReinforcedPlasmaWindow
   entities:
+<<<<<<< HEAD
   - uid: 1096
+=======
+  - uid: 1092
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,3.5
+<<<<<<< HEAD
   - uid: 1097
+=======
+  - uid: 1093
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,1.5
 - proto: ReinforcedWindow
   entities:
+<<<<<<< HEAD
   - uid: 1098
+=======
+  - uid: 1094
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.5,0.5
+<<<<<<< HEAD
   - uid: 1099
+=======
+  - uid: 1095
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,0.5
+<<<<<<< HEAD
   - uid: 1100
+=======
+  - uid: 1096
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 5.5,0.5
+<<<<<<< HEAD
   - uid: 1101
+=======
+  - uid: 1097
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 6.5,0.5
+<<<<<<< HEAD
   - uid: 1102
+=======
+  - uid: 1098
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 7.5,0.5
+<<<<<<< HEAD
   - uid: 1103
+=======
+  - uid: 1099
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,0.5
+<<<<<<< HEAD
   - uid: 1104
+=======
+  - uid: 1100
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 9.5,0.5
+<<<<<<< HEAD
   - uid: 1105
+=======
+  - uid: 1101
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 10.5,0.5
+<<<<<<< HEAD
   - uid: 1106
+=======
+  - uid: 1102
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,0.5
+<<<<<<< HEAD
   - uid: 1107
+=======
+  - uid: 1103
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,15.5
+<<<<<<< HEAD
   - uid: 1108
+=======
+  - uid: 1104
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 20.5,13.5
+<<<<<<< HEAD
   - uid: 1109
+=======
+  - uid: 1105
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,12.5
+<<<<<<< HEAD
   - uid: 1110
+=======
+  - uid: 1106
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,11.5
+<<<<<<< HEAD
   - uid: 1111
+=======
+  - uid: 1107
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,10.5
+<<<<<<< HEAD
   - uid: 1112
+=======
+  - uid: 1108
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,9.5
+<<<<<<< HEAD
   - uid: 1113
+=======
+  - uid: 1109
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 21.5,8.5
+<<<<<<< HEAD
   - uid: 1114
+=======
+  - uid: 1110
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 20.5,7.5
+<<<<<<< HEAD
   - uid: 1115
+=======
+  - uid: 1111
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,16.5
+<<<<<<< HEAD
   - uid: 1116
+=======
+  - uid: 1112
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,17.5
+<<<<<<< HEAD
   - uid: 1117
+=======
+  - uid: 1113
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 19.5,18.5
+<<<<<<< HEAD
   - uid: 1118
+=======
+  - uid: 1114
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8255,13 +10788,21 @@ entities:
       pos: 19.5,19.5
 - proto: ReinforcedWindowDiagonal
   entities:
+<<<<<<< HEAD
   - uid: 1119
+=======
+  - uid: 1115
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 21.5,7.5
+<<<<<<< HEAD
   - uid: 1120
+=======
+  - uid: 1116
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8269,7 +10810,11 @@ entities:
       pos: 21.5,13.5
 - proto: ShelfKitchen
   entities:
+<<<<<<< HEAD
   - uid: 676
+=======
+  - uid: 675
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8277,6 +10822,7 @@ entities:
       pos: 12.5,1.5
     - type: Storage
       storedItems:
+<<<<<<< HEAD
         677:
           position: 0,0
           _rotation: South
@@ -8317,56 +10863,133 @@ entities:
           position: 3,4
           _rotation: South
         690:
+=======
+        676:
+          position: 0,0
+          _rotation: South
+        677:
+          position: 2,0
+          _rotation: South
+        678:
+          position: 4,0
+          _rotation: South
+        679:
+          position: 0,1
+          _rotation: South
+        680:
+          position: 2,1
+          _rotation: South
+        685:
+          position: 4,1
+          _rotation: South
+        686:
+          position: 0,3
+          _rotation: South
+        681:
+          position: 2,3
+          _rotation: South
+        682:
+          position: 3,3
+          _rotation: South
+        687:
+          position: 4,3
+          _rotation: South
+        683:
+          position: 0,4
+          _rotation: South
+        688:
+          position: 1,4
+          _rotation: South
+        684:
+          position: 3,4
+          _rotation: South
+        689:
+>>>>>>> origin/staging-stable
           position: 4,4
           _rotation: South
     - type: ContainerContainer
       containers:
         storagebase: !type:Container
           ents:
+<<<<<<< HEAD
+=======
+          - 676
+>>>>>>> origin/staging-stable
           - 677
           - 678
           - 679
           - 680
+<<<<<<< HEAD
           - 681
           - 686
           - 687
           - 682
+=======
+          - 685
+          - 686
+          - 681
+          - 682
+          - 687
+>>>>>>> origin/staging-stable
           - 683
           - 688
           - 684
           - 689
+<<<<<<< HEAD
           - 685
           - 690
+=======
+>>>>>>> origin/staging-stable
           showEnts: False
           occludes: True
 - proto: Shredder
   entities:
+<<<<<<< HEAD
   - uid: 1121
+=======
+  - uid: 1117
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,14.5
 - proto: SignalButton
   entities:
+<<<<<<< HEAD
   - uid: 1122
+=======
+  - uid: 1118
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,21.5
     - type: DeviceNetwork
+<<<<<<< HEAD
       address: 1AFE-FBE8
+=======
+      address: 7FCB-55D3
+>>>>>>> origin/staging-stable
     - type: DeviceLinkSource
       linkedPorts:
         fe3f3bc0-8f79-4e87-ada5-414757816da4:
         - - Pressed
           - Toggle
+<<<<<<< HEAD
   - uid: 1123
+=======
+  - uid: 1119
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,21.5
     - type: DeviceNetwork
+<<<<<<< HEAD
       address: 60A7-8A54
+=======
+      address: 4670-721B
+>>>>>>> origin/staging-stable
     - type: DeviceLinkSource
       linkedPorts:
         2700daaa-75c1-491b-a6c9-c27816b5f05f:
@@ -8374,7 +10997,11 @@ entities:
           - Toggle
 - proto: SignCargoDock
   entities:
+<<<<<<< HEAD
   - uid: 1124
+=======
+  - uid: 1120
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8382,7 +11009,11 @@ entities:
       pos: 15.5,23.5
 - proto: SignHydro1
   entities:
+<<<<<<< HEAD
   - uid: 1125
+=======
+  - uid: 1121
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8390,19 +11021,31 @@ entities:
       pos: 13.5,7.5
 - proto: SinkWide
   entities:
+<<<<<<< HEAD
   - uid: 1126
+=======
+  - uid: 1122
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 12.5,9.5
+<<<<<<< HEAD
   - uid: 1127
+=======
+  - uid: 1123
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 12.5,8.5
+<<<<<<< HEAD
   - uid: 1128
+=======
+  - uid: 1124
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8410,7 +11053,11 @@ entities:
       pos: 13.5,5.5
 - proto: SMESAdvanced
   entities:
+<<<<<<< HEAD
   - uid: 1129
+=======
+  - uid: 1125
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8418,484 +11065,807 @@ entities:
     - type: DeviceNetwork
       transmitFrequency: 1621
       receiveFrequency: 1621
+<<<<<<< HEAD
       address: SMS-2EB3-DF26
 - proto: SolarPanel
   entities:
   - uid: 1130
+=======
+      address: SMS-1A32-B544
+- proto: SolarPanel
+  entities:
+  - uid: 1126
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,11.5
+<<<<<<< HEAD
   - uid: 1131
+=======
+  - uid: 1127
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,12.5
+<<<<<<< HEAD
   - uid: 1132
+=======
+  - uid: 1128
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,13.5
+<<<<<<< HEAD
   - uid: 1133
+=======
+  - uid: 1129
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,14.5
+<<<<<<< HEAD
   - uid: 1134
+=======
+  - uid: 1130
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,15.5
+<<<<<<< HEAD
   - uid: 1135
+=======
+  - uid: 1131
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,16.5
+<<<<<<< HEAD
   - uid: 1136
+=======
+  - uid: 1132
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,17.5
+<<<<<<< HEAD
   - uid: 1137
+=======
+  - uid: 1133
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,18.5
+<<<<<<< HEAD
   - uid: 1138
+=======
+  - uid: 1134
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,19.5
+<<<<<<< HEAD
   - uid: 1139
+=======
+  - uid: 1135
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,20.5
+<<<<<<< HEAD
   - uid: 1140
+=======
+  - uid: 1136
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,20.5
+<<<<<<< HEAD
   - uid: 1141
+=======
+  - uid: 1137
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,19.5
+<<<<<<< HEAD
   - uid: 1142
+=======
+  - uid: 1138
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,18.5
+<<<<<<< HEAD
   - uid: 1143
+=======
+  - uid: 1139
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,17.5
+<<<<<<< HEAD
   - uid: 1144
+=======
+  - uid: 1140
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,16.5
+<<<<<<< HEAD
   - uid: 1145
+=======
+  - uid: 1141
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,15.5
+<<<<<<< HEAD
   - uid: 1146
+=======
+  - uid: 1142
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,14.5
+<<<<<<< HEAD
   - uid: 1147
+=======
+  - uid: 1143
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,13.5
+<<<<<<< HEAD
   - uid: 1148
+=======
+  - uid: 1144
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,12.5
+<<<<<<< HEAD
   - uid: 1149
+=======
+  - uid: 1145
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,11.5
+<<<<<<< HEAD
   - uid: 1150
+=======
+  - uid: 1146
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,20.5
+<<<<<<< HEAD
   - uid: 1151
+=======
+  - uid: 1147
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,19.5
+<<<<<<< HEAD
   - uid: 1152
+=======
+  - uid: 1148
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,18.5
+<<<<<<< HEAD
   - uid: 1153
+=======
+  - uid: 1149
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,17.5
+<<<<<<< HEAD
   - uid: 1154
+=======
+  - uid: 1150
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,16.5
+<<<<<<< HEAD
   - uid: 1155
+=======
+  - uid: 1151
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,15.5
+<<<<<<< HEAD
   - uid: 1156
+=======
+  - uid: 1152
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,14.5
+<<<<<<< HEAD
   - uid: 1157
+=======
+  - uid: 1153
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,13.5
+<<<<<<< HEAD
   - uid: 1158
+=======
+  - uid: 1154
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,12.5
+<<<<<<< HEAD
   - uid: 1159
+=======
+  - uid: 1155
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,11.5
+<<<<<<< HEAD
   - uid: 1160
+=======
+  - uid: 1156
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,20.5
+<<<<<<< HEAD
   - uid: 1161
+=======
+  - uid: 1157
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,19.5
+<<<<<<< HEAD
   - uid: 1162
+=======
+  - uid: 1158
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,18.5
+<<<<<<< HEAD
   - uid: 1163
+=======
+  - uid: 1159
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,17.5
+<<<<<<< HEAD
   - uid: 1164
+=======
+  - uid: 1160
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,16.5
+<<<<<<< HEAD
   - uid: 1165
+=======
+  - uid: 1161
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,15.5
+<<<<<<< HEAD
   - uid: 1166
+=======
+  - uid: 1162
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,14.5
+<<<<<<< HEAD
   - uid: 1167
+=======
+  - uid: 1163
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,13.5
+<<<<<<< HEAD
   - uid: 1168
+=======
+  - uid: 1164
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,12.5
+<<<<<<< HEAD
   - uid: 1169
+=======
+  - uid: 1165
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,11.5
+<<<<<<< HEAD
   - uid: 1170
+=======
+  - uid: 1166
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,9.5
+<<<<<<< HEAD
   - uid: 1171
+=======
+  - uid: 1167
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,8.5
+<<<<<<< HEAD
   - uid: 1172
+=======
+  - uid: 1168
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,7.5
+<<<<<<< HEAD
   - uid: 1173
+=======
+  - uid: 1169
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,6.5
+<<<<<<< HEAD
   - uid: 1174
+=======
+  - uid: 1170
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,5.5
+<<<<<<< HEAD
   - uid: 1175
+=======
+  - uid: 1171
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,4.5
+<<<<<<< HEAD
   - uid: 1176
+=======
+  - uid: 1172
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,3.5
+<<<<<<< HEAD
   - uid: 1177
+=======
+  - uid: 1173
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,2.5
+<<<<<<< HEAD
   - uid: 1178
+=======
+  - uid: 1174
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,1.5
+<<<<<<< HEAD
   - uid: 1179
+=======
+  - uid: 1175
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -17.5,0.5
+<<<<<<< HEAD
   - uid: 1180
+=======
+  - uid: 1176
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,0.5
+<<<<<<< HEAD
   - uid: 1181
+=======
+  - uid: 1177
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,1.5
+<<<<<<< HEAD
   - uid: 1182
+=======
+  - uid: 1178
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,3.5
+<<<<<<< HEAD
   - uid: 1183
+=======
+  - uid: 1179
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,4.5
+<<<<<<< HEAD
   - uid: 1184
+=======
+  - uid: 1180
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,5.5
+<<<<<<< HEAD
   - uid: 1185
+=======
+  - uid: 1181
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,6.5
+<<<<<<< HEAD
   - uid: 1186
+=======
+  - uid: 1182
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,7.5
+<<<<<<< HEAD
   - uid: 1187
+=======
+  - uid: 1183
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,8.5
+<<<<<<< HEAD
   - uid: 1188
+=======
+  - uid: 1184
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,9.5
+<<<<<<< HEAD
   - uid: 1189
+=======
+  - uid: 1185
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -15.5,2.5
+<<<<<<< HEAD
   - uid: 1190
+=======
+  - uid: 1186
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,9.5
+<<<<<<< HEAD
   - uid: 1191
+=======
+  - uid: 1187
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,8.5
+<<<<<<< HEAD
   - uid: 1192
+=======
+  - uid: 1188
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,7.5
+<<<<<<< HEAD
   - uid: 1193
+=======
+  - uid: 1189
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,6.5
+<<<<<<< HEAD
   - uid: 1194
+=======
+  - uid: 1190
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,5.5
+<<<<<<< HEAD
   - uid: 1195
+=======
+  - uid: 1191
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,4.5
+<<<<<<< HEAD
   - uid: 1196
+=======
+  - uid: 1192
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,3.5
+<<<<<<< HEAD
   - uid: 1197
+=======
+  - uid: 1193
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,2.5
+<<<<<<< HEAD
   - uid: 1198
+=======
+  - uid: 1194
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,1.5
+<<<<<<< HEAD
   - uid: 1199
+=======
+  - uid: 1195
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -13.5,0.5
+<<<<<<< HEAD
   - uid: 1200
+=======
+  - uid: 1196
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,0.5
+<<<<<<< HEAD
   - uid: 1201
+=======
+  - uid: 1197
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,1.5
+<<<<<<< HEAD
   - uid: 1202
+=======
+  - uid: 1198
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,2.5
+<<<<<<< HEAD
   - uid: 1203
+=======
+  - uid: 1199
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,3.5
+<<<<<<< HEAD
   - uid: 1204
+=======
+  - uid: 1200
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,4.5
+<<<<<<< HEAD
   - uid: 1205
+=======
+  - uid: 1201
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,5.5
+<<<<<<< HEAD
   - uid: 1206
+=======
+  - uid: 1202
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,6.5
+<<<<<<< HEAD
   - uid: 1207
+=======
+  - uid: 1203
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,7.5
+<<<<<<< HEAD
   - uid: 1208
+=======
+  - uid: 1204
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -11.5,8.5
+<<<<<<< HEAD
   - uid: 1209
+=======
+  - uid: 1205
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8903,33 +11873,53 @@ entities:
       pos: -11.5,9.5
 - proto: SolarTracker
   entities:
+<<<<<<< HEAD
   - uid: 1210
+=======
+  - uid: 1206
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -18.5,10.5
 - proto: StationAnchor
   entities:
+<<<<<<< HEAD
   - uid: 1211
+=======
+  - uid: 1207
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,6.5
 - proto: SteelBench
   entities:
+<<<<<<< HEAD
   - uid: 1212
+=======
+  - uid: 1208
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 14.5,14.5
+<<<<<<< HEAD
   - uid: 1213
+=======
+  - uid: 1209
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 16.5,14.5
+<<<<<<< HEAD
   - uid: 1214
+=======
+  - uid: 1210
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8937,56 +11927,92 @@ entities:
       pos: 15.5,14.5
 - proto: SubstationBasic
   entities:
+<<<<<<< HEAD
   - uid: 1215
+=======
+  - uid: 1211
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,11.5
 - proto: TableCounterMetal
   entities:
+<<<<<<< HEAD
   - uid: 1216
+=======
+  - uid: 1212
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,12.5
+<<<<<<< HEAD
   - uid: 1217
+=======
+  - uid: 1213
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,11.5
+<<<<<<< HEAD
   - uid: 1218
+=======
+  - uid: 1214
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,10.5
+<<<<<<< HEAD
   - uid: 1219
+=======
+  - uid: 1215
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 13.5,12.5
+<<<<<<< HEAD
   - uid: 1220
+=======
+  - uid: 1216
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 14.5,16.5
+<<<<<<< HEAD
   - uid: 1221
+=======
+  - uid: 1217
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 15.5,16.5
+<<<<<<< HEAD
   - uid: 1222
+=======
+  - uid: 1218
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 16.5,16.5
+<<<<<<< HEAD
   - uid: 1223
+=======
+  - uid: 1219
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -8994,13 +12020,21 @@ entities:
       pos: -4.5,13.5
 - proto: TableCounterWood
   entities:
+<<<<<<< HEAD
   - uid: 1224
+=======
+  - uid: 1220
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 1.5,9.5
+<<<<<<< HEAD
   - uid: 1225
+=======
+  - uid: 1221
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9008,43 +12042,71 @@ entities:
       pos: 0.5,9.5
 - proto: TableReinforced
   entities:
+<<<<<<< HEAD
   - uid: 1226
+=======
+  - uid: 1222
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,4.5
+<<<<<<< HEAD
   - uid: 1227
+=======
+  - uid: 1223
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,3.5
+<<<<<<< HEAD
   - uid: 1228
+=======
+  - uid: 1224
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 12.5,2.5
+<<<<<<< HEAD
   - uid: 1229
+=======
+  - uid: 1225
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 15.5,4.5
+<<<<<<< HEAD
   - uid: 1230
+=======
+  - uid: 1226
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 15.5,3.5
+<<<<<<< HEAD
   - uid: 1231
+=======
+  - uid: 1227
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 15.5,2.5
+<<<<<<< HEAD
   - uid: 1232
+=======
+  - uid: 1228
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9052,31 +12114,51 @@ entities:
       pos: 13.5,1.5
 - proto: TableReinforcedGlass
   entities:
+<<<<<<< HEAD
   - uid: 1233
+=======
+  - uid: 1229
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 4.5,2.5
+<<<<<<< HEAD
   - uid: 1234
+=======
+  - uid: 1230
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 10.5,2.5
+<<<<<<< HEAD
   - uid: 1235
+=======
+  - uid: 1231
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 7.5,2.5
+<<<<<<< HEAD
   - uid: 1236
+=======
+  - uid: 1232
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 5.5,5.5
+<<<<<<< HEAD
   - uid: 1237
+=======
+  - uid: 1233
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9084,55 +12166,91 @@ entities:
       pos: 9.5,5.5
 - proto: TableWood
   entities:
+<<<<<<< HEAD
   - uid: 1238
+=======
+  - uid: 1234
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,20.5
+<<<<<<< HEAD
   - uid: 1239
+=======
+  - uid: 1235
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,19.5
+<<<<<<< HEAD
   - uid: 1240
+=======
+  - uid: 1236
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,18.5
+<<<<<<< HEAD
   - uid: 1241
+=======
+  - uid: 1237
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 1.5,20.5
+<<<<<<< HEAD
   - uid: 1242
+=======
+  - uid: 1238
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.5,20.5
+<<<<<<< HEAD
   - uid: 1243
+=======
+  - uid: 1239
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,17.5
+<<<<<<< HEAD
   - uid: 1244
+=======
+  - uid: 1240
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 3.5,15.5
+<<<<<<< HEAD
   - uid: 1245
+=======
+  - uid: 1241
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 3.5,14.5
+<<<<<<< HEAD
   - uid: 1246
+=======
+  - uid: 1242
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9140,33 +12258,55 @@ entities:
       pos: 3.5,13.5
 - proto: ToyFigurineQueen
   entities:
+<<<<<<< HEAD
   - uid: 1247
+=======
+  - uid: 1243
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.5848312,14.180645
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 47B2-21EC
 - proto: ToyFigurineSpaceDragon
   entities:
   - uid: 1248
+=======
+      address: 0171-A244
+- proto: ToyFigurineSpaceDragon
+  entities:
+  - uid: 1244
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.4754562,15.19627
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 0AFD-5EA9
 - proto: ToySoundMakerSpawner90
   entities:
   - uid: 1249
+=======
+      address: 397A-FC2D
+- proto: ToySoundMakerSpawner90
+  entities:
+  - uid: 1245
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
       pos: 3.5,15.5
+<<<<<<< HEAD
   - uid: 1250
+=======
+  - uid: 1246
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9174,14 +12314,22 @@ entities:
       pos: 3.5,14.5
 - proto: ToySword
   entities:
+<<<<<<< HEAD
   - uid: 1251
+=======
+  - uid: 1247
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.6317062,14.149395
 - proto: ToyWeaponSpawner90
   entities:
+<<<<<<< HEAD
   - uid: 1252
+=======
+  - uid: 1248
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9189,13 +12337,21 @@ entities:
       pos: 3.5,13.5
 - proto: TwoWayLever
   entities:
+<<<<<<< HEAD
   - uid: 1253
+=======
+  - uid: 1249
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,20.5
     - type: DeviceNetwork
+<<<<<<< HEAD
       address: 4F88-47E4
+=======
+      address: 490C-20AA
+>>>>>>> origin/staging-stable
     - type: DeviceLinkSource
       linkedPorts:
         f5bf1be2-79a5-4a70-b50a-d6bcf6c4cb40:
@@ -9226,13 +12382,21 @@ entities:
           - Forward
         - - Middle
           - Off
+<<<<<<< HEAD
   - uid: 1254
+=======
+  - uid: 1250
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,20.5
     - type: DeviceNetwork
+<<<<<<< HEAD
       address: 515E-EB44
+=======
+      address: 393B-E832
+>>>>>>> origin/staging-stable
     - type: DeviceLinkSource
       linkedPorts:
         dcb55842-3aa3-4ada-8b5f-7c20934c077e:
@@ -9265,7 +12429,11 @@ entities:
           - Off
 - proto: VendingMachineChefvend
   entities:
+<<<<<<< HEAD
   - uid: 1255
+=======
+  - uid: 1251
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9274,7 +12442,11 @@ entities:
       wireSeed: 1905844515
 - proto: VendingMachineCigs
   entities:
+<<<<<<< HEAD
   - uid: 1256
+=======
+  - uid: 1252
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9283,7 +12455,11 @@ entities:
       wireSeed: 1501214284
 - proto: VendingMachineDinnerware
   entities:
+<<<<<<< HEAD
   - uid: 1257
+=======
+  - uid: 1253
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9292,7 +12468,11 @@ entities:
       wireSeed: 1725300005
 - proto: VendingMachineDiscount
   entities:
+<<<<<<< HEAD
   - uid: 1258
+=======
+  - uid: 1254
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9301,7 +12481,11 @@ entities:
       wireSeed: 447585444
 - proto: VendingMachineSoda
   entities:
+<<<<<<< HEAD
   - uid: 1259
+=======
+  - uid: 1255
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -9310,757 +12494,1366 @@ entities:
       wireSeed: 930826657
 - proto: WallReinforced
   entities:
+<<<<<<< HEAD
   - uid: 1260
+=======
+  - uid: 1256
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,14.5
+<<<<<<< HEAD
   - uid: 1261
+=======
+  - uid: 1257
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,0.5
+<<<<<<< HEAD
   - uid: 1262
+=======
+  - uid: 1258
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 1.5,0.5
+<<<<<<< HEAD
   - uid: 1263
+=======
+  - uid: 1259
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,0.5
+<<<<<<< HEAD
   - uid: 1264
+=======
+  - uid: 1260
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,0.5
+<<<<<<< HEAD
   - uid: 1265
+=======
+  - uid: 1261
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,0.5
+<<<<<<< HEAD
   - uid: 1266
+=======
+  - uid: 1262
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 13.5,0.5
+<<<<<<< HEAD
   - uid: 1267
+=======
+  - uid: 1263
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 14.5,0.5
+<<<<<<< HEAD
   - uid: 1268
+=======
+  - uid: 1264
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,0.5
+<<<<<<< HEAD
   - uid: 1269
+=======
+  - uid: 1265
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,1.5
+<<<<<<< HEAD
   - uid: 1270
+=======
+  - uid: 1266
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,0.5
+<<<<<<< HEAD
   - uid: 1271
+=======
+  - uid: 1267
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,1.5
+<<<<<<< HEAD
   - uid: 1272
+=======
+  - uid: 1268
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,2.5
+<<<<<<< HEAD
   - uid: 1273
+=======
+  - uid: 1269
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,3.5
+<<<<<<< HEAD
   - uid: 1274
+=======
+  - uid: 1270
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,4.5
+<<<<<<< HEAD
   - uid: 1275
+=======
+  - uid: 1271
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,5.5
+<<<<<<< HEAD
   - uid: 1276
+=======
+  - uid: 1272
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,6.5
+<<<<<<< HEAD
   - uid: 1277
+=======
+  - uid: 1273
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,7.5
+<<<<<<< HEAD
   - uid: 1278
+=======
+  - uid: 1274
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,4.5
+<<<<<<< HEAD
   - uid: 1279
+=======
+  - uid: 1275
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -3.5,21.5
+<<<<<<< HEAD
   - uid: 1280
+=======
+  - uid: 1276
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,21.5
+<<<<<<< HEAD
   - uid: 1281
+=======
+  - uid: 1277
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,5.5
+<<<<<<< HEAD
   - uid: 1282
+=======
+  - uid: 1278
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,7.5
+<<<<<<< HEAD
   - uid: 1283
+=======
+  - uid: 1279
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 13.5,7.5
+<<<<<<< HEAD
   - uid: 1284
+=======
+  - uid: 1280
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,7.5
+<<<<<<< HEAD
   - uid: 1285
+=======
+  - uid: 1281
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,0.5
+<<<<<<< HEAD
   - uid: 1286
+=======
+  - uid: 1282
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,7.5
+<<<<<<< HEAD
   - uid: 1287
+=======
+  - uid: 1283
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 17.5,7.5
+<<<<<<< HEAD
   - uid: 1288
+=======
+  - uid: 1284
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,4.5
+<<<<<<< HEAD
   - uid: 1289
+=======
+  - uid: 1285
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,5.5
+<<<<<<< HEAD
   - uid: 1290
+=======
+  - uid: 1286
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,7.5
+<<<<<<< HEAD
   - uid: 1291
+=======
+  - uid: 1287
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,8.5
+<<<<<<< HEAD
   - uid: 1292
+=======
+  - uid: 1288
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,7.5
+<<<<<<< HEAD
   - uid: 1293
+=======
+  - uid: 1289
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,5.5
+<<<<<<< HEAD
   - uid: 1294
+=======
+  - uid: 1290
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 1.5,7.5
+<<<<<<< HEAD
   - uid: 1295
+=======
+  - uid: 1291
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,7.5
+<<<<<<< HEAD
   - uid: 1296
+=======
+  - uid: 1292
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,7.5
+<<<<<<< HEAD
   - uid: 1297
+=======
+  - uid: 1293
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,1.5
+<<<<<<< HEAD
   - uid: 1298
+=======
+  - uid: 1294
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,4.5
+<<<<<<< HEAD
   - uid: 1299
+=======
+  - uid: 1295
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,3.5
+<<<<<<< HEAD
   - uid: 1300
+=======
+  - uid: 1296
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,2.5
+<<<<<<< HEAD
   - uid: 1301
+=======
+  - uid: 1297
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,0.5
+<<<<<<< HEAD
   - uid: 1302
+=======
+  - uid: 1298
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -3.5,0.5
+<<<<<<< HEAD
   - uid: 1303
+=======
+  - uid: 1299
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,7.5
+<<<<<<< HEAD
   - uid: 1304
+=======
+  - uid: 1300
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,21.5
+<<<<<<< HEAD
   - uid: 1305
+=======
+  - uid: 1301
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -3.5,4.5
+<<<<<<< HEAD
   - uid: 1306
+=======
+  - uid: 1302
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,4.5
+<<<<<<< HEAD
   - uid: 1307
+=======
+  - uid: 1303
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,4.5
+<<<<<<< HEAD
   - uid: 1308
+=======
+  - uid: 1304
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,2.5
+<<<<<<< HEAD
   - uid: 1309
+=======
+  - uid: 1305
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,0.5
+<<<<<<< HEAD
   - uid: 1310
+=======
+  - uid: 1306
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,1.5
+<<<<<<< HEAD
   - uid: 1311
+=======
+  - uid: 1307
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,3.5
+<<<<<<< HEAD
   - uid: 1312
+=======
+  - uid: 1308
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,21.5
+<<<<<<< HEAD
   - uid: 1313
+=======
+  - uid: 1309
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,21.5
+<<<<<<< HEAD
   - uid: 1314
+=======
+  - uid: 1310
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -4.5,12.5
+<<<<<<< HEAD
   - uid: 1315
+=======
+  - uid: 1311
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,12.5
+<<<<<<< HEAD
   - uid: 1316
+=======
+  - uid: 1312
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,13.5
+<<<<<<< HEAD
   - uid: 1317
+=======
+  - uid: 1313
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,13.5
+<<<<<<< HEAD
   - uid: 1318
+=======
+  - uid: 1314
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,13.5
+<<<<<<< HEAD
   - uid: 1319
+=======
+  - uid: 1315
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 17.5,13.5
+<<<<<<< HEAD
   - uid: 1320
+=======
+  - uid: 1316
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 16.5,13.5
+<<<<<<< HEAD
   - uid: 1321
+=======
+  - uid: 1317
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 14.5,13.5
+<<<<<<< HEAD
   - uid: 1322
+=======
+  - uid: 1318
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 13.5,13.5
+<<<<<<< HEAD
   - uid: 1323
+=======
+  - uid: 1319
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,13.5
+<<<<<<< HEAD
   - uid: 1324
+=======
+  - uid: 1320
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,9.5
+<<<<<<< HEAD
   - uid: 1325
+=======
+  - uid: 1321
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,10.5
+<<<<<<< HEAD
   - uid: 1326
+=======
+  - uid: 1322
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,11.5
+<<<<<<< HEAD
   - uid: 1327
+=======
+  - uid: 1323
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,12.5
+<<<<<<< HEAD
   - uid: 1328
+=======
+  - uid: 1324
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,21.5
+<<<<<<< HEAD
   - uid: 1329
+=======
+  - uid: 1325
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,20.5
+<<<<<<< HEAD
   - uid: 1330
+=======
+  - uid: 1326
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,19.5
+<<<<<<< HEAD
   - uid: 1331
+=======
+  - uid: 1327
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,18.5
+<<<<<<< HEAD
   - uid: 1332
+=======
+  - uid: 1328
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,17.5
+<<<<<<< HEAD
   - uid: 1333
+=======
+  - uid: 1329
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,16.5
+<<<<<<< HEAD
   - uid: 1334
+=======
+  - uid: 1330
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -8.5,11.5
+<<<<<<< HEAD
   - uid: 1335
+=======
+  - uid: 1331
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,12.5
+<<<<<<< HEAD
   - uid: 1336
+=======
+  - uid: 1332
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 0.5,21.5
+<<<<<<< HEAD
   - uid: 1337
+=======
+  - uid: 1333
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,18.5
+<<<<<<< HEAD
   - uid: 1338
+=======
+  - uid: 1334
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,17.5
+<<<<<<< HEAD
   - uid: 1339
+=======
+  - uid: 1335
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,16.5
+<<<<<<< HEAD
   - uid: 1340
+=======
+  - uid: 1336
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,15.5
+<<<<<<< HEAD
   - uid: 1341
+=======
+  - uid: 1337
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,14.5
+<<<<<<< HEAD
   - uid: 1342
+=======
+  - uid: 1338
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,13.5
+<<<<<<< HEAD
   - uid: 1343
+=======
+  - uid: 1339
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,12.5
+<<<<<<< HEAD
   - uid: 1344
+=======
+  - uid: 1340
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,19.5
+<<<<<<< HEAD
   - uid: 1345
+=======
+  - uid: 1341
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -3.5,12.5
+<<<<<<< HEAD
   - uid: 1346
+=======
+  - uid: 1342
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -5.5,20.5
+<<<<<<< HEAD
   - uid: 1347
+=======
+  - uid: 1343
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,4.5
+<<<<<<< HEAD
   - uid: 1348
+=======
+  - uid: 1344
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,6.5
+<<<<<<< HEAD
   - uid: 1349
+=======
+  - uid: 1345
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,7.5
+<<<<<<< HEAD
   - uid: 1350
+=======
+  - uid: 1346
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,5.5
+<<<<<<< HEAD
   - uid: 1351
+=======
+  - uid: 1347
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,8.5
+<<<<<<< HEAD
   - uid: 1352
+=======
+  - uid: 1348
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,9.5
+<<<<<<< HEAD
   - uid: 1353
+=======
+  - uid: 1349
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,11.5
+<<<<<<< HEAD
   - uid: 1354
+=======
+  - uid: 1350
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -6.5,12.5
+<<<<<<< HEAD
   - uid: 1355
+=======
+  - uid: 1351
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,14.5
+<<<<<<< HEAD
   - uid: 1356
+=======
+  - uid: 1352
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -0.5,15.5
+<<<<<<< HEAD
   - uid: 1357
+=======
+  - uid: 1353
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 1.5,21.5
+<<<<<<< HEAD
   - uid: 1358
+=======
+  - uid: 1354
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.5,21.5
+<<<<<<< HEAD
   - uid: 1359
+=======
+  - uid: 1355
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.5,21.5
+<<<<<<< HEAD
   - uid: 1360
+=======
+  - uid: 1356
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,21.5
+<<<<<<< HEAD
   - uid: 1361
+=======
+  - uid: 1357
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 5.5,21.5
+<<<<<<< HEAD
   - uid: 1362
+=======
+  - uid: 1358
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,20.5
+<<<<<<< HEAD
   - uid: 1363
+=======
+  - uid: 1359
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -7.5,9.5
+<<<<<<< HEAD
   - uid: 1364
+=======
+  - uid: 1360
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -7.5,11.5
+<<<<<<< HEAD
   - uid: 1365
+=======
+  - uid: 1361
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -8.5,9.5
+<<<<<<< HEAD
   - uid: 1366
+=======
+  - uid: 1362
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,15.5
+<<<<<<< HEAD
   - uid: 1367
+=======
+  - uid: 1363
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,14.5
+<<<<<<< HEAD
   - uid: 1368
+=======
+  - uid: 1364
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,13.5
+<<<<<<< HEAD
   - uid: 1369
+=======
+  - uid: 1365
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,10.5
+<<<<<<< HEAD
   - uid: 1370
+=======
+  - uid: 1366
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,9.5
+<<<<<<< HEAD
   - uid: 1371
+=======
+  - uid: 1367
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,8.5
+<<<<<<< HEAD
   - uid: 1372
+=======
+  - uid: 1368
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 4.5,7.5
+<<<<<<< HEAD
   - uid: 1373
+=======
+  - uid: 1369
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 3.5,7.5
+<<<<<<< HEAD
   - uid: 1374
+=======
+  - uid: 1370
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,7.5
+<<<<<<< HEAD
   - uid: 1375
+=======
+  - uid: 1371
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,8.5
+<<<<<<< HEAD
   - uid: 1376
+=======
+  - uid: 1372
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,9.5
+<<<<<<< HEAD
   - uid: 1377
+=======
+  - uid: 1373
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,10.5
+<<<<<<< HEAD
   - uid: 1378
+=======
+  - uid: 1374
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,11.5
+<<<<<<< HEAD
   - uid: 1379
+=======
+  - uid: 1375
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,12.5
+<<<<<<< HEAD
   - uid: 1380
+=======
+  - uid: 1376
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,13.5
+<<<<<<< HEAD
   - uid: 1381
+=======
+  - uid: 1377
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 6.5,21.5
+<<<<<<< HEAD
   - uid: 1382
+=======
+  - uid: 1378
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 7.5,21.5
+<<<<<<< HEAD
   - uid: 1383
+=======
+  - uid: 1379
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 8.5,21.5
+<<<<<<< HEAD
   - uid: 1384
+=======
+  - uid: 1380
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 9.5,21.5
+<<<<<<< HEAD
   - uid: 1385
+=======
+  - uid: 1381
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 10.5,21.5
+<<<<<<< HEAD
   - uid: 1386
+=======
+  - uid: 1382
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,21.5
+<<<<<<< HEAD
   - uid: 1387
+=======
+  - uid: 1383
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,14.5
+<<<<<<< HEAD
   - uid: 1388
+=======
+  - uid: 1384
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,15.5
+<<<<<<< HEAD
   - uid: 1389
+=======
+  - uid: 1385
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,16.5
+<<<<<<< HEAD
   - uid: 1390
+=======
+  - uid: 1386
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 11.5,17.5
+<<<<<<< HEAD
   - uid: 1391
+=======
+  - uid: 1387
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,21.5
+<<<<<<< HEAD
   - uid: 1392
+=======
+  - uid: 1388
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,21.5
+<<<<<<< HEAD
   - uid: 1393
+=======
+  - uid: 1389
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 19.5,20.5
+<<<<<<< HEAD
   - uid: 1394
+=======
+  - uid: 1390
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -3.5,2.5
+<<<<<<< HEAD
   - uid: 1395
+=======
+  - uid: 1391
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -2.5,2.5
+<<<<<<< HEAD
   - uid: 1396
+=======
+  - uid: 1392
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: -1.5,2.5
+<<<<<<< HEAD
   - uid: 1397
+=======
+  - uid: 1393
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,23.5
+<<<<<<< HEAD
   - uid: 1398
+=======
+  - uid: 1394
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,22.5
+<<<<<<< HEAD
   - uid: 1399
+=======
+  - uid: 1395
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,21.5
+<<<<<<< HEAD
   - uid: 1400
+=======
+  - uid: 1396
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,21.5
+<<<<<<< HEAD
   - uid: 1401
+=======
+  - uid: 1397
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,22.5
+<<<<<<< HEAD
   - uid: 1402
+=======
+  - uid: 1398
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,23.5
+<<<<<<< HEAD
   - uid: 1403
+=======
+  - uid: 1399
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,23.5
+<<<<<<< HEAD
   - uid: 1404
+=======
+  - uid: 1400
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 12.5,22.5
 - proto: WaterCooler
   entities:
+<<<<<<< HEAD
   - uid: 1405
+=======
+  - uid: 1401
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 18.5,14.5
+<<<<<<< HEAD
+=======
+    - type: ContainerContainer
+      containers:
+        bin-container: !type:Container
+          ents: []
+          showEnts: False
+          occludes: True
+        paper_label: !type:ContainerSlot
+          ent: null
+          showEnts: False
+          occludes: True
+>>>>>>> origin/staging-stable
     - type: Construction
       defaultTarget: null
 - proto: WaterTankHighCapacity
   entities:
+<<<<<<< HEAD
   - uid: 1406
+=======
+  - uid: 1402
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 15.5,12.5
 - proto: WawaPlushie
   entities:
+<<<<<<< HEAD
   - uid: 1407
+=======
+  - uid: 1403
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       pos: 2.0157301,20.555794
 - proto: Windoor
   entities:
+<<<<<<< HEAD
   - uid: 1408
+=======
+  - uid: 1404
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -10068,10 +13861,17 @@ entities:
       pos: 3.5,16.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 643A-EC0C
     - type: Wires
       wireSeed: 435135746
   - uid: 1409
+=======
+      address: 3FEF-A190
+    - type: Wires
+      wireSeed: 435135746
+  - uid: 1405
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -10079,10 +13879,17 @@ entities:
       pos: 3.5,17.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 0387-5514
     - type: Wires
       wireSeed: 343584271
   - uid: 1410
+=======
+      address: 76B1-5721
+    - type: Wires
+      wireSeed: 343584271
+  - uid: 1406
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -10090,10 +13897,17 @@ entities:
       pos: 3.5,18.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 43E5-2B8E
     - type: Wires
       wireSeed: 897285818
   - uid: 1411
+=======
+      address: 6328-2CEB
+    - type: Wires
+      wireSeed: 897285818
+  - uid: 1407
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
@@ -10101,30 +13915,50 @@ entities:
       pos: 3.5,19.5
     - type: DeviceNetwork
       receiveFrequency: 1280
+<<<<<<< HEAD
       address: 3451-F327
+=======
+      address: 11EB-CF11
+>>>>>>> origin/staging-stable
     - type: Wires
       wireSeed: 1344641032
 - proto: WindowReinforcedDirectional
   entities:
+<<<<<<< HEAD
   - uid: 1412
+=======
+  - uid: 1408
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 5.5,16.5
+<<<<<<< HEAD
   - uid: 1413
+=======
+  - uid: 1409
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 5.5,17.5
+<<<<<<< HEAD
   - uid: 1414
+=======
+  - uid: 1410
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 5.5,18.5
+<<<<<<< HEAD
   - uid: 1415
+=======
+  - uid: 1411
+>>>>>>> origin/staging-stable
     components:
     - type: Transform
       parent: 1

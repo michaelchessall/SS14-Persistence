@@ -353,6 +353,7 @@
     - Hardsuit
     - HighRiskItem
     - WhitelistChameleon
+
 #Donk Microwave Suit
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseGrandTheftContraband]
@@ -457,3 +458,41 @@
     clothingPrototype: ClothingHeadHelmetHardsuitLeviathan
   - type: StaticPrice
     price: 25000
+
+#SolarSpacer
+- type: entity
+  parent: [ClothingOuterHardsuitBase, BaseEngineeringContraband]
+  id: ClothingOuterHardsuitSolarSpacer
+  name: Solar Spacer hardsuit
+  description: A modified HOS hardsuit designed to brave the trip between thresholds and keep you alive come hell or high water. The original suit shattered getting its designer across in one piece.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Clothing/OuterClothing/Hardsuits/solarspacer.rsi
+  - type: Clothing
+    sprite: _Persistence14/Clothing/OuterClothing/Hardsuits/solarspacer.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.05
+    lowPressureMultiplier: 1000
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: StaminaResistance
+    damageCoefficient: 0.6
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.3
+        Heat: 0.5
+        Radiation: 0.25
+        Caustic: 0.4
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: HeldSpeedModifier
+  - type: ToggleableClothing
+    clothingPrototype: ClothingHeadHelmetHardsuitSolarSpacer
+  - type: Tag
+    tags:
+    - Hardsuit
+    - WhitelistChameleon

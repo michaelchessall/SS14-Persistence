@@ -1,0 +1,17 @@
+seeds-barley-name = barley
+seeds-hops-name = hops
+seeds-coffee-name = coffee
+seeds-coconut-name = coconut
+seeds-pomegranate-name = pomegranate
+seeds-cranberry-name = cranberry
+seeds-agave-name = agave
+seeds-juniper-name = juniper
+seeds-wormwood-name = wormwood
+seeds-anise-name = anise
+seeds-ginger-name = ginger
+seeds-sarsaparilla-name = sarsaparilla
+seeds-cinchona-name = cinchona
+seeds-mint-name = mint
+seeds-frostmint-name = frostmint
+seeds-maltbarley-name = malt barley
+seeds-fireginger-name = fire ginger

@@ -43,7 +43,8 @@
     - IchorCigarettes
     - RaidSuit
     - Hushpup
-    - CombatToolbox
+    - Chameleon
+    - PrecursorDefib
     - MarineM45c
   rewardsToOffer: 2
 
@@ -60,6 +61,7 @@
     - RadioJammer
     - C-20r
     - GlovesNorthStar
-    - Chameleon
+    - GreenHardsuitERTEngineer
+    - GreenHardsuitERTJanitor
   rewardsToOffer: 2
 

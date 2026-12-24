@@ -41,7 +41,7 @@ enabled_crit = true
 flavor_text = true
 punctuation = false
 
-[lore]
+[ps14.lore]
 year_offset = 220
 
 [tips]

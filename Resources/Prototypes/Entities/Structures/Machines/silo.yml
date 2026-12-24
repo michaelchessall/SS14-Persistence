@@ -63,3 +63,5 @@
   - type: WiresPanel
   - type: StaticPrice
     price: 360
+  - type: AccessReader # Added for Persistence14
+  - type: ActivatableUIRequiresAccess

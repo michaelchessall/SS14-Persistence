@@ -6,6 +6,7 @@
   children:
   - Chemicals
   - Drinks
+  - BeverageRecipes
   - EntityRecipes
   - FoodRecipes
   - PlantNutrients #Persistence 14
@@ -16,6 +17,55 @@
   id: Drinks
   name: guide-entry-drinks
   text: "/ServerInfo/Guidebook/ReferenceTables/Drinks.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: BeverageRecipes
+  name: guide-entry-beverage-recipes
+  text: "/ServerInfo/Guidebook/Service/BeverageRecipes.xml"
+  filterEnabled: True
+  children:
+  - BrewedDrinkRecipes
+  - SoftDrinkRecipes
+  - HotDrinkRecipes
+  - MilkDrinkRecipes
+  - CocktailRecipes
+  - OtherDrinkRecipes
+
+- type: guideEntry
+  id: BrewedDrinkRecipes
+  name: guide-entry-brewed-drink-recipes
+  text: "/ServerInfo/Guidebook/Service/BrewedDrinkRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: SoftDrinkRecipes
+  name: guide-entry-soft-drink-recipes
+  text: "/ServerInfo/Guidebook/Service/SoftDrinkRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: HotDrinkRecipes
+  name: guide-entry-hot-drink-recipes
+  text: "/ServerInfo/Guidebook/Service/HotDrinkRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: MilkDrinkRecipes
+  name: guide-entry-milk-drink-recipes
+  text: "/ServerInfo/Guidebook/Service/MilkDrinkRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: CocktailRecipes
+  name: guide-entry-cocktail-recipes
+  text: "/ServerInfo/Guidebook/Service/CocktailRecipes.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: OtherDrinkRecipes
+  name: guide-entry-other-drink-recipes
+  text: "/ServerInfo/Guidebook/Service/OtherDrinkRecipes.xml"
   filterEnabled: True
 
 - type: guideEntry

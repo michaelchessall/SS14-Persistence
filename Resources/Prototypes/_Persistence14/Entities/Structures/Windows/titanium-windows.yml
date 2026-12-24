@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ WindowRCDResistant, BaseDeltaPressureReinforcedGlass ]
+  parent: [BaseDeltaPressureReinforcedGlass, BaseWindowStructure, BaseRCDResistant]
   id: ShuttleWindowTitanium
   name: titanium shuttle window
   components:
@@ -11,17 +11,16 @@
     state: icon
   - type: IconSmooth
     base: swindow
+  - type: Repairable
+    fuelCost: 15
+    doAfterDelay: 3
+  - type: Damageable
+    damageModifierSet: PlasteelMod
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-    - trigger:
-        !type:DamageTrigger
-        damage: 600
+        damage: 144 # 1.2x times as strong as regular shuttle windows.
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -41,6 +40,7 @@
   - type: Construction
     graph: Window
     node: shuttleWindowTitanium
+  # No StructureLeakComponent was put here. Not sure if that was intended, but i think it might end up getting inherited from BaseWindowStructure anyway.
 
 - type: entity
   parent: ShuttleWindowTitanium

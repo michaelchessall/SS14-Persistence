@@ -325,4 +325,296 @@ Entries:
   id: 41
   time: '2026-12-02T00:33:06.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1058
+- author: Cluckers1
+  changes:
+  - message: Added MedTek to cargo market
+    type: Add
+  - message: Added door remote to autolathe
+    type: Add
+  - message: Added adv mag boots, captain sabre, CE belt and handheld crew monitor as a tier 3 industrial research
+    type: Add
+  - message: Added Hyposprays as a tier 3 civ research
+    type: Add
+  - message: added waffle co hardsuits to respective researches
+    type: Add
+  - message: Removed all head lockers from markets
+    type: Remove
+  - message: Changed syndi hypospray to match the regular one
+    type: Tweak
+  id: 42
+  time: '2026-12-02T19:53:48.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1063
+- author: Zetaplx
+  changes:
+  - message: Uninitialized grids should now power up correctly
+    type: Fix
+  id: 43
+  time: '2026-12-03T22:54:19.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1065
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Certain atmospheric conditions no longer prevent plants from exuding gasses.
+    type: Fix
+  id: 44
+  time: '2026-12-03T23:05:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1067
+- author: Zetaplx
+  changes:
+  - message: Personal Cryopods are BACK as a T3 industrial research
+    type: Add
+  id: 45
+  time: '2026-12-03T23:07:06.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1066
+- author: Cluckers1
+  changes:
+  - message: Added personal cryopod boards to the cargo market
+    type: Add
+  id: 46
+  time: '2026-12-03T23:08:08.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1064
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Newly mutated rainbow cannabis should no longer have glitched sprites. This change might not apply to existing rainbow cannabis plants and seeds.
+    type: Fix
+  id: 47
+  time: '2026-12-04T04:59:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1069
+- author: Cluckers1
+  changes:
+  - message: Nerfed Zeds and Watchers slightly, added extra flesh to flesh monstors.
+    type: Tweak
+  id: 48
+  time: '2026-12-04T06:27:13.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1068
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Wallmount thrusters can be properly constructed, and have the correct amount of thrust.
+    type: Fix
+  id: 49
+  time: '2026-12-04T09:05:11.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1070
+- author: Beridot
+  changes:
+  - message: Fixed the mailing unit UI, they were blank before.
+    type: Fix
+  id: 50
+  time: '2026-12-04T20:25:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1073
+- author: Zetaplx
+  changes:
+  - message: Drains no longer delete their contents
+    type: Tweak
+  - message: Drains can be drained into a beaker or other container by interacting with the drain
+    type: Tweak
+  - message: Plungers can now flush a drain at any volume, deleting all contents.
+    type: Tweak
+  id: 51
+  time: '2026-12-05T00:38:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1071
+- author: Nitro2030ce
+  changes:
+  - message: recycler storage ui takeover
+    type: Fix
+  id: 52
+  time: '2026-12-05T23:45:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1075
+- author: Cluckers1
+  changes:
+  - message: Added syndie commander hardsuit to the market.
+    type: Add
+  - message: Removed no slips from market.
+    type: Remove
+  - message: Revamped a lot of market pricings and item tiers.
+    type: Tweak
+  id: 53
+  time: '2026-12-08T15:03:46.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1078
+- author: Zetaplx
+  changes:
+  - message: Flatpackers may now be access locked
+    type: Tweak
+  id: 54
+  time: '2026-12-12T02:08:24.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1080
+- author: Doctor-Slop
+  changes:
+  - message: Shaleez-Etaku plushie . finally
+    type: Add
+  id: 55
+  time: '2026-12-12T02:27:22.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1081
+- author: TheBweepers
+  changes:
+  - message: A new outfit has been made for the NCC Director of Hospitality! Featuring a white cap, and a pimped-up, swagged-out, black-and-white striped dress! You know, for mimes!
+    type: Add
+  id: 56
+  time: '2026-12-12T06:04:23.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1083
+- author: Zetaplx
+  changes:
+  - message: Self Activation artifacts now properly save their next activation time
+    type: Fix
+  - message: Reduced likelihood of Self Activation triggers
+    type: Tweak
+  - message: Reduces volume of all puddle artifact effects
+    type: Tweak
+  - message: Removed polymorph artifact effects from effect tables
+    type: Remove
+  - message: Restores Frezon as a deep artifact node effect
+    type: Add
+  id: 57
+  time: '2026-12-12T06:39:40.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1084
+- author: Summerly56
+  changes:
+  - message: Creating mining walls requires prying instead of screwing
+    type: Tweak
+  id: 58
+  time: '2026-12-12T09:07:51.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1089
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: Windows now have the correct health and resistances, instead of all having the same health as standard windows.
+    type: Fix
+  id: 59
+  time: '2026-12-12T09:11:36.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1082
+- author: Summerly56
+  changes:
+  - message: You can break titanium diagonal shuttle walls
+    type: Fix
+  id: 60
+  time: '2026-12-12T09:16:56.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1090
+- author: Summerly56
+  changes:
+  - message: Holobarriers are solid
+    type: Fix
+  id: 61
+  time: '2026-12-12T09:40:04.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1091
+- author: stinkiestdog
+  changes:
+  - message: Pulling something during a save that is then loaded no longer deletes characters. Grappling hooks are sadly still affected, though.
+    type: Fix
+  id: 62
+  time: '2026-12-13T16:04:07.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1085
+- author: Summerly56
+  changes:
+  - message: You can build stem sinks again
+    type: Fix
+  id: 63
+  time: '2026-12-15T01:58:09.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1094
+- author: Wolfkey-SomeoneElseTookMyUsername
+  changes:
+  - message: The types of crystals that can be created by mixing water, sugar, and ethanol are now consistent with upstream.
+    type: Tweak
+  - message: Mixing enough water, sugar, and ethanol to create multiple crystals no longer only creates one.
+    type: Fix
+  id: 64
+  time: '2026-12-15T04:31:43.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1093
+- author: Nitro2030ce
+  changes:
+  - message: 360 degree light aiming
+    type: Tweak
+  - message: better machine lights
+    type: Tweak
+  - message: floor lights
+    type: Add
+  id: 65
+  time: '2026-12-15T10:02:53.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1097
+- author: Gouzebumps
+  changes:
+  - message: Added the Beverage Brewer, allowing all drink recipes to be crafted from solid ingredients and liquid reagents in automatically scaled batches.
+    type: Add
+  - message: Added 14 new drink crops, including barley, hops, coffee, coconut, pomegranate, cranberry, agave, juniper, wormwood, anise, ginger, sarsaparilla, cinchona, and mint.
+    type: Add
+  - message: Added fully craftable recipes for 166 drinks, including Carbon Dioxide production for soda water and guidebook recipe pages.
+    type: Add
+  id: 66
+  time: '2026-12-15T18:43:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1098
+- author: Cluckers1
+  changes:
+  - message: Added a new tier 3 solar legion hardsuit to the resonance market.
+    type: Add
+  - message: ERT leader hardsuits are now unbaggable.
+    type: Tweak
+  - message: Fixed sprite pathing issue with ATM.
+    type: Fix
+  id: 67
+  time: '2026-12-15T19:47:55.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1100
+- author: Gouzebumps
+  changes:
+  - message: added minTemp to CarbonDioxideCreation
+    type: Tweak
+  id: 68
+  time: '2026-12-15T22:11:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1101
+- author: nathan736
+  changes:
+  - message: Teleporter controller UI is Significantly more user friendly
+    type: Tweak
+  - message: portals now stop you from rapidly teleporting back and forth
+    type: Fix
+  - message: Teleporters now restart when power flickering occurs
+    type: Add
+  - message: removed portal exploit that allowed for unlimited range portals in some edge cases
+    type: Fix
+  id: 69
+  time: '2026-12-15T23:53:09.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1062
+- author: rexf3511-lang
+  changes:
+  - message: YARR!!! Made the pirate revolver equal to the inspector, now its worthy of a pirate captain!
+    type: Tweak
+  id: 70
+  time: '2026-12-16T19:21:58.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1103
+- author: Cluckers1
+  changes:
+  - message: Fixed rumor market oops.
+    type: Fix
+  id: 71
+  time: '2026-12-19T00:11:00.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1106
+- author: Cluckers1
+  changes:
+  - message: Removed all RTGs and generators from rumor maps sorry guys.
+    type: Remove
+  - message: No more guaranteed retro laser pistols or kammerer
+    type: Tweak
+  id: 72
+  time: '2026-12-19T11:28:43.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1112
+- author: Gouzebumps
+  changes:
+  - message: Added Frostmint, Malt Barley, and Fire Ginger mutation variants.
+    type: Add
+  - message: Fixed brewing crops growing without nutrient requirements and their produce being inedible.
+    type: Fix
+  id: 73
+  time: '2026-12-19T11:38:29.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1113
+- author: NuclearCreeperIII
+  changes:
+  - message: HP threshholds for topicals, tricordrazine, etc are now scaled relative to species' HP.
+    type: Tweak
+  - message: Health Analyzers now display their damage in color-coded to convey health thresholds. Total damage reflects mob state thresholds (dead, crit, alive), while damage group colors indicate basic/advanced topical usability.
+    type: Add
+  id: 74
+  time: '2026-12-22T20:57:37.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1115
+- author: JetBalrog
+  changes:
+  - message: Added the "Dream on!" poster. No longer shall the movement merely sleep. Instead, it shall dream of a new, brighter tomorrow.
+    type: Add
+  id: 75
+  time: '2026-12-23T18:51:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1108
 Order: 0
