@@ -61,6 +61,7 @@
 - type: latheRecipePack
   id: SecurityAmmoStatic
   recipes:
+  - BoxShotgunFlare
   - BoxLethalshot
   - BoxShotgunSlug
   - MagazineBoxLightRifle
@@ -166,13 +167,13 @@
 - type: latheRecipePack
   id: SecurityWeapons
   recipes:
+  - WeaponShotgunDoubleBarreled
   - Truncheon
   - WeaponAdvancedLaser
   - WeaponAntiqueLaser
   - WeaponLaserCannon
   - WeaponLaserCarbine
   - WeaponXrayCannon
-  - WeaponTemperatureGun
   - RiotLaserShield
   - CaptainSabre
   - ClothingHandsKnuckleDustersQM

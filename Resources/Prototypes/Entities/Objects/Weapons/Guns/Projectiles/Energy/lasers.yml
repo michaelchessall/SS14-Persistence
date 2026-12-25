@@ -68,7 +68,7 @@
     count: 4 #52 heat damage if you hit all your shots, but narrower spread
     spread: 10
 
-- type: entity
+- type: entity #Persistence Unused
   parent: BulletLaser
   id: BulletLaserMagnum
   categories: [ HideSpawnMenu ]
@@ -92,7 +92,7 @@
   parent: BulletLaser
   id: BulletLaserWindowPiercingMagnum
   categories: [ HideSpawnMenu ]
-  name: magnum window-piercing bolt
+  name: magnum laser bolt
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles_magnum.rsi
@@ -106,7 +106,7 @@
     impactEffect: BulletImpactEffectOrangeDisabler
     damage:
       types:
-        Heat: 20
+        Heat: 30
   - type: Fixtures
     fixtures:
       projectile:

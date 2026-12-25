@@ -29,3 +29,23 @@
     sprite: Objects/Misc/bureaucracy.rsi
     state: paper_dotmatrix_words
     color: Yellow
+
+- type: rumorReward
+  id: EnergyMagnum
+  name: Energy Magnum
+  description: A weapon used by oppressors, gifted to you.
+  price: 2000
+  product: WeaponEnergyMagnum
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/energy_magnum.rsi
+    state: base
+
+- type: rumorReward
+  id: EnergyShotgun
+  name: Energy Shotgun
+  description: "A weapon of mass destruction against us. Use it against them."
+  price: 30000
+  product: WeaponEnergyShotgun
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/energy_shotgun.rsi
+    state: base

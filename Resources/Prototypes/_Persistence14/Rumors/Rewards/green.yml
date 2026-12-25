@@ -142,3 +142,13 @@
     sprite: Objects/Misc/bureaucracy.rsi
     state: paper_dotmatrix_words
     color: Green
+
+- type: rumorReward
+  id: NTLaserGun
+  name: Antique laser pistol
+  description: Nanotrensen has always provided these to their best.
+  price: 20000
+  product: WeaponAntiqueLaser
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/antiquelasergun.rsi
+    state: base
