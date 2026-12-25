@@ -314,16 +314,6 @@
 
 - type: quickPhrase
   parent: BaseServiceLocationPhrase
-  id: LocationJaniOfficePhrase
-  text: station-beacon-janitor-office
-
-- type: quickPhrase
-  parent: BaseServiceLocationPhrase
-  id: LocationJaniClosetPhrase
-  text: station-beacon-janitor-closet
-
-- type: quickPhrase
-  parent: BaseServiceLocationPhrase
   id: LocationReporterPhrase
   text: station-beacon-reporter
 
