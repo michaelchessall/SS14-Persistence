@@ -155,6 +155,8 @@ namespace Content.Client.Stylesheets
 
         public static readonly Color ChatBackgroundColor = Color.FromHex("#25252ADD");
 
+        public const string StyleClassCrewManifestGender = "CrewManifestGender"; //Delta-V - Manifest pronouns
+
         // i'm not sure what the missing symbols were referencing, and this is getting obseleted anyway so:
         public const string ButtonOpenRight = "OpenRight";
         public const string ButtonOpenLeft = "OpenLeft";
@@ -1604,29 +1606,6 @@ namespace Content.Client.Stylesheets
                     .Prop(ContainerButton.StylePropertyStyleBox, new StyleBoxFlat
                     {
                         BackgroundColor = FancyTreeSelectedRowColor,
-                    }),
-
-                // Inset background (News manager, notifications)
-                Element<PanelContainer>().Class("InsetBackground")
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat
-                    {
-                        BackgroundColor = Color.FromHex("#202023"),
-                    }),
-
-                // Default fancy window border styles
-                Element<PanelContainer>().Class("DefaultBorderBottom")
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat
-                    {
-                        BorderColor= Color.FromHex("#3B3E56"),
-                        BorderThickness= new Thickness(0, 0, 0, 1),
-                    }),
-
-
-                Element<PanelContainer>().Class("DefaultBorderTop")
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat
-                    {
-                        BorderColor= Color.FromHex("#3B3E56"),
-                        BorderThickness= new Thickness(0, 1, 0, 0),
                     }),
 
                 // Silicon law edit ui
