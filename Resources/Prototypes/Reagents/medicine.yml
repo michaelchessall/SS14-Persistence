@@ -1415,29 +1415,29 @@
 #            max: 150.0
 #          - !type:MobStateCondition
 #            mobstate: Dead
-#
-#- type: reagent
-#  id: Arcryox
-#  name: reagent-name-arcryox
-#  group: Medicine
-#  desc: reagent-desc-arcryox
-#  physicalDesc: reagent-physical-desc-arcryox
-#  flavor: medicine
-#  color: "#0cbfe9"
-#  worksOnTheDead: true
-#  metabolisms:
-#    Bloodstream:
-#      effects:
-#      - !type:AdjustTemperature
-#        amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
-#      - !type:EvenHealthChange
-#        conditions:
-#        - !type:TemperatureCondition
-#          max: 273.15
-#        damage:
-#          Brute: -3
-#          Burn: -3
-#
+
+- type: reagent
+  id: Arcryox
+  name: reagent-name-arcryox
+  group: Medicine
+  desc: reagent-desc-arcryox
+  physicalDesc: reagent-physical-desc-arcryox
+  flavor: medicine
+  color: "#0cbfe9"
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:AdjustTemperature
+        amount: 80000 # Heats you up as it metabolizes necessitating constant cooling.
+      - !type:EvenHealthChange
+        conditions:
+        - !type:TemperatureCondition
+          max: 273.15
+        damage:
+          Brute: -3
+          Burn: -3
+
 #- type: reagent
 #  id : Aloxadone
 #  name: reagent-name-aloxadone
