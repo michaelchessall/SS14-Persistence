@@ -1,4 +1,6 @@
+using Content.Server._Persistence14.GameTicking;
 using Content.Server.Power.Components;
+using Content.Server.Power.NodeGroups;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -10,6 +12,8 @@ namespace Content.Server.Power.EntitySystems
     {
         [Dependency] private SharedMapSystem _map = default!;
         [Dependency] private EntityQuery<ExtensionCableProviderComponent> _cableProviderQuery = default!;
+
+        bool _initialized = false;
 
         public override void Initialize()
         {
@@ -25,6 +29,31 @@ namespace Content.Server.Power.EntitySystems
             SubscribeLocalEvent<ExtensionCableReceiverComponent, AnchorStateChangedEvent>(OnReceiverAnchorStateChanged);
 
             SubscribeLocalEvent<ExtensionCableProviderComponent, AnchorStateChangedEvent>(OnProviderAnchorStateChanged);
+
+            UpdatesAfter.Add(typeof(PowerNetSystem));
+        }
+
+        public override void Update(float frameTime)
+        {
+            if (_initialized)
+                return;
+
+            var query = EntityQueryEnumerator<ExtensionCableReceiverComponent>();
+
+            while (query.MoveNext(out var uid, out var receiver))
+            {
+                if (TryComp(uid, out PhysicsComponent? physicsComponent))
+                {
+                    receiver.Connectable = physicsComponent.BodyType == BodyType.Static;
+                }
+
+                if (receiver.Provider == null)
+                {
+                    TryFindAndSetProvider((uid, receiver));
+                }
+            }
+
+            _initialized = true;
         }
 
         #region Provider
@@ -260,7 +289,9 @@ namespace Content.Server.Power.EntitySystems
                 if (!TryComp(entity, out TransformComponent? entityXform))
                     continue;
                 var distance = (entityXform.LocalPosition - xform.LocalPosition).Length();
-                if (distance >= closestDistanceFound)
+                if (distance >= closestDistanceFound ||
+                    distance > Math.Min(range, provider.TransferRange) || // Ensure cable can reach device
+                    !IsProviderPowered(entity)) // Ensure provider is powered
                     continue;
 
                 closestCandidate = (entity, provider);
@@ -275,6 +306,34 @@ namespace Content.Server.Power.EntitySystems
             }
 
             foundProvider = null;
+            return false;
+        }
+
+        private bool IsProviderPowered(EntityUid provider)
+        {
+            if (!TryComp<ApcPowerProviderComponent>(provider, out var powerProvider) ||
+                powerProvider.Net is not ApcNet net)
+                return false; // Provider is not an APC network.
+
+            foreach (var supplier in net.Suppliers)
+            {
+                var supply = supplier.NetworkSupply;
+                if (supply.Enabled && !supply.Paused && supply.MaxSupply > 0f)
+                    return true;
+            }
+
+            // APCs may provide power directly
+            foreach (var apc in net.Apcs)
+            {
+                if (!TryComp<PowerNetworkBatteryComponent>(apc.Owner, out var batteryComp))
+                    continue;
+
+                var battery = batteryComp.NetworkBattery;
+                if (battery.Enabled && battery.CanDischarge && !battery.Paused &&
+                    battery.CurrentStorage > 0f && battery.MaxSupply > 0f)
+                    return true;
+            }
+
             return false;
         }
 

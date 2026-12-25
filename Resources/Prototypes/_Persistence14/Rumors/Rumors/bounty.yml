@@ -82,6 +82,8 @@
     - ExterminateGeneral
     - DiscoverSmallSalvage
     - PowerLuminal
+    - PowerGreen
+    - RescueMarine
     - RescuePrecursor
 
 - type: rumor
@@ -123,6 +125,8 @@
   possibleFollowups:
     - DiscoverSmallScience
     - PowerLuminal
+    - PowerGreen
+    - ExterminateGreen
     - ArtifactNodeBasic
 
 - type: rumor
@@ -144,6 +148,7 @@
     - DiscoverSmallShadow
     - RescuePrecursor
     - PowerPrecursor
+    - PowerElder
     - RescueShadow
 
 - type: rumor
@@ -166,5 +171,6 @@
     - ExterminateGeneral
     - DiscoverSmallShadow
     - ExterminateLuminal
+    - ExterminateGreen
     - PowerLuminal
     - RescueShadow

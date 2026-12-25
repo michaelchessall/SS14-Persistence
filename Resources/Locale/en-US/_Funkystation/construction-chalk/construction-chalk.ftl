@@ -26,7 +26,7 @@ chalk-category-lighting = Lighting
 chalk-entry-tube-light = Tube light fixture
 chalk-entry-bulb-light = Bulb light fixture
 
-chalk-category-electrical = Electrical
+chalk-category-utility = Utilties
 chalk-entry-cable-terminal = Cable terminal
 
 chalk-category-pipes = Pipes
@@ -66,3 +66,23 @@ chalk-entry-sensor-pipe = Pipe sensor
 
 # Persistence:
 chalk-entry-heat-pump = Heat pump
+chalk-entry-firelock-glass = Glass firelock
+chalk-entry-airlock-shuttle = Shuttle airlock
+chalk-entry-airlock-shuttle-glass = Shuttle glass airlock
+chalk-entry-airlock-external = External airlock
+chalk-entry-airlock-external-glass = External glass airlock
+chalk-entry-windoor = Windoor
+chalk-entry-shuttle-wall = Shuttle wall
+chalk-entry-reinforced-wall = Reinforced wall
+chalk-entry-titanium-wall = Titanium wall
+chalk-entry-disposals-unit = Disposal unit
+chalk-entry-mailing-unit = Mailing unit
+chalk-entry-disposals-trunk = Disposal trunk
+chalk-entry-disposals-pipe =  Disposal pipe
+chalk-entry-disposals-bend = Disposal bend
+chalk-entry-disposals-junction = Disposal junction
+chalk-entry-disposals-xjunction = Disposal x-junction
+chalk-entry-disposals-yjunciton = Disposal y-junction
+chalk-entry-disposals-router = Disposal router
+chalk-entry-disposals-tagger = Disposal tagger
+chalk-entry-conveyor-belt = Conveyor Belt

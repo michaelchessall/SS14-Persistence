@@ -1,10 +1,12 @@
-﻿- type: entity
+﻿#Persistence 14 added - type: SalvageMobRestrictions for exterminate rumors
+- type: entity
   name: watcher
   id: MobWatcherBase
   parent: [ SimpleSpaceMobBase, FlyingMobBase, BaseSlicingRefinable, BaseMobDestructible ]
   abstract: true
   description: It's like it's staring right through you.
   components:
+  - type: SalvageMobRestrictions
   - type: NpcFactionMember
     factions:
     - SimpleHostile
@@ -39,6 +41,8 @@
       Dead:
         Base: dead
         BaseUnshaded: dead-unshaded
+  - type: Damageable
+    damageModifierSet: Infernal
   - type: MobThresholds
     thresholds:
       0: Alive

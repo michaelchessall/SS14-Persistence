@@ -1,59 +1,38 @@
 using Content.Shared.Item;
-using Content.Shared.Nutrition.Components;
-using Content.Shared.SprayPainter.Prototypes;
+using Content.Shared.SprayPainter.Components;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes;
-using System.Linq;
 
 namespace Content.Client.SprayPainter;
 
 /// <summary>
 /// Updates item sprites when they are repainted via the spray painter.
 /// </summary>
-public sealed class PaintableItemAppearanceSystem : VisualizerSystem<ItemComponent>
+public sealed class PaintableItemAppearanceSystem : EntitySystem
 {
+    [Dependency] private readonly AppearanceSystem _appearance = default!;
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
+    [Dependency] private readonly SpriteSystem _sprite = default!;
 
-    protected override void OnAppearanceChange(EntityUid uid, ItemComponent component, ref AppearanceChangeEvent args)
+    public override void Initialize()
     {
-        if (args.Sprite == null)
+        base.Initialize();
+
+        SubscribeLocalEvent<PaintedComponent, AfterAutoHandleStateEvent>(OnPaintedState);
+    }
+
+    private void OnPaintedState(Entity<PaintedComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (string.IsNullOrEmpty(ent.Comp.PaintProto)
+            || !HasComp<ItemComponent>(ent)
+            || !TryComp<SpriteComponent>(ent, out var sprite)
+            || !_prototypeManager.TryIndex<EntityPrototype>(ent.Comp.PaintProto, out var variant)
+            || !variant.TryComp(out SpriteComponent? variantSprite, Factory))
             return;
 
-        if (!AppearanceSystem.TryGetData<string>(uid, PaintableVisuals.Prototype, out var protoName, args.Component))
-            return;
+        _sprite.CopySprite((EntityUid.Invalid, variantSprite), (ent, sprite));
 
-        if (!_prototypeManager.HasIndex<EntityPrototype>(protoName))
-            return;
-
-        var temp = Spawn(protoName);
-
-        if (TryComp<SpriteComponent>(temp, out var tempSprite))
-        {
-            var targetState = tempSprite.AllLayers.FirstOrDefault()?.RsiState ?? null;
-
-            // Set layer state to a valid state in the target RSI before changing the base RSI
-            if (args.Sprite.AllLayers.Any() && targetState != null)
-            {
-                SpriteSystem.LayerSetRsiState(uid, 0, targetState);
-            }
-
-            SpriteSystem.SetBaseRsi((uid, args.Sprite), tempSprite.BaseRSI);
-
-            var hasOpenedState = AppearanceSystem.TryGetData<bool>(uid, OpenableVisuals.Opened, out var isOpened, args.Component);
-
-            // Copy appearance data from the prototype variant (e.g., PDA type, accent colors)
-            if (TryComp<AppearanceComponent>(temp, out _))
-            {
-                AppearanceSystem.CopyData(temp, (uid, args.Component));
-            }
-
-            // Preserve openable state
-            if (hasOpenedState)
-            {
-                AppearanceSystem.SetData(uid, OpenableVisuals.Opened, isOpened, args.Component);
-            }
-        }
-
-        QueueDel(temp);
+        if (TryComp<AppearanceComponent>(ent, out var appearance))
+            _appearance.QueueUpdate(ent, appearance);
     }
 }

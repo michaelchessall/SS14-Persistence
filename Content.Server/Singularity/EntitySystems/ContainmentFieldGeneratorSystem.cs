@@ -484,6 +484,11 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
             }
             var newField = SpawnAttachedTo(firstGen.Comp.CreatedField, currentCoords, rotation: rotation);
 
+            // Link the field back to its generator. ContainmentFieldSystem removes fields that
+            // have no active connection after ConnectionTimeout, so this must be set.
+            if (TryComp<ContainmentFieldComponent>(newField, out var fieldComp))
+                fieldComp.GeneratorUid = firstGen.Owner;
+
             fieldList.Add(newField);
             currentOffset += dirVec;
         }

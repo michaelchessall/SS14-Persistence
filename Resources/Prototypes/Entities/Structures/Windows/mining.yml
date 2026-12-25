@@ -54,6 +54,8 @@
   - type: Construction
     graph: Window
     node: miningWindow
+  - type: StructureLeak # Persistence
+    messages: StructureLeakMessages
 
 - type: entity
   parent: MiningWindow

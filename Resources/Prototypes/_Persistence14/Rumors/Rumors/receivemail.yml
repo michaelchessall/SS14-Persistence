@@ -13,7 +13,10 @@
     - BountyBasicGeneral
     - BountyBasicScience
     - PowerLuminal
+    - PowerGreen
+    - RescueMarine
     - ArtifactNodeBasic
+    - ExterminateGreen
   table: !type:NestedSelector
     tableId: RandomDeliveryBasic
 
@@ -29,6 +32,7 @@
     - DiscoverSmallCriminal
     - DiscoverSmallShadow
     - ExterminateCult
+    - PowerElder
     - BountyBasicCriminal
     - BountyBasicWeapon
     - RescuePrecursor

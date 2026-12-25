@@ -19,7 +19,9 @@
     - DiscoverSmallSalvage
     - BountyBasicGeneral
     - BountyBasicScience
-    - PowerLuminal
+    - PowerGreen
+    - ExterminateGreen
+    - RescueMarine
     - ArtifactNodeBasic
 
 - type: rumor
@@ -41,6 +43,7 @@
     - DiscoverSmallCriminal
     - DiscoverSmallShadow
     - ExterminateCult
+    - PowerElder
     - BountyBasicCriminal
     - BountyBasicWeapon
     - RescuePrecursor

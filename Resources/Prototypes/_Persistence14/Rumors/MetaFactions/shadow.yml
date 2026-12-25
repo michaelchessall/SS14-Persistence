@@ -23,6 +23,7 @@
     - ShadowCodexFragment
     - ShadowMerchCrate
     - GrandLottery
+    - ShadowRumorContract
   rewardsToOffer: 2
 
 - type: metaFactionLevel
@@ -44,6 +45,7 @@
     - IchorCigarettes
     - RaidSuit
     - CombatToolbox
+    - AdvancedTeleporterChip
   rewardsToOffer: 2
 
 - type: metaFactionLevel
@@ -56,11 +58,13 @@
     - EDagger
     - VoiceMaskImplanter
     - StorageImplanter
+    - ShadowLeviathanHardsuit
     - ESword
     - EShield
     - ECrossbow
     - RadioJammer
     - Chameleon
+    - AdvancedTeleporterChip
   rewardsToOffer: 2
 
 

@@ -24,6 +24,7 @@
     - GreenCodexFragment
     - GreenPlasmaCrate
     - GreenMerchCrate
+    - GreenRumorContract
   rewardsToOffer: 2
 
 
@@ -43,6 +44,10 @@
     - Jaws
     - HyperzinePen
     - CombatToolbox
+    - AdvancedTeleporterChip
+    - GreenHardsuitERTPaladin
+    - GreenHardsuitERTSecurity
+    - GreenHardsuitERTMedical
   rewardsToOffer: 2
 
 - type: metaFactionLevel
@@ -58,4 +63,8 @@
     - ScramImplanter
     - EDagger
     - ChameleonProjector
+    - AdvancedTeleporterChip
+    - GreenHardsuitERTEngineer
+    - GreenHardsuitERTJanitor
+    - GreenHardsuitERTLeader
   rewardsToOffer: 2

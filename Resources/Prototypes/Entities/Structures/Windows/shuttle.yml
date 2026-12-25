@@ -52,8 +52,12 @@
     trackAllDamage: true
     damageOverlay:
       sprite: Structures/Windows/cracks.rsi
+  - type: ExaminableDamage # persi - damage visuals
+    messages: WindowMessages
   - type: StaticPrice
     price: 150
+  - type: StructureLeak # Persistence
+    messages: StructureLeakMessages
 
 - type: entity
   parent: ShuttleWindow

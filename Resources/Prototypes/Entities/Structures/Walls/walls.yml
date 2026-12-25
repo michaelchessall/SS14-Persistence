@@ -57,12 +57,45 @@
   id: BaseWall
   components:
   - type: Occluder # Breaks on diagonal walls
+# PERSI change START - Damage visuals & leaks for walls!
+  - type: Sprite
+    sprite: _Persistence14/Structures/walls/wall_damage.rsi
+    layers:
+    - state: DamageLeak
+      sprite: _Persistence14/Structures/walls/wall_damage.rsi
+      visible: false
+      map: [ "leaking" ]
+  - type: Appearance # Damage visuals for normal walls
+  - type: ExaminableDamage
+    messages: StructureDamageMessages
+  - type: Repairable
+    fuelCost: 2
+    damageValue: -40
+    doAfterDelay: 2
+  - type: DamageVisuals # Diagonal walls need a diff texture for the damagevisuals
+    thresholds: [15, 30, 60, 90]
+    trackAllDamage: true
+    damageOverlay:
+      sprite: _Persistence14/Structures/walls/wall_damage.rsi
+  - type: StructureLeak
+    leakThreshold: 0.50
+    messages: StructureLeakMessages
+# PERSI change END
   - type: PlacementReplacement
     key: walls
   - type: StructureAlignerPylon
     pylons:
     - Door
     - Firelock
+
+
+- type: entity
+  abstract: true
+  parent: BaseWall
+  id: BaseAsteroidWall
+  components:
+  - type: StructureLeak
+    breakSound: /Audio/Effects/break_stone.ogg
 
 - type: entity
   abstract: true
@@ -208,7 +241,7 @@
     base: clock
 
 - type: entity
-  parent: BaseWall
+  parent: [ BaseWall, StructureHealthWall ] #fixed for persi
   id: WallClown
   name: bananium wall
   components:
@@ -223,6 +256,8 @@
     cost: 6
     delay: 8
     fx: EffectRCDDeconstruct8
+  - type: Damageable
+    damageModifierSet: PlasteelMod # added for persi, the walls where too weak
   - type: Destructible
     thresholds:
     - trigger: *DamageWallWeak
@@ -247,7 +282,7 @@
         - FullTileMask
         layer:
         - WallLayer
-        density: 8000 # really good ramming wall, bananium is rare so it's probably fine
+        density: 4000 # Reduced the value. it was almost unbreakable - really good ramming wall, bananium is rare so it's probably fine
 
 - type: entity
   parent: [ BaseWall, StructureHealthWallWeak ]
@@ -463,7 +498,7 @@
     resistance: 5
 
 - type: entity
-  parent: BaseWall
+  parent: [ BaseWall, StructureHealthWallWeak ] # Persi fix, it was indestructable before.
   id: WallPlastic
   name: plastic wall
   components:
@@ -488,14 +523,14 @@
       - *SoundMetalSlam
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetPlasma1: *BaseWallSpawn
+          SheetPlastic1: *BaseWallSpawn # persi fix
   - type: IconSmooth
     key: walls
     base: plastic
 
 
 - type: entity
-  parent: BaseWall
+  parent: BaseStructureWall
   id: WallPlastitaniumIndestructible
   name: plastitanium wall
   suffix: indestructible
@@ -801,7 +836,7 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: walls
-    base: wall
+    base: sandstone
   - type: Fixtures
     fixtures:
       fix1:
@@ -953,6 +988,12 @@
         layer:
         - WallLayer
         density: 2000
+  - type: DamageVisuals # Persi
+    thresholds: [5, 10, 20, 30]
+    damageDivisor: 10
+    trackAllDamage: true
+    damageOverlay:
+      sprite: _Persistence14/Structures/walls/shuttle_damage.rsi
 
 - type: entity
   parent: [ BaseWall, StructureHealthWall ]
@@ -965,6 +1006,8 @@
   - type: Construction
     graph: Girder
     node: wall
+  - type: DamageVisuals
+    damageDivisor: 2.3
   - type: Icon
     sprite: Structures/Walls/solid.rsi
   - type: RCDDeconstructable
@@ -1283,10 +1326,11 @@
   - type: IconSmooth
     key: walls
     base: mining
-  - type: RandomIconSmooth
-    randomStates:
-    - mining
-    - miningB
+# Disabled for PERSISTENCE, RandomIconSmooth breaks when used with damagevisuals
+#  - type: RandomIconSmooth
+#    randomStates:
+#    - mining
+#    - miningB
   - type: Appearance
 
 - type: entity
