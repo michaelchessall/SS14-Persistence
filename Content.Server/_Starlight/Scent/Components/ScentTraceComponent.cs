@@ -1,5 +1,6 @@
 using Content.Server._Starlight.Scent.Systems;
 using Content.Server.Speech;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Server._Starlight.Scent.Components;
 
@@ -30,7 +31,7 @@ public sealed partial class ScentTraceComponent : Component
 [DataDefinition]
 public partial struct ScentTraceInfo
 {
-    [DataField]
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     public TimeSpan LastTouched;
 
     // Depositor's species prototype ID, or null with no HumanoidAppearanceComponent. Raw ID.

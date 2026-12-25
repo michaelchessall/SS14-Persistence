@@ -390,8 +390,10 @@ public sealed class ScentSystem : SharedScentSystem
 
         foreach (var (scentId, info) in trace.Scents)
         {
-            if ((now - info.LastTouched).TotalSeconds > trace.TraceLifetime)
+            if (info.LastTouched > now || (now - info.LastTouched).TotalSeconds > trace.TraceLifetime)
+            {
                 (expired ??= new List<string>()).Add(scentId);
+            }
         }
 
         if (expired == null)

@@ -37,7 +37,6 @@ public sealed partial class ScentComponent : Component
     public float MergeStrengthStep = 0.25f;
 
     // TimeSpan.Zero means "not yet rolled" (e.g. right after spawn).
-    [DataField]
     public TimeSpan NextEmitTime;
 
     [DataField]
