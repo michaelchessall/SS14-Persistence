@@ -19,7 +19,7 @@ namespace Content.Client._DEN.QuickConstruction.UI;
 public sealed class QuickConstructionBoundUserInterface : BoundUserInterface
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IPlacementManager _placementMan = default!;
+    [Dependency] private PlacementSystem _placementMan = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private EntityManager _entManager = default!;
 
