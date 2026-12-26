@@ -42,7 +42,7 @@ public sealed partial class TriggerOnVoiceComponent : BaseTriggerOnXComponent
     /// <summary>
     /// Minimum keyphrase length.
     /// </summary>
-    [AutoNetworkedField] // Persistence: Remove Datafield. TODO: Revert this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
+    [DataField, AutoNetworkedField]
     public int MinLength = 3;
 
     /// <summary>

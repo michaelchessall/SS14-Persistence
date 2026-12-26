@@ -31,7 +31,6 @@ using Robust.Shared.Utility;
 using System.IO;
 using System.Linq;
 using System.Numerics;
-using Content.Server._Persistence14.EntityVoid; // Persistence: TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
 
 namespace Content.Server.GameTicking
 {
@@ -40,8 +39,6 @@ namespace Content.Server.GameTicking
         [Dependency] private DiscordWebhook _discord = default!;
         [Dependency] private RoleSystem _role = default!;
         [Dependency] private ITaskManager _taskManager = default!;
-
-        [Dependency] private EntityVoidSystem _void = default!; // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -159,10 +156,6 @@ namespace Content.Server.GameTicking
                     }
                 }
                 var start = _gameTiming.CurTime;
-
-                // Persistence TODO: Remove this once a new engine release drops with https://github.com/space-wizards/RobustToolbox/pull/7230
-                _void.StripDistanceJointMinLength(path!.Value);
-
                 bool save_stat = _loader.TryLoadMap(path!.Value, out var entity, out var grids, new DeserializationOptions() { PauseMaps = true });
                 if (entity.HasValue)
                 {

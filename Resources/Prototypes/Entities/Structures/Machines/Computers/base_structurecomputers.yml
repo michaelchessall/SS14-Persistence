@@ -49,8 +49,8 @@
           False: { visible: true, shader: shaded }
   - type: LitOnPowered
   - type: PointLight
-    radius: 1.5
-    energy: 3.0
+    radius: 2.5 #SL 1.5 - > 2.5
+    energy: 1.5 #SL 3.0 -> 1.5
     enabled: false
     lightMask: ConeSingle
     autoRot: true

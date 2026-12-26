@@ -127,7 +127,7 @@
   name: ERT Leader Hardsuit
   description: "Contains Nanotrasen's heavy duty ERT hardsuit built for commanding a squad of professionals."
   price: 30000
-  product: ClothingBackpackERTLeaderHardsuitBundle
+  product: ERTLeaderHardsuitBundle
   icon:
     sprite: Clothing/OuterClothing/Hardsuits/ERTSuits/ertleader.rsi
     state: icon

@@ -498,6 +498,7 @@ spray-painter-style-posters-botany-fear = Fear of Hydroponics
 spray-painter-style-posters-cat-ears = Safety: Cat Ears
 spray-painter-style-posters-pyrotherapy = Pyrotherapy
 spray-painter-style-posters-eclipse-reminder = Eclipse Reminder
+spray-painter-style-posters-dream-on = Dream on!
 
 # Standard Signs
 spray-painter-style-signstandard-blank = Blank

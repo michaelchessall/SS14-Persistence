@@ -25,11 +25,16 @@ public sealed partial class SpawnTableEntityEffectSystem : EntityEffectSystem<Tr
         if (!_net.IsServer)
             return;
 
-        var run = _table.RunPrototype<EntityPrototype>(args.Effect.Table);
+        var quantity = (int)Math.Floor(args.Scale);
 
-        foreach (var item in run)
+        for (var i = 0; i < quantity; i++)
         {
-            SpawnNextToOrDrop(item.ID, entity, entity.Comp);
+            var run = _table.RunPrototype<EntityPrototype>(args.Effect.Table);
+
+            foreach (var item in run)
+            {
+                SpawnNextToOrDrop(item.ID, entity, entity.Comp);
+            }
         }
     }
 }

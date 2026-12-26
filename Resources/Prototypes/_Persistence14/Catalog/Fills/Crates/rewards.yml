@@ -26,3 +26,31 @@
         - id: ClothingOuterHardsuitSyndieCommander
         - !type:NestedSelector
           tableId: SyndicateHardsuitExtrasEntityTable
+
+- type: entity
+  parent: CrateCommandSecure
+  id: ERTLeaderHardsuitBundle
+  name: ERT leader hardsuit bundle
+  description: "Contains Nanotrasen's heavy duty ERT hardsuit built for commanding a squad of professionals."
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitERTLeader
+        - !type:NestedSelector
+          tableId: ERTHardsuitExtrasEntityTable
+
+- type: entity
+  parent: CrateSolarLegionSecure
+  id: SLSpacerHardsuitBundle
+  name: Solar Spacer hardsuit bundle
+  description: "Contains an untested hardsuit with a fresh coat of paint."
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitSolarSpacer
+        - !type:NestedSelector
+          tableId: ERTHardsuitExtrasEntityTable

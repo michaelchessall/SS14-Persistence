@@ -169,6 +169,7 @@ food-sequence-cotton-burger-content-plushie-huna = huna
 food-sequence-cotton-burger-content-plushie-helena = helena
 food-sequence-cotton-burger-content-plushie-madeline = madeline
 food-sequence-cotton-burger-content-plushie-kamryn = kamryn
+food-sequence-cotton-burger-content-plushie-eva = eva
 food-sequence-cotton-burger-content-plushie-avali = avali
 food-sequence-cotton-burger-content-plushie-ruby = ruby
 food-sequence-cotton-burger-content-plushie-ian = corgi
