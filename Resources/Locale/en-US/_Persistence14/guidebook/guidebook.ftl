@@ -11,6 +11,16 @@ entity-condition-has-component =
     *[false] the target has the { $component } component
 }
 
+entity-condition-guidebook-brain-health =
+    the brain's health is { $max ->
+            [100] at least {NATURALFIXED($min, 2)}%
+            *[other] { $min ->
+                        [0] at most {NATURALFIXED($max, 2)}%
+                        *[other] between {NATURALFIXED($min, 2)}% and {NATURALFIXED($max, 2)}%
+                     }
+    }
+
+
 # Factions #
 guide-entry-factions = Factions
 guide-entry-faction-creation = Faction Creation

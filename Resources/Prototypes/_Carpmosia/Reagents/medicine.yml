@@ -851,6 +851,41 @@
   physicalDesc: reagent-physical-desc-crisp
   flavor: medicine
   color: "#86caf7"
+  # Persistence Offbrand - ambu as brain cryomed
+  worksOnTheDead: true
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.5
+      effects:
+      - !type:ModifyOrganDamage
+        category: Brain
+        amount: -1
+        conditions:
+        - !type:TemperatureCondition
+          min: 200.0
+          max: 210.0
+        - !type:BrainHealthCondition
+          max: 10.0
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectBrainHealingMannitol
+        time: 1
+        type: Add
+        conditions:
+        - !type:TemperatureCondition
+          min: 200.0
+          max: 210.0
+        - !type:BrainHealthCondition
+          max: 10.0
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectPoisonLungs
+        time: 1
+        type: Add
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ambuzol
+          min: 10.5
+      - !type:AdjustTemperature
+        amount: 10000 # Heats you up as it metabolizes necessitating constant cooling.
   # metabolisms:
   #   Bloodstream:
   #     effects:
@@ -875,7 +910,9 @@
     #         - !type:ReagentCondition
     #           reagent: Ambuzol
     #           min: 10
-    # End Offbrand Removals
+    # End Persistence Offbrand
+
+
 
 - type: reagent
   id: AmbuzolPlus
@@ -885,20 +922,34 @@
   physicalDesc: reagent-physical-desc-crisp
   flavor: medicine
   color: "#1274b5"
+  # Persistence Offbrand - ambu+ as dead brain med
+  worksOnTheDead: true
   metabolisms:
     Bloodstream:
+      metabolismRate: 0.5
       effects:
-        - !type:CureZombieInfection
-          innoculate: true
-          conditions:
-            - !type:ReagentCondition
-              reagent: AmbuzolPlus
-              min: 5
-          # Begin Offbrand Additions
+      - !type:ModifyOrganDamage
+        category: Brain
+        amount: -0.5
+        conditions:
+        - !type:BrainHealthCondition
+          max: 20.0
+      - !type:ModifyOrganOxygen
+        category: Brain
+        amount: 0.5
+        conditions:
+        - !type:BrainHealthCondition
+          max: 20.0
+      - !type:CureZombieInfection
+        innoculate: true
+        conditions:
+          - !type:ReagentCondition
+            reagent: AmbuzolPlus
+            min: 5
         # - !type:AdjustReagent
         #   reagent: Romerol
         #   amount: -5
-          # End Offbrand Additions
+          # End Persistence Offbrand
     Digestion:
       effects:
       - !type:CureZombieInfection
@@ -1535,34 +1586,17 @@
   physicalDesc: reagent-physical-desc-sickly
   flavor: acid
   color: "#b5e36d"
-  # worksOnTheDead: true # Offbrand
+  worksOnTheDead: true
   metabolisms:
     Bloodstream:
       effects:
-      # Begin Offbrand Additions
-      - !type:ModifyOrganDamage
-        category: Brain
-        amount: -0.5
+      - !type:ReduceRotting
+        seconds: 20
         conditions:
-        - !type:TemperatureCondition
-          max: 150.0
-      - !type:ModifyOrganOxygen
-        category: Brain
-        amount: 0.5
-        conditions:
-        - !type:TemperatureCondition
-          max: 150.0
-      # End Offbrand Additions
-        # Begin Offbrand Removals
-        # - !type:ReduceRotting
-        #   seconds: 20
-        #   conditions:
-        #   #Patient must be dead and in a cryo tube (or something cold)
-        #   - !type:TemperatureCondition
-        #     max: 150.0
-        #   - !type:MobStateCondition
-        #     mobstate: Dead
-        # End Offbrand Removals
+        - !type:TemperatureCondition # Patient must be dead and in a cryo tube (or something cold)
+         max: 150.0
+        - !type:MobStateCondition
+         mobstate: Dead
 
 - type: reagent
   id : Aloxadone

@@ -108,11 +108,12 @@
   - type: MobStateActions
     actions:
       Critical:
-      - ActionCritSuccumb
-      - ActionCritFakeDeath
+#      - ActionCritSuccumb # Persistence: Not usable
+#      - ActionCritFakeDeath #Persistence: Not usable
       - ActionCritLastWords
+      - ActionAcceptDeath # Persistence
       Dead:
-      - ActionAcceptDeath
+      - ActionAcceptDeath # Persistence
   - type: Deathgasp
   - type: HealthExaminable
     examinableTypes:
