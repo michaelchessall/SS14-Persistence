@@ -610,4 +610,11 @@ Entries:
   id: 74
   time: '2026-12-22T20:57:37.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1115
+- author: JetBalrog
+  changes:
+  - message: Added the "Dream on!" poster. No longer shall the movement merely sleep. Instead, it shall dream of a new, brighter tomorrow.
+    type: Add
+  id: 75
+  time: '2026-12-23T18:51:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1108
 Order: 0

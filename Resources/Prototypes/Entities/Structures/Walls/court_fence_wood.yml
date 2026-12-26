@@ -3,7 +3,7 @@
   parent: BaseStructure
   id: BaseCourtFenceWood
   name: Court wooden fence
-  description: Courtroom fence 
+  description: Courtroom fence
   components:
   - type: MeleeSound
     soundGroups:
@@ -15,7 +15,7 @@
     - Wooden
   - type: Sprite
     sprite: Structures/Walls/court_wooden_fence.rsi
-    drawdepth: 15
+    drawdepth: SmallObjects
   - type: Physics
     bodyType: Static
   - type: Transform
