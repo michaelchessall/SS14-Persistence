@@ -395,7 +395,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 _beacons.Add(mapO);
 
                 // Persistence: queue the beacon label for stacking.
-                _labels.Add(new MapLabel(EntManager.GetEntity(((ShuttleBeaconObject) mapO).Entity), beaconUiPos, beaconName, 1f, beaconColor, 2, false,
+                _labels.Add(new MapLabel(((ShuttleBeaconObject) mapO).Entity, beaconUiPos, beaconName, 1f, beaconColor, 2, false,
                     (coords.Position - Offset).LengthSquared()));
             }
         }
@@ -459,7 +459,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             var self = grid.Owner == _shuttleEntity;
             var priority = self ? 0 : designation == IFFDesignation.Station ? 1 : 3;
 
-            _labels.Add(new MapLabel(grid.Owner, gridUiPos, iffText, labelScale, gridColor, priority,
+            _labels.Add(new MapLabel(EntManager.GetNetEntity(grid.Owner), gridUiPos, iffText, labelScale, gridColor, priority,
                 !self && ShouldFade(iffComp), (gridPos - Offset).LengthSquared()));
         }
 
@@ -639,7 +639,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     }
 
     private record struct MapLabel(
-        EntityUid Key,
+        NetEntity Key,
         Vector2 MarkerPosition,
         string Text,
         float Scale,
