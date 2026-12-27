@@ -25,3 +25,9 @@
   id: GyroscopeFloorMachineCircuitboard
   result: GyroscopeFloorMachineCircuitboard
   unlockUses: 2
+
+# IFF consoles, researched as part of shuttlecraft.
+- type: latheRecipe
+  parent: [ BaseGoldCircuitboardRecipe, BaseCircuitryRecipeCategory ]
+  id: ComputerIFFCircuitboard
+  result: ComputerIFFCircuitboard

@@ -1796,5 +1796,12 @@ Entries:
   id: 241
   time: '2026-11-29T14:28:26.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1049
+- author: stinkiestdog
+  changes:
+  - message: AcceptDeathTime and SOS Cooldown are now separately configurable CVars.
+    type: Fix
+  id: 242
+  time: '2026-12-07T17:05:35.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1044
 Name: Admin
 Order: 3

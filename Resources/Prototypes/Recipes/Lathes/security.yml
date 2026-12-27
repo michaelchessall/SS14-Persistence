@@ -109,6 +109,28 @@
     Plasma: 500
     Gold: 500
 
+- type: latheRecipe
+  id: ClothingOuterArmorCaptainCarapace
+  result: ClothingOuterArmorCaptainCarapace
+  categories:
+  - Clothing
+  completetime: 15
+  materials:
+    Durathread: 200
+    Cloth: 500
+    Titanium: 50
+
+- type: latheRecipe
+  id: ClothingOuterCoatHoSTrench
+  result: ClothingOuterCoatHoSTrench
+  categories:
+  - Clothing
+  completetime: 15
+  materials:
+    Durathread: 200
+    Cloth: 500
+    Titanium: 50
+
 # Shields
 - type: latheRecipe
   parent: BaseShieldRecipe
@@ -281,6 +303,26 @@
     Glass: 1000
     Gold: 500
     Uranium: 300
+  unlockUses: 1
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: CaptainSabre
+  result: CaptainSabre
+  materials:
+    Steel: 150
+    Titanium: 100
+    Gold: 50
+    Plasteel: 100
+  unlockUses: 1
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: ClothingHandsKnuckleDustersQM
+  result: ClothingHandsKnuckleDustersQM
+  materials:
+    Gold: 300
+    Titanium: 100
   unlockUses: 1
 
 - type: latheRecipe

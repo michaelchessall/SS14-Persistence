@@ -17,7 +17,6 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
-using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
@@ -28,7 +27,6 @@ public sealed partial class MapScreen : BoxContainer
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IRobustRandom _random = default!;
     private readonly SharedAudioSystem _audio;
     private readonly SharedMapSystem _maps;
     private readonly ShuttleSystem _shuttles;
@@ -44,11 +42,13 @@ public sealed partial class MapScreen : BoxContainer
     private List<ShuttleExclusionObject> _exclusions = new();
 
     private TimeSpan _nextPing;
+    // Persistence: removed the random dequeue timer, map objects are now added in per-frame batches.
     private TimeSpan _pingCooldown = TimeSpan.FromSeconds(3);
-    private TimeSpan _nextMapDequeue;
 
-    private float _minMapDequeue = 0.05f;
-    private float _maxMapDequeue = 0.25f;
+    /// <summary>
+    /// Persistence: how many map objects get added to the list per frame after a scan.
+    /// </summary>
+    private const int MapDequeuePerFrame = 15;
 
     private StyleBoxFlat _ftlStyle;
 
@@ -255,16 +255,11 @@ public sealed partial class MapScreen : BoxContainer
     /// </summary>
     public void PingMap()
     {
+        // Persistence: no dequeue timer to start here anymore.
         RebuildMapObjects();
-        BumpMapDequeue();
 
         _nextPing = _timing.CurTime + _pingCooldown;
         MapRebuildButton.Disabled = true;
-    }
-
-    private void BumpMapDequeue()
-    {
-        _nextMapDequeue = _timing.CurTime + TimeSpan.FromSeconds(_random.NextFloat(_minMapDequeue, _maxMapDequeue));
     }
 
     private void MapRebuildPressed(BaseButton.ButtonEventArgs obj)
@@ -322,6 +317,7 @@ public sealed partial class MapScreen : BoxContainer
                 if (grid.Owner == _shuttleEntity)
                 {
                     AddMapObject(gridObj);
+                    FilterMapObjects(); // Persistence: AddMapObject no longer filters, so do it here.
                 }
                 // If we can show it then add it to pending.
                 else if (!_shuttles.IsBeaconMap(mapUid) && (iffComp == null ||
@@ -432,6 +428,9 @@ public sealed partial class MapScreen : BoxContainer
     /// <summary>
     /// Adds a map object to the specified sector map.
     /// </summary>
+    /// <remarks>
+    /// Persistence: does not sort or filter. Callers must call <see cref="FilterMapObjects"/> once they're done adding.
+    /// </remarks>
     private void AddMapObject(IMapObject mapObj)
     {
         _mapObjects.Add(mapObj);
@@ -449,8 +448,6 @@ public sealed partial class MapScreen : BoxContainer
         {
             OnMapObjectPress(mapObj);
         };
-
-        FilterMapObjects();
     }
 
     private void FilterMapObjects()
@@ -503,12 +500,18 @@ public sealed partial class MapScreen : BoxContainer
 
         var curTime = _timing.CurTime;
 
-        if (_nextMapDequeue < curTime && _pendingMapObjects.Count > 0)
+        // Persistence: add a batch every frame instead of one object per random delay.
+        if (_pendingMapObjects.Count > 0)
         {
-            var mapObj = _pendingMapObjects[^1];
-            _pendingMapObjects.RemoveAt(_pendingMapObjects.Count - 1);
-            AddMapObject(mapObj.mapobj);
-            BumpMapDequeue();
+            for (var i = 0; i < MapDequeuePerFrame && _pendingMapObjects.Count > 0; i++)
+            {
+                var mapObj = _pendingMapObjects[^1];
+                _pendingMapObjects.RemoveAt(_pendingMapObjects.Count - 1);
+                AddMapObject(mapObj.mapobj);
+            }
+
+            // Sort once per batch, doing it per object gets slow with lots of grids.
+            FilterMapObjects();
         }
 
         if (!IsPingBlocked() && _nextPing < curTime)

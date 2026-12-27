@@ -49,7 +49,7 @@ namespace Content.Server.Solar.EntitySystems
                 return;
 
             // Initialize the sun to something random
-            solarLocation.TowardsSun = MathHelper.TwoPi * _robustRandom.NextDouble();
+            solarLocation.TowardsSun = Math.PI * 2 * _robustRandom.NextDouble();
             solarLocation.SunAngularVelocity = Angle.FromDegrees(0.1 + ((_robustRandom.NextDouble() - 0.5) * 0.05));
             solarLocation.WasInitialized = true;
         }

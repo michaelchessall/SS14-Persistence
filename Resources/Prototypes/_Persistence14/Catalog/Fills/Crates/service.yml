@@ -80,7 +80,7 @@
 
 
 - type: entity
-  parent: CrateSolarLegion
+  parent: CrateSolarLegionSecure
   id: CrateSoLMerch
   name: Solar Legion paraphernalia crate
   description: A Red and Yellow crate filled with Solar Legion Merch.

@@ -254,6 +254,30 @@
   unlockUses: 1
 
 - type: latheRecipe
+  id: JetpackCaptain
+  result: JetpackCaptain
+  completetime: 2
+  materials:
+    Steel: 1500
+    Plasteel: 1000
+    Gold: 500
+    Plasma: 500
+    Titanium: 500
+  unlockUses: 1
+
+- type: latheRecipe
+  id: BoxFolderQmClipboard
+  result: BoxFolderQmClipboard
+  completetime: 2
+  materials:
+    Steel: 600
+    Plastic: 800
+    Glass: 400
+    Plasma: 400
+    Uranium: 400
+  unlockUses: 1
+
+- type: latheRecipe
   id: ClothingShoesBootsJump
   result: ClothingShoesBootsJump
   completetime: 2
@@ -330,16 +354,13 @@
     Steel: 50
 
 - type: latheRecipe
-  id: ClothingBeltSheathFilled
-  result: ClothingBeltSheathFilled
+  id: ClothingBeltSheath
+  result: ClothingBeltSheath
   completetime: 2
   materials:
     Cloth: 100
-    Steel: 50
-    Silver: 50
-    Titanium: 50
-    Gold: 50
-  unlockUses: 1
+    Durathread: 50
+
 
 - type: latheRecipe
   id: ClothingBeltChiefEngineer

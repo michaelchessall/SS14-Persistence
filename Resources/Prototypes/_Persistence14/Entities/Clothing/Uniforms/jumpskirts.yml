@@ -173,3 +173,14 @@
     sprite: _Persistence14/Clothing/Uniforms/Jumpskirt/ncc.rsi
   - type: Clothing
     sprite: _Persistence14/Clothing/Uniforms/Jumpskirt/ncc.rsi
+
+- type: entity
+  parent: [ClothingUniformBase, ClothingUniformFoldableBase]
+  id: ClothingUniformJumpskirtDoHMimeFormalNCC
+  name: nexus central council director of hospitality mime's formal dress
+  description: A gaudy, flowing dress with dark purple pants. Only the finest black-and-white striped uniform for the Director of Hospitality... mime. 
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Clothing/Uniforms/Jumpskirt/dohnccmimeformal.rsi
+  - type: Clothing
+    sprite: _Persistence14/Clothing/Uniforms/Jumpskirt/dohnccmimeformal.rsi

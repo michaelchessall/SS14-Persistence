@@ -1,6 +1,7 @@
 using Content.Shared._Persistence14.PersistentIdentifier;
 using Content.Shared._Persistence14.PersistentIdentifier.Reference;
 using Content.Shared.Teleportation.Components;
+using Robust.Shared.Network; // Persistence
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 
@@ -15,6 +16,7 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private PersistentIdentifierSystem _pid = default!;
+    [Dependency] private INetManager _net = default!; // Persistence
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -26,11 +28,20 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 
     private void OnLinkShutdown(EntityUid uid, LinkedEntityComponent component, ComponentShutdown args)
     {
-        // Remove any links to this entity when deleted.
+        // Persistence
+        // PVS can shut down networked components on clients.
+        // Never sever persistent links because an entity temporarily left client visibility.
+        if (!_net.IsServer)
+            return;
+
+        // Remove any links to this entity when it is actually deleted server-side.
         foreach (var entPid in component.LinkedEntities.ToArray())
         {
             if (!_pid.TryResolveId(entPid, out var ent))
+            {
                 component.LinkedEntities.Remove(entPid);
+                continue; // Persistence
+            }
 
             if (!Deleted(ent) && LifeStage(ent) < EntityLifeStage.Terminating && TryComp<LinkedEntityComponent>(ent, out var link))
             {
@@ -65,12 +76,14 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 
         Dirty(first, firstLink);
         Dirty(second, secondLink);
-
+        var firstHadLinks = firstLink.LinkedEntities.Count > 0; // Persistence
+        var secondHadLinks = secondLink.LinkedEntities.Count > 0; // Persistence
         if (firstLink.LinkedEntities.Add(secondPid) && secondLink.LinkedEntities.Add(firstPid))
         {
-            var firstEv = new LinkedEntityChangedEvent(firstLink.LinkedEntities);
+            var firstEv = new LinkedEntityChangedEvent(firstLink.LinkedEntities, firstHadLinks); // Persistence: Add firstHadLinks
             RaiseLocalEvent(first, ref firstEv);
-            var secondEv = new LinkedEntityChangedEvent(secondLink.LinkedEntities);
+
+            var secondEv = new LinkedEntityChangedEvent(secondLink.LinkedEntities, secondHadLinks); // Persistence: add secondHadLinks
             RaiseLocalEvent(second, ref secondEv);
             return true;
         }
@@ -90,10 +103,10 @@ public sealed partial class LinkedEntitySystem : EntitySystem
         _appearance.SetData(source, LinkedEntityVisuals.HasAnyLinks, true);
 
         Dirty(source, firstLink);
-
+        var hadLinks = firstLink.LinkedEntities.Count > 0; // Persistence
         if (firstLink.LinkedEntities.Add(_pid.EnsureId(target)))
         {
-            var ev = new LinkedEntityChangedEvent(firstLink.LinkedEntities);
+            var ev = new LinkedEntityChangedEvent(firstLink.LinkedEntities, hadLinks); // Persistence: Add hadLinks
             RaiseLocalEvent(source, ref ev);
             return true;
         }
@@ -112,16 +125,28 @@ public sealed partial class LinkedEntitySystem : EntitySystem
     /// <param name="secondLink">Resolve comp</param>
     /// <returns>Whether unlinking was successful (e.g. they both were actually linked to one another)</returns>
     public bool TryUnlink(EntityUid first, EntityUid second,
-        LinkedEntityComponent? firstLink = null, LinkedEntityComponent? secondLink = null)
+     LinkedEntityComponent? firstLink = null, LinkedEntityComponent? secondLink = null)
     {
-        if (!Resolve(first, ref firstLink))
+        if (!Resolve(first, ref firstLink) || !Resolve(second, ref secondLink))  // Persistence: Add || !Resolve(second, ref secondLink)
             return false;
 
-        if (!Resolve(second, ref secondLink))
+        // Persistence Start
+        // Resolve both IDs before modifying either link.
+        if (!_pid.TryGetId(first, out var firstId) ||
+            !_pid.TryGetId(second, out var secondId))
             return false;
 
-        var success = _pid.TryGetId(first, out var firstId) && secondLink.LinkedEntities.Remove(firstId) &&
-                      _pid.TryGetId(second, out var secondId) && firstLink.LinkedEntities.Remove(secondId);
+        var firstHadLinks = firstLink.LinkedEntities.Count > 0;
+        var secondHadLinks = secondLink.LinkedEntities.Count > 0;
+
+        // Remove independently so a one-sided/inconsistent link can be repaired.
+        var removedFromFirst = firstLink.LinkedEntities.Remove(secondId);
+        var removedFromSecond = secondLink.LinkedEntities.Remove(firstId);
+
+        // Nothing was actually removed: do not dirty, raise events, or play sounds.
+        if (!removedFromFirst && !removedFromSecond)
+            return false;
+        // Persistence End
 
         _appearance.SetData(first, LinkedEntityVisuals.HasAnyLinks, firstLink.LinkedEntities.Any());
         _appearance.SetData(second, LinkedEntityVisuals.HasAnyLinks, secondLink.LinkedEntities.Any());
@@ -129,9 +154,10 @@ public sealed partial class LinkedEntitySystem : EntitySystem
         Dirty(first, firstLink);
         Dirty(second, secondLink);
 
-        var firstEv = new LinkedEntityChangedEvent(firstLink.LinkedEntities);
+        var firstEv = new LinkedEntityChangedEvent(firstLink.LinkedEntities, firstHadLinks); // Persistence: Add firstHadLinks
         RaiseLocalEvent(first, ref firstEv);
-        var secondEv = new LinkedEntityChangedEvent(secondLink.LinkedEntities);
+
+        var secondEv = new LinkedEntityChangedEvent(secondLink.LinkedEntities, secondHadLinks); // Persistence: Add secondHadLinks
         RaiseLocalEvent(second, ref secondEv);
 
         if (firstLink.LinkedEntities.Count == 0 && firstLink.DeleteOnEmptyLinks)
@@ -140,7 +166,7 @@ public sealed partial class LinkedEntitySystem : EntitySystem
         if (secondLink.LinkedEntities.Count == 0 && secondLink.DeleteOnEmptyLinks)
             QueueDel(second);
 
-        return success;
+        return true; // Persistence success < true
     }
 
     /// <summary>
@@ -161,7 +187,7 @@ public sealed partial class LinkedEntitySystem : EntitySystem
                 return val.Owner;
             }).ToArray();
         }
-
+        var hadLinks = target.Comp.LinkedEntities.Count > 0; // Persistence
         var any = false;
         foreach (var connection in connectionsToRemove)
         {
@@ -169,12 +195,13 @@ public sealed partial class LinkedEntitySystem : EntitySystem
                 continue;
 
             Dirty(target);
+            any = true; // Persistence
         }
 
         if (!any)
             return false;
 
-        var ev = new LinkedEntityChangedEvent(target.Comp.LinkedEntities);
+        var ev = new LinkedEntityChangedEvent(target.Comp.LinkedEntities, hadLinks); // Persistence: Add hadLinks
         RaiseLocalEvent(target, ref ev);
 
         if (target.Comp.LinkedEntities.Count == 0 && target.Comp.DeleteOnEmptyLinks)
@@ -190,7 +217,7 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 
         if (idsToRemove.Length <= 0)
             idsToRemove = target.Comp.LinkedEntities.ToArray();
-
+        var hadLinks = target.Comp.LinkedEntities.Count > 0; // Persistence
         var any = false;
         foreach (var id in idsToRemove)
         {
@@ -198,12 +225,13 @@ public sealed partial class LinkedEntitySystem : EntitySystem
                 continue;
 
             Dirty(target);
+            any = true; // Persistence
         }
 
         if (!any)
             return false;
 
-        var ev = new LinkedEntityChangedEvent(target.Comp.LinkedEntities);
+        var ev = new LinkedEntityChangedEvent(target.Comp.LinkedEntities, hadLinks); // Persistence: Add hadLinks
         RaiseLocalEvent(target, ref ev);
 
         if (target.Comp.LinkedEntities.Count == 0 && target.Comp.DeleteOnEmptyLinks)
@@ -236,4 +264,6 @@ public sealed partial class LinkedEntitySystem : EntitySystem
 }
 
 [ByRefEvent]
-public readonly record struct LinkedEntityChangedEvent(HashSet<PersistentEntityReference> NewLinks);
+public readonly record struct LinkedEntityChangedEvent(
+    HashSet<PersistentEntityReference> NewLinks,
+    bool HadLinks); // Persistence

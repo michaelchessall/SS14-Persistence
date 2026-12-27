@@ -2,7 +2,7 @@
   # Goblin
 
   <Box>
-    <GuideEntityEmbed Entity="AppearanceGoblin" Caption=""/>
+    <GuideEntityEmbed Entity="AppearanceGoblin" Caption="" Scale="7"/>
   </Box>
 
   Goblins can eat raw meat with no ill effects, but sugar and food made with sugar tastes disgusting to them and makes them vomit.

@@ -413,3 +413,44 @@
     Fertilizer:
       bonusRequirement: 0.2
       bonusAmount: 1
+
+- type: plantChemQuantity
+  id: CoconutWaterPlant
+  baseAmount: 3
+  requirements:
+    Water:
+      requirement: 3
+    Fertilizer:
+      bonusRequirement: 0.5
+      bonusAmount: 3
+    CarbonDioxide:
+      bonusRequirement: 0.25
+      bonusAmount: 3
+
+- type: plantChemQuantity
+  id: AgaveSugar
+  baseAmount: 2
+  requirements:
+    Nutrient:
+      requirement: 2
+      bonusRequirement: 1
+      bonusAmount: 2
+    Fertilizer:
+      bonusRequirement: 0.25
+      bonusAmount: 2
+    CarbonDioxide:
+      bonusRequirement: 0.25
+      bonusAmount: 2
+
+- type: plantChemQuantity
+  id: MaltBarleyEnzyme
+  baseAmount: 3
+  requirements:
+    Nutrient:
+      requirement: 2
+    Sugar:
+      bonusRequirement: 0.5
+      bonusAmount: 2
+    CarbonDioxide:
+      bonusRequirement: 0.25
+      bonusAmount: 2

@@ -122,3 +122,4 @@
   - GyroscopeMachineCircuitboard
   - GyroscopeFloorMachineCircuitboard # Persistence
   - MiniGravityGeneratorCircuitboard
+  - ComputerIFFCircuitboard # Persistence

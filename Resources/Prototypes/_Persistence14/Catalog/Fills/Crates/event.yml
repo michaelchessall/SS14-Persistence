@@ -44,3 +44,21 @@
   components:
   - type: Flatpack
     entity: ComputerSolarControl
+
+- type: entity
+  parent: BaseFlatpack
+  id: ShuttleComputerFlatpack
+  name: shuttle console flatpack
+  description: A flatpack used to deploy a shuttle console.
+  components:
+  - type: Flatpack
+    entity: ComputerShuttle
+
+- type: entity
+  parent: BaseFlatpack
+  id: IFFComputerFlatpack
+  name: IFF computer flatpack
+  description: A flatpack used to deploy an IFF computer.
+  components:
+  - type: Flatpack
+    entity: ComputerIFF

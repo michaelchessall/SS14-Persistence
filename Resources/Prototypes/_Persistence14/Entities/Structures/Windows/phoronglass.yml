@@ -1,7 +1,7 @@
 - type: entity
   id: PhoronGlassWindow
   name: phoron glass window
-  parent: [BaseDeltaPressurePhoronGlass, WindowRCDResistant]
+  parent: [BaseDeltaPressurePhoronGlass, BaseWindowStructure, BaseRCDResistant]
   components:
   - type: Sprite
     drawdepth: WallTops
@@ -9,23 +9,12 @@
   - type: Icon
     sprite: Structures/Windows/phoron_window.rsi
   - type: Damageable
-    damageModifierSet: Glass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: GlassPlasmaMod # TODO: Give this its own damageModifierSet
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 1500
+        damage: 800 # TODO: Lower this after giving it better damage modifiers
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -59,7 +48,7 @@
 - type: entity
   id: ReinforcedPhoronGlassWindow
   name: reinforced phoron glass window
-  parent: [BaseDeltaPressureReinforcedPhoronGlass, WindowRCDResistant]
+  parent: [BaseDeltaPressureReinforcedPhoronGlass, BaseWindowStructure, BaseRCDResistant]
   components:
   - type: Sprite
     drawdepth: WallTops
@@ -67,25 +56,14 @@
   - type: Icon
     sprite: Structures/Windows/reinforced_phoron_window.rsi
   - type: Damageable
-    damageModifierSet: RGlass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: GlassReinforcedPlasmaMod # TODO: Give this its own damageModifierSet
   - type: RadiationBlocker
     resistance: 4
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 6000
-      behaviors: #excess damage, don't spawn entities.
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 3000
+        damage: 1200 # TODO: Lower this after giving it better damage modifiers
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -93,9 +71,6 @@
       - !type:SpawnEntitiesBehavior
         spawn:
           ShardGlassPhoron:
-            min: 1
-            max: 2
-          PartRodMetal:
             min: 1
             max: 2
       - !type:DoActsBehavior
@@ -117,7 +92,7 @@
 
 - type: entity
   id: PhoronGlassWindowDirectional
-  parent: [BaseDeltaPressurePhoronGlass, WindowDirectionalRCDResistant]
+  parent: [BaseDeltaPressurePhoronGlass, BaseWindowStructureDirectional, BaseRCDResistant]
   name: directional phoron glass window
   description: Don't smudge up the glass down there.
   placement:
@@ -142,23 +117,12 @@
     damageOverlay:
       sprite: Structures/Windows/cracks_directional.rsi
   - type: Damageable
-    damageModifierSet: Glass
-  - type: Injurable
-    damageContainer: StructuralInorganic
+    damageModifierSet: GlassPlasmaMod # TODO: Give this its own damageModifierSet
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 1500
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 750
+        damage: 400 # TODO: Lower this after giving it better damage modifiers
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -175,7 +139,7 @@
 
 - type: entity
   id: ReinforcedPhoronGlassWindowDirectional
-  parent: [BaseDeltaPressureReinforcedPhoronGlass, WindowDirectionalRCDResistant]
+  parent: [BaseDeltaPressureReinforcedPhoronGlass, BaseWindowStructureDirectional, BaseRCDResistant]
   name: directional reinforced phoron glass window
   description: Don't smudge up the glass down there.
   placement:
@@ -200,23 +164,14 @@
     damageOverlay:
       sprite: Structures/Windows/cracks_directional.rsi
   - type: Damageable
-    damageModifierSet: RGlass
+    damageModifierSet: GlassReinforcedPlasmaMod
   - type: Injurable
     damageContainer: StructuralInorganic
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 3000
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
-      - !type:PlaySoundBehavior
-        sound:
-          collection: WindowShatter
-    - trigger:
-        !type:DamageTrigger
-        damage: 1500
+        damage: 800 # TODO: Lower this after giving it better damage modifiers
       behaviors:
       - !type:PlaySoundBehavior
         sound:

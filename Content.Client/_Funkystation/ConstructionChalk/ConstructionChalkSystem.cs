@@ -19,7 +19,7 @@ public sealed partial class ConstructionChalkSystem : SharedConstructionChalkSys
 {
     [Dependency] private IEntityManager _entMan = null!;
     [Dependency] private IPrototypeManager _proto = null!;
-    [Dependency] private IPlacementManager _placementManager = null!;
+    [Dependency] private PlacementSystem _placementManager = null!;
     [Dependency] private ConstructionSystem _construction = null!;
     [Dependency] private SpriteSystem _sprite = null!;
     [Dependency] private IGameTiming _timing = null!;
@@ -53,7 +53,7 @@ public sealed partial class ConstructionChalkSystem : SharedConstructionChalkSys
 
     private void OnParentChanged(Entity<ConstructionChalkComponent> ent, ref EntParentChangedMessage args)
     {
-        if ((_placementManager as PlacementManager)?.Hijack is ChalkPlacementHijack hijack &&
+        if (_placementManager?.Hijack is ChalkPlacementHijack hijack &&
         hijack.Chalk == ent.Owner)
         {
             _placementManager.Clear();
@@ -187,7 +187,7 @@ public sealed partial class ConstructionChalkSystem : SharedConstructionChalkSys
 
     private void OnFlipConstructionPrototype(object? sender, EventArgs eventArgs)
     {
-        if (_placementManager is not PlacementManager placementManager ||
+        if (_placementManager is not { } placementManager ||
             !placementManager.IsActive ||
             placementManager.Eraser ||
             placementManager.Hijack is not ChalkPlacementHijack hijack ||

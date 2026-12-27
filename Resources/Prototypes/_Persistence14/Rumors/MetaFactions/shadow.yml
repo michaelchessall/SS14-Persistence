@@ -42,9 +42,10 @@
     - FreedomImplanter
     - Jaws
     - KnuckleDusters
-    - IchorCigarettes
+    - SyndiCigarettes
     - RaidSuit
-    - CombatToolbox
+    - Chameleon
+    - PrecursorDefib
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 
@@ -63,7 +64,6 @@
     - EShield
     - ECrossbow
     - RadioJammer
-    - Chameleon
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 
