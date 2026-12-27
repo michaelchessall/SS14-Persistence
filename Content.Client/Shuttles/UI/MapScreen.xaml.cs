@@ -42,10 +42,11 @@ public sealed partial class MapScreen : BoxContainer
     private List<ShuttleExclusionObject> _exclusions = new();
 
     private TimeSpan _nextPing;
+    // Persistence: removed the random dequeue timer, map objects are now added in per-frame batches.
     private TimeSpan _pingCooldown = TimeSpan.FromSeconds(3);
 
     /// <summary>
-    /// How many map objects get added to the list per frame after a scan.
+    /// Persistence: how many map objects get added to the list per frame after a scan.
     /// </summary>
     private const int MapDequeuePerFrame = 15;
 
@@ -254,6 +255,7 @@ public sealed partial class MapScreen : BoxContainer
     /// </summary>
     public void PingMap()
     {
+        // Persistence: no dequeue timer to start here anymore.
         RebuildMapObjects();
 
         _nextPing = _timing.CurTime + _pingCooldown;
@@ -315,7 +317,7 @@ public sealed partial class MapScreen : BoxContainer
                 if (grid.Owner == _shuttleEntity)
                 {
                     AddMapObject(gridObj);
-                    FilterMapObjects();
+                    FilterMapObjects(); // Persistence: AddMapObject no longer filters, so do it here.
                 }
                 // If we can show it then add it to pending.
                 else if (!_shuttles.IsBeaconMap(mapUid) && (iffComp == null ||
@@ -426,6 +428,9 @@ public sealed partial class MapScreen : BoxContainer
     /// <summary>
     /// Adds a map object to the specified sector map.
     /// </summary>
+    /// <remarks>
+    /// Persistence: does not sort or filter. Callers must call <see cref="FilterMapObjects"/> once they're done adding.
+    /// </remarks>
     private void AddMapObject(IMapObject mapObj)
     {
         _mapObjects.Add(mapObj);
@@ -495,6 +500,7 @@ public sealed partial class MapScreen : BoxContainer
 
         var curTime = _timing.CurTime;
 
+        // Persistence: add a batch every frame instead of one object per random delay.
         if (_pendingMapObjects.Count > 0)
         {
             for (var i = 0; i < MapDequeuePerFrame && _pendingMapObjects.Count > 0; i++)

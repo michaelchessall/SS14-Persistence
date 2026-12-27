@@ -73,17 +73,18 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     private readonly List<IMapObject> _mapObjects = new();
     private readonly Dictionary<Color, List<Vector2>> _verts = new();
     private readonly Dictionary<Color, List<Vector2>> _edges = new();
+    // Persistence: labels are collected and stacked so they don't overlap.
     private readonly List<MapLabel> _labels = new();
     private readonly LabelStacks _stacks = new();
     private Vector2 _pressPosition;
 
     /// <summary>
-    /// How far the mouse can move, in UI units, for a press to still count as a click and not a drag.
+    /// Persistence: how far the mouse can move, in UI units, for a press to still count as a click and not a drag.
     /// </summary>
     private const float ClickRange = 5f;
 
     /// <summary>
-    /// How close the mouse has to be, in UI units, to force a marker's label to show.
+    /// Persistence: how close the mouse has to be, in UI units, to force a marker's label to show.
     /// </summary>
     private const float LabelHoverRange = 16f;
     private readonly List<ShuttleExclusionObject> _viewportExclusions = new();
@@ -132,6 +133,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         base.MouseMove(args);
     }
 
+    // Persistence: remember where the press started, to tell clicks from drags.
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
         base.KeyBindDown(args);
@@ -142,6 +144,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
+        // Persistence: clicking a label stack opens its list.
         if (args.Function == EngineKeyFunctions.UIClick &&
             (args.RelativePixelPosition - _pressPosition).Length() <= ClickRange * UIScale &&
             _stacks.Click(args.RelativePixelPosition))
@@ -179,6 +182,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
     {
+        // Persistence: scroll the label list instead if the mouse is over it.
         if (_stacks.Scroll(args.RelativePixelPosition, args.Delta.Y))
             return;
 
@@ -284,6 +288,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         if (ViewingMap == MapId.Nullspace)
         {
+            // Persistence: close any open label list when there's no map.
             _stacks.Close();
             return;
         }
@@ -295,7 +300,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         {
             DrawBacking(handle);
             DrawNoSignal(handle);
-            _stacks.Close();
+            _stacks.Close(); // Persistence: close any open label list when there's no signal.
             return;
         }
 
@@ -365,7 +370,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         _verts.Clear();
         _edges.Clear();
-        _labels.Clear();
+        _labels.Clear(); // Persistence: labels replace the old per-color string batches.
 
         // Add beacons if relevant.
         var beaconsOnly = _shuttles.IsBeaconMap(viewedMapUid);
@@ -389,6 +394,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 AddMapObject(existingEdges, existingVerts, mapObject);
                 _beacons.Add(mapO);
 
+                // Persistence: queue the beacon label for stacking.
                 _labels.Add(new MapLabel(EntManager.GetEntity(((ShuttleBeaconObject) mapO).Entity), beaconUiPos, beaconName, 1f, beaconColor, 2, false,
                     (coords.Position - Offset).LengthSquared()));
             }
@@ -449,6 +455,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
             var designation = iffComp?.Designation ?? IFFDesignation.Other;
             var labelScale = designation == IFFDesignation.Station ? 1.3f : 1f;
+            // Persistence: queue the grid label with a priority: own ship, stations, then the rest.
             var self = grid.Owner == _shuttleEntity;
             var priority = self ? 0 : designation == IFFDesignation.Station ? 1 : 3;
 
@@ -468,6 +475,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             handle.DrawPrimitives(DrawPrimitiveTopology.LineList, sendEdges, color);
         }
 
+        // Persistence: draw labels here so overlapping ones stack.
         var mousePos = _inputs.MouseScreenPosition;
         var mouseLocalPos = GetLocalPosition(mousePos);
 
@@ -549,12 +557,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var coordsText = $"{mapOffset.X:0.0}, {mapOffset.Y:0.0}";
         DrawData(handle, coordsText);
 
-        // Last so the list is on top.
+        // Persistence: draw the open label list last so it's on top.
         _stacks.DrawList(handle, _font);
     }
 
     /// <summary>
-    /// Draws marker labels, stacking any that would overlap a more important one.
+    /// Persistence: draws marker labels, stacking any that would overlap a more important one.
     /// Hovering a marker always shows its label.
     /// </summary>
     private void DrawLabels(DrawingHandleScreen handle, Vector2? mousePos)
@@ -613,7 +621,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         _stacks.DrawBadges(handle, _font);
 
         // Drawn last so it sits on top.
-        if (!hoveredShown && hovered is { } top && !_stacks.IsOver(mousePos!.Value))
+        if (!hoveredShown && hovered is { } top && mousePos is { } mouse && !_stacks.IsOver(mouse))
         {
             var color = top.Faded ? top.Color.WithAlpha(MathF.Min(1f, top.Color.A / SortFadeMultiplier)) : top.Color;
             var (position, size) = GetLabelBounds(handle, top);
@@ -622,6 +630,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         }
     }
 
+    // Persistence: helpers for label stacking.
     private (Vector2 Position, Vector2 Size) GetLabelBounds(DrawingHandleScreen handle, MapLabel label)
     {
         var size = handle.GetDimensions(_font, label.Text, label.Scale);
