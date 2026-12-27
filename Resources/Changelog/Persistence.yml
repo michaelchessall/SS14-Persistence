@@ -617,4 +617,11 @@ Entries:
   id: 75
   time: '2026-12-23T18:51:49.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1108
+- author: nathan736
+  changes:
+  - message: Shuttle console UI is far more visually usable
+    type: Tweak
+  id: 76
+  time: '2026-12-27T18:45:35.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1096
 Order: 0
