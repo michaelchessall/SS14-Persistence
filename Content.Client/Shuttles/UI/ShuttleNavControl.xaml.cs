@@ -338,7 +338,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
                 // Drawn after every grid so the important ones can claim space first.
                 var isTradeStation = EntManager.HasComponent<TradeStationComponent>(gUid);
                 _labels.Add(new GridLabel(
-                    gUid,
+                    EntManager.GetNetEntity(gUid),
                     labelText,
                     labelUiPosition,
                     labelDimensions,
@@ -479,7 +479,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
 
     // Persistence: data for a queued grid label.
     private record struct GridLabel(
-        EntityUid Grid,
+        NetEntity Grid,
         string Text,
         Vector2 Position,
         Vector2 Size,

@@ -25,7 +25,7 @@ public sealed class LabelStacks
     private Vector2 _viewSize;
     private float _badgeWidth;
 
-    private EntityUid? _open;
+    private NetEntity? _open;
     private UIBox2? _panel;
     private int _scroll;
 
@@ -213,8 +213,12 @@ public sealed class LabelStacks
         // The stack's top label can change as things move around.
         var stack = _stacks.Find(s => s.Anchor.Key == open) ?? _stacks.Find(s => s.Contains(open));
 
+        // Nothing left to list, so close it rather than have it pop back up later.
         if (stack == null || stack.Hidden.Count == 0)
+        {
+            Close();
             return;
+        }
 
         var rows = stack.Hidden.Count + 1;
         var lineHeight = handle.GetDimensions(font, "A", 1f).Y;
@@ -260,11 +264,11 @@ public sealed class LabelStacks
         public readonly UIBox2 Box = box;
         public readonly List<StackLabel> Hidden = new();
 
-        public bool Contains(EntityUid key)
+        public bool Contains(NetEntity key)
         {
             return Anchor.Key == key || Hidden.Exists(l => l.Key == key);
         }
     }
 }
 
-public record struct StackLabel(EntityUid Key, string Text, Vector2 Position, Vector2 Size, Color Color);
+public record struct StackLabel(NetEntity Key, string Text, Vector2 Position, Vector2 Size, Color Color);
