@@ -24,13 +24,13 @@ entity-effect-guidebook-modify-heart-damage-deals = { $chance ->
         [1] Deals { $amount } heart damage
    *[other] deal { $amount } heart damage
 }
-entity-effect-guidebook-modify-lung-damage-heals = { $chance ->
-        [1] Heals { $amount } lung health
-   *[other] heal { $amount } lung health
+entity-effect-guidebook-modify-organ-damage-heals = { $chance ->
+        [1] Heals { $amount } { $organ } health
+   *[other] heal { $amount } { $organ } health
 }
-entity-effect-guidebook-modify-lung-damage-deals = { $chance ->
-        [1] Deals { $amount } lung damage
-   *[other] deal { $amount } lung damage
+entity-effect-guidebook-modify-organ-damage-deals = { $chance ->
+        [1] Deals { $amount } { $organ } damage
+   *[other] deal { $amount } { $organ } damage
 }
 entity-effect-guidebook-clamp-wounds = { $probability ->
         [1] Stops bleeding in wounds with { NATURALPERCENT($chance, 2) } chance per wound

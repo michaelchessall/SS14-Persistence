@@ -17,9 +17,9 @@ public sealed partial class ModifyOrganDamage : EntityEffectBase<ModifyOrganDama
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
         if (Amount < FixedPoint2.Zero)
-            return Loc.GetString("entity-effect-guidebook-modify-lung-damage-heals", ("chance", Probability), ("amount", -Amount));
-        else
-            return Loc.GetString("entity-effect-guidebook-modify-lung-damage-deals", ("chance", Probability), ("amount", Amount));
+            return Loc.GetString("entity-effect-guidebook-modify-organ-damage-heals", ("chance", Probability), ("amount", -Amount), ("organ",  Category.ToString().ToLowerInvariant()));
+
+        return Loc.GetString("entity-effect-guidebook-modify-organ-damage-deals", ("chance", Probability), ("amount", Amount), ("organ",  Category.ToString().ToLowerInvariant()));
     }
 }
 
