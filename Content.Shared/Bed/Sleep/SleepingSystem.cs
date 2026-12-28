@@ -26,6 +26,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Traits.Assorted;
 using Content.Shared.Verbs;
 using Content.Shared.Zombies;
+using Content.Shared._Starlight.Sleepiness.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -124,7 +125,7 @@ public sealed partial class SleepingSystem : EntitySystem
     {
 
         // Starlight - start
-        if (!args.WasKnockedDownBeforeSleep)
+        if (!ent.Comp.WasKnockedDownBeforeSleep)
             _stun.TryStanding(ent.Owner);
         // Starlight - end
 

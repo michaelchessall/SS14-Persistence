@@ -1086,7 +1086,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
         if (_mobState.IsAlive(uid))
             return EchoMode.Active;
 
-        if (_mobState.IsCritical(uid) || _mobState.IsSoftCritical(uid))
+        if (_mobState.IsCritical(uid))
             return EchoMode.Critical;
 
         return _entityManager.TryGetComponent(uid, out ApcPowerReceiverComponent? power) &&

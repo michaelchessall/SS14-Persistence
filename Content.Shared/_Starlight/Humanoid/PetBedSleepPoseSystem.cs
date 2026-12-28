@@ -1,6 +1,7 @@
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Humanoid;
+using Content.Shared.Body;
 using Content.Shared.Rotation;
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
@@ -17,7 +18,7 @@ public sealed partial class PetBedSleepPoseSystem : EntitySystem
     private void OnStrapped(Entity<PetBedSleepPoseComponent> bed, ref StrappedEvent args)
     {
         var occupant = args.Buckle.Owner;
-        if (!HasComp<HumanoidAppearanceComponent>(occupant) || !HasComp<SleepingComponent>(occupant))
+        if (!HasComp<VisualBodyComponent>(occupant) || !HasComp<SleepingComponent>(occupant))
             return;
 
         SetSleepingPose(occupant);
@@ -26,7 +27,7 @@ public sealed partial class PetBedSleepPoseSystem : EntitySystem
     [SubscribeLocalEvent(before: [typeof(SleepingSystem)])]
     private void OnSleepStateChanged(Entity<BuckleComponent> ent, ref SleepStateChangedEvent args)
     {
-        if (!HasComp<HumanoidAppearanceComponent>(ent)
+        if (!HasComp<VisualBodyComponent>(ent)
             || ent.Comp.BuckledTo is not { } bed
             || !HasComp<PetBedSleepPoseComponent>(bed))
         {

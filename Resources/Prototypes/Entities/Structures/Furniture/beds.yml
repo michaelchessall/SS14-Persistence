@@ -91,7 +91,7 @@
   components:
   - type: Sprite
     state: dogbed
-  - type: PetBedSleepPost
+  - type: PetBedSleepPose
   - type: Strap
     position: Stand
     rotation: 0
