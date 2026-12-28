@@ -186,6 +186,20 @@
     sweatHeatRegulation: 200 # Avali aren't used to heat so they wouldn't sweat as much
     shiveringHeatRegulation: 2000
     normalBodyTemperature: 220
+  - type: RegenerativeSleep
+    updateInterval: 1s
+    healingPerUpdate:
+      mixmax:
+        value: 0.1
+        types:
+        - Heat
+        - Cold
+        - Blunt
+        - Slash
+        - Piercing
+        - Bloodloss
+    bleedHealPerUpdate: 0.25
+  - type: LightSleep
   - type: MobThresholds # Small bird + Hollow bones means you have less health to work with
     thresholds:
       0: Alive
