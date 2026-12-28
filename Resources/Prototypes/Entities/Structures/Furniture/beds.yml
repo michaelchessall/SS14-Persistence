@@ -91,11 +91,9 @@
   components:
   - type: Sprite
     state: dogbed
-  - type: PetBedSleepPose
   - type: Strap
     position: Stand
     rotation: 0
-    buckleOffset: "0, -0.15"
   - type: Construction
     graph: bed
     node: dogbed

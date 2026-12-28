@@ -145,7 +145,7 @@
   - type: Speech
     speechSounds: MaleAvali
     speechVerb: Avali
-    allowedEmotes: [ 'Chirp', 'Hisses', 'Purr', 'Growl', 'Scree', 'Call', 'Squawk', "Trill"]
+    allowedEmotes: [ 'Chirp', 'Hisses', 'Purr', 'Growl', 'Scree', 'Call', 'Squawk', "Trill", "Flap"]
   - type: Reactive
     groups:
       Flammable: [ Touch ]
@@ -186,20 +186,23 @@
     sweatHeatRegulation: 200 # Avali aren't used to heat so they wouldn't sweat as much
     shiveringHeatRegulation: 2000
     normalBodyTemperature: 220
-  - type: RegenerativeSleep
-    updateInterval: 1s
-    healingPerUpdate:
-      mixmax:
-        value: 0.1
-        types:
-        - Heat
-        - Cold
-        - Blunt
-        - Slash
-        - Piercing
-        - Bloodloss
-    bleedHealPerUpdate: 0.25
-  - type: LightSleep
+  - type: MovementSpeedModifier
+    baseWeightlessAcceleration: 1.5 # Move around more easily in space.
+    baseWeightlessFriction: 1
+    baseWeightlessModifier: 1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.25
+        # about the same density as a fox
+        density: 50
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
   - type: MobThresholds # Small bird + Hollow bones means you have less health to work with
     thresholds:
       0: Alive
@@ -216,6 +219,7 @@
       210: 0.9
       180: 0.8
       150: 0.7
+  - type: AvaliSonarVisionOverlay
   - type: TemperatureDamage
     heatDamageThreshold: 280
     coldDamageThreshold: 200

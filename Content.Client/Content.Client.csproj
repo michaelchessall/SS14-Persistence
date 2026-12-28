@@ -144,5 +144,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="MessageBoard\Systems\" />
+    <Folder Include="_Persistence14\Overlays\Systems\" />
   </ItemGroup>
 </Project>

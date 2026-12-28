@@ -84,7 +84,6 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
     private readonly TransformSystem _transform;
     private readonly SharedContainerSystem _container;
     private readonly SpriteSystem _spriteSystem;
-    private readonly LightSleepSystem _lightSleep;
     private readonly MobStateSystem _mobState;
     private readonly DamageableSystem _damageable;
     private readonly MobThresholdSystem _mobThresholds;
@@ -122,7 +121,6 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
         _transform = _entityManager.System<TransformSystem>();
         _container = _entityManager.System<SharedContainerSystem>();
         _spriteSystem = _entityManager.System<SpriteSystem>();
-        _lightSleep = _entityManager.System<LightSleepSystem>();
         _mobState = _entityManager.System<MobStateSystem>();
         _damageable = _entityManager.System<DamageableSystem>();
         _mobThresholds = _entityManager.System<MobThresholdSystem>();
@@ -130,14 +128,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (_playerManager.LocalEntity is not { } player ||
-            !_lightSleep.IsLightSleepActive(player) ||
-            !_entityManager.TryGetComponent(player, out EyeComponent? eye))
-        {
-            return false;
-        }
-
-        return args.Viewport.Eye == eye.Eye;
+        return true;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -154,7 +145,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
         var (radarOrigin, _) = _transform.GetWorldPositionRotation(playerTransform);
         var eyeRotation = eye.Rotation;
         var elapsed = _timing.RealTime.TotalSeconds;
-        var revealType = LightSleepSonarRevealType;
+        var revealType = SonarRevealType.ExpandingWaves;
         var sweepSpeedDegreesPerSecond = SonarSweepSpeedDegreesPerSecond;
         var catEarSweepSettings = new CatEarSweepSettings(
             CatEarStartAngleDegrees,

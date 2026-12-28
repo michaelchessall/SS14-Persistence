@@ -26,7 +26,6 @@ using Content.Shared.Stunnable;
 using Content.Shared.Traits.Assorted;
 using Content.Shared.Verbs;
 using Content.Shared.Zombies;
-using Content.Shared._Starlight.Sleepiness.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -93,14 +92,7 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnBedSleepAction(Entity<ActionsContainerComponent> ent, ref SleepActionEvent args)
     {
-        // Starlight - start
-        if (HasComp<SleepingComponent>(args.Performer))
-            return;
-
-        EnsureComp<PlayerRequestedSleepComponent>(args.Performer);
-        if (!TrySleeping(args.Performer))
-            RemComp<PlayerRequestedSleepComponent>(args.Performer);
-        // Starlight - end
+        TrySleeping(args.Performer);
     }
 
     private void OnWakeAction(Entity<MobStateComponent> ent, ref WakeActionEvent args)
@@ -111,24 +103,11 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnSleepAction(Entity<MobStateComponent> ent, ref SleepActionEvent args)
     {
-        // Starlight - start
-        if (HasComp<SleepingComponent>(ent.Owner))
-            return;
-
-        EnsureComp<PlayerRequestedSleepComponent>(ent.Owner);
-        if (!TrySleeping((ent, ent.Comp)))
-            RemComp<PlayerRequestedSleepComponent>(ent.Owner);
-        // Starlight - end
+        TrySleeping((ent, ent.Comp));
     }
 
     private void OnRejuvenate(Entity<SleepingComponent> ent, ref RejuvenateEvent args)
     {
-
-        // Starlight - start
-        if (!ent.Comp.WasKnockedDownBeforeSleep)
-            _stun.TryStanding(ent.Owner);
-        // Starlight - end
-
         // WAKE UP!!!
         RemComp<SleepingComponent>(ent);
     }
@@ -168,16 +147,7 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnCompInit(Entity<SleepingComponent> ent, ref ComponentStartup args)
     {
-        // var ev = new SleepStateChangedEvent(true);
-        // Starlight - start
-        if (!_gameTiming.ApplyingState)
-        {
-            ent.Comp.WasKnockedDownBeforeSleep = HasComp<KnockedDownComponent>(ent);
-            Dirty(ent.Owner, ent.Comp);
-        }
-
-        var ev = new SleepStateChangedEvent(true, ent.Comp.WasKnockedDownBeforeSleep);
-        // Starlight - end
+        var ev = new SleepStateChangedEvent(true);
         RaiseLocalEvent(ent, ref ev);
         _blindableSystem.UpdateIsBlind(ent.Owner);
         _actionsSystem.AddAction(ent, ref ent.Comp.WakeAction, WakeActionId, ent);
@@ -186,8 +156,8 @@ public sealed partial class SleepingSystem : EntitySystem
     private void OnComponentRemoved(Entity<SleepingComponent> ent, ref ComponentRemove args)
     {
         _actionsSystem.RemoveAction(ent.Owner, ent.Comp.WakeAction);
-        var ev = new SleepStateChangedEvent(false, ent.Comp.WasKnockedDownBeforeSleep); // Starlight (Collapsed by Persistance14)
-        // var ev = new SleepStateChangedEvent(false);
+
+        var ev = new SleepStateChangedEvent(false);
         RaiseLocalEvent(ent, ref ev);
 
         _blindableSystem.UpdateIsBlind(ent.Owner);
@@ -206,12 +176,8 @@ public sealed partial class SleepingSystem : EntitySystem
 
     private void OnSeeAttempt(Entity<SleepingComponent> ent, ref CanSeeAttemptEvent args)
     {
-        // Starlight - start
-        if (TerminatingOrDeleted(ent))
-            return;
-
-        args.Cancel();
-        // Starlight - end
+        if (ent.Comp.LifeStage <= ComponentLifeStage.Running)
+            args.Cancel();
     }
 
     private void OnPointAttempt(Entity<SleepingComponent> ent, ref PointAttemptEvent args)
@@ -419,4 +385,4 @@ public sealed partial class WakeActionEvent : InstantActionEvent;
 /// Raised on an entity when they fall asleep or wake up.
 /// </summary>
 [ByRefEvent]
-public record struct SleepStateChangedEvent(bool FellAsleep, bool WasKnockedDownBeforeSleep = false); // Starlight
+public record struct SleepStateChangedEvent(bool FellAsleep);
