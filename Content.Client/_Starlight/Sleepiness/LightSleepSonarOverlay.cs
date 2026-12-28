@@ -32,7 +32,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
 
     private const float EchoRange = 10f;
     private const float EchoRangeSquared = EchoRange * EchoRange;
-    private const float RadarWaveLifetimeSeconds = 12f;
+    private const float RadarWaveLifetimeSeconds = 20f;
     private const int MaximumActiveRadarWaves = 2;
     private const float RadarWaveEmissionIntervalSeconds = RadarWaveLifetimeSeconds / MaximumActiveRadarWaves;
     private const double RadarSweepStartAngle = Math.PI / 2d;
@@ -65,12 +65,12 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
     private const float VisibilityFadeSeconds = 3.5f;
     private const float MinimumVisibility = 0.05f;
     private const float MaximumWaveAlpha = 0.275f;
-    private const float StationarySourceWaveLifetimeSeconds = 4.4f;
-    private const float StationarySourceWaveIntervalSeconds = StationarySourceWaveLifetimeSeconds;
+    private const float StationarySourceWaveLifetimeSeconds = 5f;
+    private const float StationarySourceWaveIntervalSeconds = 3f;
     private const float StationarySourceWaveStartRadius = 0.25f;
     private const float SourceWaveMaximumRadius = 1.25f;
     private const float SourceWaveMaximumRadiusSquared = SourceWaveMaximumRadius * SourceWaveMaximumRadius;
-    private const float MovingSourceWaveRateMultiplier = 1.5f;
+    private const float MovingSourceWaveRateMultiplier = 1.1f;
 
     private const float MovingSourceWaveLifetimeSeconds =
         StationarySourceWaveLifetimeSeconds / MovingSourceWaveRateMultiplier;
