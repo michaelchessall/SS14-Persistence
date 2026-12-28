@@ -601,4 +601,27 @@ Entries:
   id: 73
   time: '2026-12-19T11:38:29.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1113
+- author: NuclearCreeperIII
+  changes:
+  - message: HP threshholds for topicals, tricordrazine, etc are now scaled relative to species' HP.
+    type: Tweak
+  - message: Health Analyzers now display their damage in color-coded to convey health thresholds. Total damage reflects mob state thresholds (dead, crit, alive), while damage group colors indicate basic/advanced topical usability.
+    type: Add
+  id: 74
+  time: '2026-12-22T20:57:37.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1115
+- author: JetBalrog
+  changes:
+  - message: Added the "Dream on!" poster. No longer shall the movement merely sleep. Instead, it shall dream of a new, brighter tomorrow.
+    type: Add
+  id: 75
+  time: '2026-12-23T18:51:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1108
+- author: nathan736
+  changes:
+  - message: Shuttle console UI is far more visually usable
+    type: Tweak
+  id: 76
+  time: '2026-12-27T18:45:35.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1096
 Order: 0
