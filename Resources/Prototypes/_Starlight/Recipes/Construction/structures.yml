@@ -11,7 +11,4 @@
   canRotate: false
   canBuildInImpassable: false
   conditions:
-    - !type:EmptyOrWindowValidInTile
-    - !type:NoWindowsInTile
-  objectType: Structure
-  placementMode: SnapgridCenter
+    - !type:TileNotBlocked
