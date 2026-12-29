@@ -54,9 +54,7 @@ public sealed class PersistenceSaveGrid : LocalizedEntityCommands
             save_stat = _persistenceMapLoader.TrySaveMap(mapId, saveFilePath);
         else
         {
-            saveFilePath = _config.GetCVar(CCVars.GameMap);
-            if (string.IsNullOrWhiteSpace(saveFilePath))
-                saveFilePath = "current";
+            saveFilePath = "current";
             save_stat = _persistenceMapLoader.TrySaveMapProgressive(mapId, saveFilePath, out var resultPath);
             saveFilePath = resultPath;
         }
