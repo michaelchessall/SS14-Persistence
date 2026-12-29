@@ -7,6 +7,7 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Metabolism;
 using Content.Shared.StatusEffectNew;
+using Content.Shared.Temperature.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Offbrand.Analyzers;
@@ -98,6 +99,9 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
         if (!TryComp<BrainDamageThresholdsComponent>(uid, out var brainDamageThresholds))
             return null;
 
+        if (!TryComp<TemperatureComponent>(uid, out var temperature))
+            return null;
+
         var (upper, lower) = _perfusion.BloodPressure((uid, heartrate));
 
         var hasNonMedical = false;
@@ -122,11 +126,12 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
                 NonMedicalReagents = hasNonMedical,
                 BloodLevel = _bloodstream.GetBloodLevel(uid),
                 CanScanWounds = withWounds,
+                Temperature = temperature.Temperature,
             };
     }
-    public List<string>? SampleWounds(EntityUid uid)
+    public WoundLocList? SampleWounds(EntityUid uid)
     {
-        var described = new List<string>();
+        var described = new WoundLocList();
 
         if(!_body.TryGetOrgansWithComponent<UniqueWoundOnDamageComponent>(uid, out var woundable))
             return null;
@@ -142,7 +147,7 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
                 var damage = wound.Damage;
 
                 if (analyzable.Comp1.Descriptions.HighestMatch(damage.GetTotal()) is { } message)
-                    described.Add(Loc.GetString(message, ("target", organ.Owner)));
+                    described.Wounds.Add( new WoundLoc {LocaleBase = message, OrganType = Comp<OrganComponent>(organ.Owner).Category ?? ""});
             }
         }
 

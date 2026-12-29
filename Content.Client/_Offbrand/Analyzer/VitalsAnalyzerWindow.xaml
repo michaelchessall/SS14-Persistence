@@ -2,8 +2,10 @@
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:ui="clr-namespace:Content.Client._Offbrand.Analyzer"
-    MaxHeight="525"
-    MinWidth="400">
+    MaxHeight="700"
+    MinHeight="500"
+    MaxWidth="775"
+    MinWidth="775">
 
     <ui:VitalsAnalyzerControl
         Name="VitalsAnalyzer" Access="Public"

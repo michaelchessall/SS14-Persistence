@@ -10,7 +10,7 @@ namespace Content.Shared._Offbrand.Analyzers;
 [Access(typeof(VitalsAnalyzerSystem))]
 public sealed partial class VitalsAnalyzerComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [AutoNetworkedField]
     public VitalsData? Data;
 }
 
@@ -54,7 +54,7 @@ public sealed partial class VitalsData
     public LocId Spo2GasName;
 
     [DataField]
-    public List<string>? Wounds;
+    public WoundLocList? Wounds;
 
     [DataField]
     public Dictionary<ProtoId<ReagentPrototype>, (FixedPoint2 InBloodstream, FixedPoint2 Metabolites)>? Reagents;
@@ -67,4 +67,21 @@ public sealed partial class VitalsData
 
     [DataField]
     public bool CanScanWounds;
+
+    [DataField]
+    public float Temperature;
+}
+
+[DataDefinition, Serializable, NetSerializable]
+public sealed partial class WoundLocList
+{
+    public required List<WoundLoc> Wounds = new();
+}
+
+[DataDefinition, Serializable, NetSerializable]
+public sealed partial class WoundLoc(LocId localeBase, string organType)
+{
+    public required LocId LocaleBase = localeBase;
+
+    public required string OrganType =  organType;
 }

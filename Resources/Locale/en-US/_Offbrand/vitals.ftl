@@ -31,3 +31,7 @@ offbrand-vitals-blood-volume-value = [color=white]{$value}[/color][color=darkgra
 offbrand-vitals-heart = Heart
 offbrand-vitals-heart-rate = Heartrate
 offbrand-vitals-heart-rate-value = [color=white]{$value}[/color]{-offbrand-unit(unit: "bpm")}
+
+
+offbrand-vitals-body-temperature = Body Temperature
+offbrand-vitals-body-temperature-value = [color=white]{$value-celsius}[/color]{-offbrand-unit(unit: "°C")}[color=darkgray] / [/color][color=white]{$value-kelvin}[/color]{-offbrand-unit(unit: "K")}

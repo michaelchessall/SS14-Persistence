@@ -25,6 +25,16 @@ wound-retracted = [color=red]Patient's {$target} has retracted skin.[/color]
 wound-ribcage-open = [color=red]Patient's {$target} has open ribcage.[/color]
 wound-arterial-bleeding = [color=red]Patient's {$target} has arterial bleeding.[/color]
 
+torso = torso
+armleft = left arm
+armright = right arm
+handleft = left hand
+handright = right hand
+legleft = left leg
+legright = right leg
+footleft = left foot
+footright = right foot
+
 health-analyzer-window-no-patient-damages = Patient has no injuries.
 
 health-analyzer-status-tooltip =
@@ -88,7 +98,9 @@ health-analyzer-brain-health-tooltip = { $dead ->
     }
 
 -health-analyzer-brain-health-tooltip-alive =
-   Overall measure of brain health. Total brain death cannot be recovered from.
+   Overall measure of brain health. Total brain death is difficult to recover from.
 
 -health-analyzer-brain-health-tooltip-dead =
-    The patient has 0% brain activity and is dead.
+    The patient has 0% brain activity and is dead. Advanced medical treatment is required.
+
+health-analyzer-body-temperature-tooltip = The current body temperature of the patient.
