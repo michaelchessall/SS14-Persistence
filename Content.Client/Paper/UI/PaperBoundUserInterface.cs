@@ -57,7 +57,6 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
         }
     }
 
-    private void OnSignatureRequested(int signatureIndex) => SendMessage(new PaperSignatureRequestMessage(signatureIndex));
     private void OnSignatureFieldRequested(string field) => SendMessage(new PaperSignatureFieldRequestMessage(field));
 
     // funky, everyone hear you're still at it
