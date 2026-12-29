@@ -1,43 +1,4 @@
 - type: entity
-  parent: [ SolutionLarge, DrinkBaseMaterialStrongPlastic, DrinkBase, DrinkBaseOpenable, DrinkVisualsAll ] # Carpmosia-edit - Closable Jugs
-  id: Jug
-  name: jug
-  description: Used to contain a very large amount of chemicals or solutions. Chugging is extremely ill-advised.
-  components:
-  - type: Sprite
-    sprite: _Carpmosia/Objects/Specific/Chemistry/jug.rsi # Carpmosia-edit - chem resprite
-  # Carpmosia-start - Closable Jugs
-    layers:
-    - state: icon_empty
-      map: ["enum.OpenableVisuals.Layer"]
-    - state: fill-1
-      map: ["enum.SolutionContainerLayers.Fill"]
-      visible: false
-    - state: icon_overlay # Carpmosia-edit - chem resprite
-  # Carpmosia-end - Closable Jugs
-  - type: Item
-    size: Large
-    sprite: _Carpmosia/Objects/Specific/Chemistry/jug.rsi # Carpmosia-edit - chem resprite
-  - type: SolutionContainerVisuals
-    maxFillLevels: 6
-    inHandsMaxFillLevels: 4 # Carpmosia-edit - chem resprite
-  - type: ExaminableSolution
-    exactVolume: true # Chemistry item
-  # Carpmosia-start - Closable Jugs
-  - type: Openable
-    sound:
-      collection: bottleOpenSounds
-    closeable: true
-    closeSound:
-      collection: bottleCloseSounds
-  # Carpmosia-end - Closable Jugs
-  - type: StaticPrice
-    price: 60
-  - type: Tag
-    tags:
-    - ChemDispensable
-
-- type: entity
   parent: Jug
   id: JugPunctTranex
   suffix: punct & tranex
@@ -569,169 +530,169 @@
       - ReagentId: DexalinPlus
         Quantity: 240
 
-- type: entity
-  parent: [ DrinkBaseMaterialStrongPlastic, BaseItem, DrinkVisualsAll, DrinkBaseEmptyTrash ]
-  id: Fluidbag
-  name: fluid bag
-  description: "Colloquially termed a 'dingus' for it's inconvenience. A single use plastic bag meant to keep a stock of chemicals until you pour it out into literally anything else. The only way to get liquid out is through the attached spigot."
-  components:
-  - type: Sprite
-    sprite: _Carpmosia/Objects/Specific/Chemistry/fluidbag.rsi
-    layers:
-    - state: icon_empty
-    - state: fill-1
-      map: ["enum.SolutionContainerLayers.Fill"]
-      visible: false
-    - state: icon_overlay
-  - type: MeleeWeapon
-    soundNoDamage:
-      path: "/Audio/Effects/Fluids/splat.ogg"
-    damage:
-      types:
-        Blunt: 0
-  - type: DnaSubstanceTrace
-  - type: Item
-    size: Large
-    shape:
-    - 0,0,2,1 # 3x2
-  - type: Solution
-    solution:
-      maxVol: 90
-  - type: SolutionContainerVisuals
-    maxFillLevels: 4
-    inHandsMaxFillLevels: 3
-  - type: Edible
-    edible: Drink
-    destroyOnEmpty: false
-    utensil: None
-    solution: &sol drink
-  - type: Spillable
-    solution: *sol
-  - type: DrainableSolution
-    solution: *sol
-  - type: ExaminableSolution
-    solution: *sol
-    exactVolume: true
-  - type: SolutionItemStatus
-    solution: *sol
-  - type: SolutionTransfer
-    canChangeTransferAmount: true
-    transferAmount: 30 # instantly fill bottles, the purpose of the dingus
-  - type: UserInterface
-    interfaces:
-      enum.TransferAmountUiKey.Key:
-        type: TransferAmountBoundUserInterface
-  - type: StaticPrice
-    price: 60
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagBicaridine
-  categories: [ HideSpawnMenu ]
-  suffix: bicaridine
-  components:
-  - type: Label
-    localizedLabel: reagent-name-bicaridine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Bicaridine
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagDexalin
-  categories: [ HideSpawnMenu ]
-  suffix: dexalin
-  components:
-  - type: Label
-    localizedLabel: reagent-name-dexalin
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Dexalin
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagDylovene
-  categories: [ HideSpawnMenu ]
-  suffix: dylovene
-  components:
-  - type: Label
-    localizedLabel: reagent-name-dylovene
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Dylovene
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagEpinephrine
-  categories: [ HideSpawnMenu ]
-  suffix: epinephrine
-  components:
-  - type: Label
-    localizedLabel: reagent-name-epinephrine
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Epinephrine
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagHyronalin
-  categories: [ HideSpawnMenu ]
-  suffix: hyronalin
-  components:
-  - type: Label
-    localizedLabel: reagent-name-hyronalin
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Hyronalin
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagInaprovaline
-  categories: [ HideSpawnMenu ]
-  suffix: inaprovaline
-  components:
-  - type: Label
-    localizedLabel: reagent-name-inaprovaline
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Inaprovaline
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagKelotane
-  categories: [ HideSpawnMenu ]
-  suffix: kelotane
-  components:
-  - type: Label
-    localizedLabel: reagent-name-kelotane
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Kelotane
-        Quantity: 90
-
-- type: entity
-  parent: Fluidbag
-  id: FluidbagSaline
-  categories: [ HideSpawnMenu ]
-  suffix: saline
-  components:
-  - type: Label
-    localizedLabel: reagent-name-saline
-  - type: Solution
-    solution:
-      reagents:
-      - ReagentId: Saline
-        Quantity: 90
+#- type: entity
+#  parent: [ DrinkBaseMaterialStrongPlastic, BaseItem, DrinkVisualsAll, DrinkBaseEmptyTrash ]
+#  id: Fluidbag
+#  name: fluid bag
+#  description: "Colloquially termed a 'dingus' for it's inconvenience. A single use plastic bag meant to keep a stock of chemicals until you pour it out into literally anything else. The only way to get liquid out is through the attached spigot."
+#  components:
+#  - type: Sprite
+#    sprite: _Carpmosia/Objects/Specific/Chemistry/fluidbag.rsi
+#    layers:
+#    - state: icon_empty
+#    - state: fill-1
+#      map: ["enum.SolutionContainerLayers.Fill"]
+#      visible: false
+#    - state: icon_overlay
+#  - type: MeleeWeapon
+#    soundNoDamage:
+#      path: "/Audio/Effects/Fluids/splat.ogg"
+#    damage:
+#      types:
+#        Blunt: 0
+#  - type: DnaSubstanceTrace
+#  - type: Item
+#    size: Large
+#    shape:
+#    - 0,0,2,1 # 3x2
+#  - type: Solution
+#    solution:
+#      maxVol: 90
+#  - type: SolutionContainerVisuals
+#    maxFillLevels: 4
+#    inHandsMaxFillLevels: 3
+#  - type: Edible
+#    edible: Drink
+#    destroyOnEmpty: false
+#    utensil: None
+#    solution: &sol drink
+#  - type: Spillable
+#    solution: *sol
+#  - type: DrainableSolution
+#    solution: *sol
+#  - type: ExaminableSolution
+#    solution: *sol
+#    exactVolume: true
+#  - type: SolutionItemStatus
+#    solution: *sol
+#  - type: SolutionTransfer
+#    canChangeTransferAmount: true
+#    transferAmount: 30 # instantly fill bottles, the purpose of the dingus
+#  - type: UserInterface
+#    interfaces:
+#      enum.TransferAmountUiKey.Key:
+#        type: TransferAmountBoundUserInterface
+#  - type: StaticPrice
+#    price: 60
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagBicaridine
+#  categories: [ HideSpawnMenu ]
+#  suffix: bicaridine
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-bicaridine
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Bicaridine
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagDexalin
+#  categories: [ HideSpawnMenu ]
+#  suffix: dexalin
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-dexalin
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Dexalin
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagDylovene
+#  categories: [ HideSpawnMenu ]
+#  suffix: dylovene
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-dylovene
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Dylovene
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagEpinephrine
+#  categories: [ HideSpawnMenu ]
+#  suffix: epinephrine
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-epinephrine
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Epinephrine
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagHyronalin
+#  categories: [ HideSpawnMenu ]
+#  suffix: hyronalin
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-hyronalin
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Hyronalin
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagInaprovaline
+#  categories: [ HideSpawnMenu ]
+#  suffix: inaprovaline
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-inaprovaline
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Inaprovaline
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagKelotane
+#  categories: [ HideSpawnMenu ]
+#  suffix: kelotane
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-kelotane
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Kelotane
+#        Quantity: 90
+#
+#- type: entity
+#  parent: Fluidbag
+#  id: FluidbagSaline
+#  categories: [ HideSpawnMenu ]
+#  suffix: saline
+#  components:
+#  - type: Label
+#    localizedLabel: reagent-name-saline
+#  - type: Solution
+#    solution:
+#      reagents:
+#      - ReagentId: Saline
+#        Quantity: 90
