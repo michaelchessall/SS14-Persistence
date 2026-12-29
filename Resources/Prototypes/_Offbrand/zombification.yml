@@ -42,30 +42,30 @@
     - Asphyxiation
     - Radiation
 
-# - type: entity
-#   id: AddOnAnyZombified
-#   save: false
-#   components:
-#   - type: SolutionContainerManager
-#     solutions:
-#       melee:
-#         maxVol: 30
-#         reagents:
-#         - ReagentId: Romerol
-#           Quantity: 30
-#   - type: Bloodstream
-#     bloodlossDamage:
-#       types:
-#         Bloodloss: 0.5
-#     bloodlossHealDamage:
-#       types:
-#         Bloodloss: -1
-#   - type: MeleeChemicalInjector
-#     solution: melee
-#     transferAmount: 2
-  # - type: SolutionRegeneration
-  #   duration: 1
-  #   generated:
-  #     reagents:
-  #     - ReagentId: Romerol
-  #       Quantity: 5
+- type: entity
+  id: AddOnAnyZombified
+  save: false
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      melee:
+        maxVol: 30
+        reagents:
+        - ReagentId: HeartBreakerToxin # Persistence: Romerol -> HBT
+          Quantity: 30
+  - type: Bloodstream
+    bloodlossDamage:
+      types:
+        Bloodloss: 0.5
+    bloodlossHealDamage:
+      types:
+        Bloodloss: -1
+  - type: MeleeChemicalInjector
+    solution: melee
+    transferAmount: 2
+  - type: SolutionRegeneration
+    duration: 1
+    generated:
+      reagents:
+      - ReagentId: HeartBreakerToxin # Persistence: Romerol -> HBT
+        Quantity: 5

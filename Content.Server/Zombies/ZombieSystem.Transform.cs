@@ -87,7 +87,7 @@ public sealed partial class ZombieSystem
     /// </summary>
     private void OnDamageChanged(EntityUid uid, ZombifyOnDeathComponent component, MobStateChangedEvent args)
     {
-        if (args.NewMobState == MobState.Dead)
+        if (args.NewMobState == component.TransformOnState) // Offmed
         {
             ZombifyEntity(uid, args.Component);
         }

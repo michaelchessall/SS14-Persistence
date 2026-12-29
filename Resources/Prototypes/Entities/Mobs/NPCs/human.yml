@@ -78,6 +78,8 @@
   - type: RandomHumanoidAppearance
     randomizeName: true
   - type: RumorHealingTarget
+  # Begin Persistence
+  - type: KillOnSpawn
     possibleDamageTypes:
     - Blunt
     - Slash
@@ -88,22 +90,9 @@
     - Caustic
     - Asphyxiation
     - Radiation
+  # End Persistence
   - type: Inventory
     templateId: corpse
-    # Begin Offbrand
-  #  - type: MobState
-#    currentState: Dead
-#    allowedStates:
-#    - Alive
-#    - Critical
-#    - Dead
-  # - type: BrainDamage
-  #   damage: 100
-  #   oxygen: 0
-  # - type: Perfusion
-  #   running: false
-  #   damage: 50
-  # End Offbrand Additions
 
 - type: entity
   parent: MobHuman
@@ -115,28 +104,51 @@
   - type: Speech
     speechVerb: Cluwne
 
+# Persistence - non-offmed mob
+- type: entity
+  parent:
+  - AppearanceHuman
+  - BaseSimpleSpeciesMobOrganic
+  id: MobSimpleHuman
+  name: Urist McSimpleHands
+  suffix: non-offmed
+  components:
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatHuman
+      amount: 5
+
 #Persistence 14
 - type: entity
-  parent: MobHuman
+  parent: MobSimpleHuman
   suffix: Dead
   id: SalvageZombieHuman
   name: unidentified corpse
   components:
+  - type: Damageable
+    damage:
+      Brute:
+        Slash: 200
+        Blunt: 199
   - type: RandomHumanoidAppearance
     randomizeName: true
   - type: NonSpreaderZombie
   - type: ZombifyOnDeath
   - type: SalvageMobRestrictions
-  - type: MobState
-    currentState: Alive
-  - type: Damageable
-    damage:
-      types:
-        Slash: 99
-
   - type: Loadout
     prototypes:
         - ZombieCivilian
+  - type: KillOnSpawn
+    possibleDamageTypes:
+    - Blunt
+    - Slash
+    - Piercing
+    - Heat
+    - Shock
+    - Cold
+    - Caustic
+    - Asphyxiation
+    - Radiation
 
 #persistence 14
 
@@ -154,11 +166,6 @@
   suffix: Dead
   id: SalvageZombieTank
   components:
-  - type: Damageable
-    damage:
-      types:
-        Slash: 200
-        Blunt: 199
   - type: MobThresholds
     thresholds:
       0: Alive

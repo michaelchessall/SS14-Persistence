@@ -93,16 +93,13 @@ public sealed partial class RumorsSystem : EntitySystem
     [Dependency] private ServerGlobalSoundSystem _globalsound = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
     [Dependency] private DeliverySystem _delivery = default!;
-    [Dependency] private TagSystem _tag = default!;
     [Dependency] private MobStateSystem _mobState = default!;
 
     private List<(Entity<TransformComponent> Entity, EntityUid MapUid, Vector2 LocalPosition)> _detachEnts = new();
 
-    private static readonly ProtoId<TagPrototype> NoGibTag = "NoGib";
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<RumorHealingTargetComponent, MapInitEvent>(OnHealingTargetInit);
         SubscribeLocalEvent<RumorHealingTargetComponent, DamageChangedEvent>(OnHealingTargetDamageChanged);
         SubscribeLocalEvent<RumorHealingTargetComponent, GridUidChangedEvent>(OnHealingTargetGridChanged);
         SubscribeLocalEvent<RumorGetterComponent, ComponentInit>(OnComponentInit);
@@ -353,29 +350,6 @@ public sealed partial class RumorsSystem : EntitySystem
             }
         }
 
-    }
-
-    private void OnHealingTargetInit(Entity<RumorHealingTargetComponent> ent, ref MapInitEvent args)
-    {
-        _meta.AddFlag(ent, MetaDataFlags.ExtraTransformEvents);
-        int damageTypes = _random.Next(ent.Comp.MinDamageTypes, ent.Comp.MaxDamageTypes + 1);
-        int damageTotal = _random.Next(ent.Comp.MinDamageAmount, ent.Comp.MaxDamageAmount + 1);
-        var damageTypesList = ent.Comp.PossibleDamageTypes.ToList();
-        for (int i = 0; i < damageTypes; i++)
-        {
-            var damageType = _random.PickAndTake(damageTypesList);
-            var damageAmount = _random.Next(1, damageTotal + 1);
-            damageTotal -= damageAmount;
-            DamageSpecifier damage = new(_protoMan.Index(damageType), damageAmount);
-            _damageable.TryChangeDamage(ent.Owner, damage, true);
-            if (damageTotal <= 0)
-            {
-                break;
-            }
-
-        }
-
-        _tag.RemoveTag(ent.Owner, NoGibTag);
     }
 
     private void OnPrayed(Entity<PrayableComponent> ent, ref PrayedEvent args)

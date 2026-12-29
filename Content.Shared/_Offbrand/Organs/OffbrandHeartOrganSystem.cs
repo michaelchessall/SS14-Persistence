@@ -78,6 +78,7 @@ public sealed partial class OffbrandHeartOrganSystem : EntitySystem
     {
         var stop = new PotentialHeartStopEvent(args.Body, false);
         RaiseLocalEvent(ent, ref stop);
+        RaiseLocalEvent(args.Body.Owner, ref stop);
 
         if (stop.Stop)
         {
@@ -148,7 +149,7 @@ public sealed partial class OffbrandHeartOrganSystem : EntitySystem
             0f);
     }
 
-    private void StopHeart(Entity<OffbrandHeartOrganComponent> ent)
+    public void StopHeart(Entity<OffbrandHeartOrganComponent> ent)
     {
         ent.Comp.Beating = false;
         Dirty(ent);
