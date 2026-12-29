@@ -624,4 +624,47 @@ Entries:
   id: 76
   time: '2026-12-27T18:45:35.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1096
+- author: NuclearCreeperIII
+  changes:
+  - message: persistsave command now falls back to creating a new autosave
+    type: Tweak
+  id: 77
+  time: '2026-12-29T20:24:44.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1127
+- author: tishaak
+  changes:
+  - message: ships colliding from autodock
+    type: Fix
+  - message: ships now use their parked location for unparking
+    type: Tweak
+  id: 78
+  time: '2026-12-29T20:49:52.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1128
+- author: Cluckers1
+  changes:
+  - message: Added new grids and rumors.
+    type: Add
+  - message: Added and buffed Behonker eye for the shadow market.
+    type: Add
+  - message: Bear pelts can be cut for cloth.
+    type: Tweak
+  id: 79
+  time: '2026-12-29T21:29:59.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1123
+- author: Cluckers1
+  changes:
+  - message: Added 2 new plushies, Pale and Mimii
+    type: Add
+  - message: Meera can now give HUGS!
+    type: Tweak
+  id: 80
+  time: '2026-12-29T21:34:45.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1129
+- author: SeniorCaution
+  changes:
+  - message: Re-added code for full replacement accent punctuation
+    type: Fix
+  id: 81
+  time: '2026-12-29T22:02:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1121
 Order: 0

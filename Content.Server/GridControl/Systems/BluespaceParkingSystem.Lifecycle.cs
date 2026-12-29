@@ -143,22 +143,11 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
         if (vector.Length() > _cfg.GetCVar(PersistenceCVars.BluespaceUnparkMaxDistance))
             return;
 
-        var position = _transform.GetWorldPosition(entity);
-        var rotation = _transform.GetWorldRotation(entity);
-
-        // Check if it can unpark here
-        GetRecallSource(entity, position, rotation.Opposite(), out var mapId, out var origin, out var bounds, out var worldAngle);
-        if (!TryGetUnparkPlacementLocation(mapId, origin, bounds, worldAngle, out _, out _, spawnDistance: 2, maxIterations: 4))
-        {
-            _popup.PopupEntity($"Cannot unpark here! Go somewhere less crowded.", entity, Shared.Popups.PopupType.MediumCaution);
-            return;
-        }
 
         entity.Comp.RoutineStartTime = _timing.CurTime;
         entity.Comp.State = BSPState.Unparking;
-        var unparkingState = EnsureComp<BSPAnchorKeyUnparkingComponent>(entity);
-        unparkingState.Origin = position;
-        unparkingState.Rotation = rotation;
+        EnsureComp<BSPAnchorKeyUnparkingComponent>(entity);
+
 
         UpdateUserInterface(entity.Owner, entity.Comp);
         _adminLog.Add(LogType.BluespaceParking, LogImpact.Low, $"Started unparking for the grid '{entity.Comp.SavedGridName}'.");
@@ -175,32 +164,32 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
         switch (currentState)
         {
             case BSPState.Parking:
+            {
+                var target = entity.Comp.CurrentTarget;
+                if (
+                    target.HasValue
+                    && target.Value.IsValid()
+                    && !TerminatingOrDeleted(target.Value)
+                    && TryComp<BSPParkingTargetComponent>(target.Value, out var targetComp)
+                )
                 {
-                    var target = entity.Comp.CurrentTarget;
-                    if (
-                        target.HasValue
-                        && target.Value.IsValid()
-                        && !TerminatingOrDeleted(target.Value)
-                        && TryComp<BSPParkingTargetComponent>(target.Value, out var targetComp)
-                    )
-                    {
-                        _audio.Stop(targetComp.StartupStream);
-                        RemCompDeferred<BSPParkingTargetComponent>(target.Value);
-                    }
-                    entity.Comp.CurrentTarget = null;
-                    entity.Comp.State = BSPState.Idle;
-                    break;
+                    _audio.Stop(targetComp.StartupStream);
+                    RemCompDeferred<BSPParkingTargetComponent>(target.Value);
                 }
+                entity.Comp.CurrentTarget = null;
+                entity.Comp.State = BSPState.Idle;
+                break;
+            }
             case BSPState.Unparking:
-                {
-                    entity.Comp.State = BSPState.Parked;
+            {
+                entity.Comp.State = BSPState.Parked;
 
-                    if (TryComp<BSPAnchorKeyUnparkingComponent>(entity, out var comp))
-                    {
-                        RemCompDeferred<BSPAnchorKeyUnparkingComponent>(entity);
-                    }
-                    break;
+                if (TryComp<BSPAnchorKeyUnparkingComponent>(entity, out var comp))
+                {
+                    RemCompDeferred<BSPAnchorKeyUnparkingComponent>(entity);
                 }
+                break;
+            }
         }
 
         var notification = $"Action has been canceled.";
@@ -323,16 +312,6 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
         return new ResPath(Path.Combine(EnsureBackupsDirectory(), filename).Replace(Path.DirectorySeparatorChar, '/'));
     }
 
-    private void GetRecallSource(Entity<BSPAnchorKeyComponent> key, Vector2 originalOrigin, Angle originalRotation, out MapId mapId, out Vector2 origin, out Box2 bounds, out Angle worldAngle)
-    {
-        mapId = _transform.GetMapId(key.Owner);
-        bounds = key.Comp.SavedParkedBounds.GetValueOrDefault();
-        worldAngle = originalRotation;
-        var offsetPoint = bounds.ClosestPoint(bounds.Center + worldAngle.Opposite().ToVec() * bounds.MaxDimension);
-        var offset = (worldAngle + MathF.PI / 2).ToVec() * (-1f + (offsetPoint - bounds.Center).Length());
-        origin = originalOrigin + offset;
-    }
-
     private bool CommitUnpark(Entity<BSPAnchorKeyComponent> key, BSPAnchorKeyUnparkingComponent unparkingState)
     {
         if (TerminatingOrDeleted(key)) return false;
@@ -340,10 +319,10 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
 
         var filename = key.Comp.SavedFilename;
         var resPath = GetSaveResPath(filename!);
+        var mapId = _transform.GetMapId(key.Owner);
         if (!_resMan.UserData.Exists(resPath.ToRootedPath())) return false;
 
-        GetRecallSource(key, unparkingState.Origin, unparkingState.Rotation.Opposite(), out var mapId, out var origin, out var bounds, out var worldAngle);
-        if (!TryGetUnparkPlacementLocation(mapId, origin, bounds, worldAngle, out var coords, out var rot))
+        if (!TryGetUnparkPlacementLocation(mapId, key.Comp.SavedParkedPosition.GetValueOrDefault(), key.Comp.SavedParkedBounds.GetValueOrDefault(), key.Comp.SavedParkedRotation.GetValueOrDefault(), out var coords, out var rot))
             return false;
         if (_persistence.LoadGrid(resPath, mapId, coords.Position, rot, out var errorMessage, out var mapGrid, dumpSpecialEntities: true) && mapGrid.HasValue)
         {
@@ -372,31 +351,32 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
             var vector = gridPosition - _transform.GetWorldPosition(key);
 
             // Try Docking
-            var mapCoordinates = new MapCoordinates(unparkingState.Origin, mapId);
-            if (_mapping.TryFindGridAt(mapCoordinates, out var otherGridUid, out var otherGrid))
+            Timer.Spawn(20, () =>
             {
-                Timer.Spawn(20, () =>
-                {
-                    var docked = false;
-                    var otherDocks = _dock.GetDocks(otherGridUid);
-                    var thisDocks = _dock.GetDocks(mapGrid.Value);
+                var thisDocks = _dock.GetDocks(mapGrid.Value.Owner);
 
-                    foreach (var thisDock in thisDocks)
+                foreach (var thisDock in thisDocks)
+                {
+                    var (worldPosA, worldRotA) = _transform.GetWorldPositionRotation(thisDock);
+                    var otherPosition = worldPosA + (worldRotA - Angle.FromDegrees(90)).ToVec() * DockingSystem.DockRange;
+                    var mapCoordinates = new MapCoordinates(otherPosition, mapId);
+
+                    if (_mapping.TryFindGridAt(mapCoordinates, out var otherGridUid, out var otherGrid))
                     {
+                        if (mapGrid.Value.Owner == otherGridUid) continue;
+                        var otherDocks = _dock.GetDocks(otherGridUid);
                         foreach (var otherDock in otherDocks)
                         {
-
-                            var (worldPosA, worldRotA) = _transform.GetWorldPositionRotation(thisDock);
                             var (worldPosB, worldRotB) = _transform.GetWorldPositionRotation(otherDock);
-                            if (_dock.CanDock(thisDock, otherDock) || !docked && _dock.InAlignment(new MapCoordinates(worldPosA, mapId), worldRotA, new MapCoordinates(worldPosB, mapId), worldRotB, Angle.FromDegrees(45).Theta))
+                            if (_dock.CanDock(thisDock, otherDock) || _dock.InAlignment(new MapCoordinates(worldPosA, mapId), worldRotA, new MapCoordinates(worldPosB, mapId), worldRotB, Angle.FromDegrees(20).Theta))
                             {
-                                docked = true;
                                 _dock.Dock(thisDock, otherDock);
+                                continue;
                             }
                         }
                     }
-                });
-            }
+                }
+            });
 
             // Play sound
             var audio = _audio.PlayPvs(_unparkingSound, mapGrid.Value);
@@ -436,20 +416,21 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
 
     private bool TryGetUnparkPlacementLocation(MapId mapId, Vector2 origin, Box2 bounds, Angle worldAngle, out MapCoordinates coords, out Angle angle, float spawnDistance = 10, int maxIterations = 40)
     {
-        var finalCoords = new MapCoordinates(origin, mapId);
         angle = worldAngle;
         var angleCount = 8;
         float[] angles = new float[angleCount];
         var rampUprate = 1.1f;
         var incrementRate = 10f;
         var angleHalfRange = (360f / angles.Length) / 2f;
+        bool firstCheck = false;
 
         var radius = 0f;
         var mapUid = _mapSystem.GetMap(mapId);
         if (TryComp(mapUid, out MapBoundsComponent? mapBoundaryComponent))
         {
             radius = mapBoundaryComponent.Radius;
-        } else
+        }
+        else
         {
             angle = Angle.Zero;
             coords = MapCoordinates.Nullspace;
@@ -458,7 +439,7 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
 
         for (var i = 1; i < angles.Length; i++)
         {
-            angles[i] = angles[i-1] + 360 / angles.Length;
+            angles[i] = angles[i - 1] + 360 / angles.Length;
         }
 
         for (var i = 0; i < maxIterations; i++)
@@ -468,8 +449,13 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
                 //setting to int is going to make it a bit innacurate but should be fine for now aslong as some really larger anglecount isnt used, wich is very unlikely
                 var randomAngle = Random.Shared.Next((int)(angles[j] - angleHalfRange), (int)(angles[j] + angleHalfRange));
                 angle = Angle.FromDegrees(randomAngle);
-                var randomPos = origin + (angle + Math.PI / 2).ToVec() * spawnDistance;
-                finalCoords = new MapCoordinates(randomPos, mapId);
+                var randomPos = origin + angle.ToVec() * spawnDistance;
+                if (!firstCheck)
+                {
+                    randomPos = origin;
+                    firstCheck = true;
+                }
+                var finalCoords = new MapCoordinates(randomPos, mapId);
 
                 var distance = Math.Sqrt((finalCoords.X * finalCoords.X) + (finalCoords.Y * finalCoords.Y));
 
@@ -482,7 +468,7 @@ public sealed partial class BluespaceParkingSystem : SharedBluespaceParkingSyste
                 }
 
                 var box2 = Box2.CenteredAround(finalCoords.Position + bounds.Center, bounds.Size);
-                var box2Rot = new Box2Rotated(box2, worldAngle, finalCoords.Position);
+                var box2Rot = new Box2Rotated(box2, worldAngle, finalCoords.Position).Enlarged(-0.5f);
                 List<Entity<MapGridComponent>> grids = new();
                 _mapping.FindGridsIntersecting(finalCoords.MapId, box2Rot, ref grids);
                 if (grids.Any())

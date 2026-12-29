@@ -82,7 +82,7 @@
   id: HyperzineKit
   name: Hyperzine Kit
   description: "A standard medkit containing 6 hyperzine microinjectors. Each dose lasts for 30 seconds."
-  price: 8000
+  price: 9000
   product: StimkitFilled
   icon:
     sprite: Objects/Specific/Medical/medipen.rsi
@@ -288,7 +288,7 @@
   id: HyperzinePen
   name: Hyperzine Injector
   description: "The legendary chemical produced first by Donk Co. Injecting yourself with this will increase your run speed and let you recover from stuns faster for 60 seconds."
-  price: 9000
+  price: 3000
   product: Stimpack
   icon:
     sprite: Objects/Specific/Medical/medipen.rsi
