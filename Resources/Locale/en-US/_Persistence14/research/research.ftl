@@ -57,6 +57,7 @@ anomaly-name-eye = eye anomaly
 research-technology-interstellar-logistics = Interstellar Logistics
 research-technology-civilian-eva = Civilian EVA Manufacturing
 research-technology-plushie-sound-activation = Plushie Sound Activation
+research-technology-extended-cassettes = Extended Cassettes
 research-technology-industrial-eva = Industrial EVA Manufacturing
 
 research-technology-interstellar-logistics-restock = Fulton Beacon Restock
