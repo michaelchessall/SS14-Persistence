@@ -1627,7 +1627,7 @@
   parent: BasePlushie
   id: PlushieMimii
   name: Mimii plushie
-  description: Prior Chemist, now Entertainer and mental support for Medical. For some reason she is still wearing her old chemist clothes.
+  description: A former chemist, turned entertainer and mental support for Medical. However, you may get a revival out of her as a treat.  She still wears her old chemist uniform for some reason, yet it's weirdly comforting that she does.
   components:
   - type: Sprite
     sprite: _Persistence14/Objects/Fun/Plushies/Mimii.rsi
