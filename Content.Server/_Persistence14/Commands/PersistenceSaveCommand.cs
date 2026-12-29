@@ -15,7 +15,6 @@ namespace Content.Server._Persistence14.Commands;
 [AdminCommand(AdminFlags.Server)]
 public sealed class PersistenceSaveGrid : LocalizedEntityCommands
 {
-    [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private PersistenceMapLoaderSystem _persistenceMapLoader = default!;
     [Dependency] private IResourceManager _resource = default!;
