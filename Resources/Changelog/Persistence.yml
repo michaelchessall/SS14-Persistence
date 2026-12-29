@@ -681,4 +681,11 @@ Entries:
   id: 83
   time: '2026-12-29T22:10:31.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1076
+- author: nullnominal
+  changes:
+  - message: AAC Tablets
+    type: Add
+  id: 84
+  time: '2026-12-29T22:13:45.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1118
 Order: 0
