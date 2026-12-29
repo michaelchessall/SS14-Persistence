@@ -169,7 +169,7 @@
     sprite: _Starlight/Structures/Furniture/Chairs/comfy_chair.rsi
     layers:
     - state: base
-      color: "#3c9950"
+      color: "#1F413F"
     noRot: true
   - type: Icon
     sprite: _Starlight/Structures/Furniture/Chairs/comfy_chair.rsi

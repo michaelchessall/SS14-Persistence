@@ -312,6 +312,99 @@
     graph: SofaSL
     node: whiteSofaMid
 
+#region Sofa Purple
+- type: entity
+  name: sofa
+  suffix: Corner. Purple
+  id: SofaCornerPurple
+  parent: SeatBase
+  description: It looks comfy.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Sofas/sofa_corner.rsi
+    layers:
+    - state: base
+      color: "#565263"
+  - type: Physics
+    bodyType: Static
+  - type: StaticPrice
+    price: 35
+  - type: Construction
+    graph: SofaSL
+    node: purpleSofaCorner
+
+- type: entity
+  name: sofa
+  suffix: End Left. Purple
+  id: SofaEndLeftPurple
+  parent: SeatBase
+  description: It looks comfy.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Sofas/sofa_end_left.rsi
+    layers:
+    - state: base
+      color: "#565263"
+  - type: Physics
+    bodyType: Static
+  - type: StaticPrice
+    price: 35
+  - type: Construction
+    graph: SofaSL
+    node: purpleSofaLeft
+
+- type: entity
+  name: sofa
+  suffix: End Right. Purple
+  id: SofaEndRightPurple
+  parent: SeatBase
+  description: It looks comfy.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Sofas/sofa_end_right.rsi
+    layers:
+    - state: base
+      color: "#565263"
+  - type: Physics
+    bodyType: Static
+  - type: StaticPrice
+    price: 35
+  - type: Construction
+    graph: SofaSL
+    node: purpleSofaRight
+
+- type: entity
+  name: sofa
+  suffix: Middle. Purple
+  id: SofaMiddlePurple
+  parent: SeatBase
+  description: It looks comfy.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Sofas/sofa_middle.rsi
+    layers:
+    - state: base
+      color: "#565263"
+  - type: Physics
+    bodyType: Static
+  - type: StaticPrice
+    price: 35
+  - type: Construction
+    graph: SofaSL
+    node: purpleSofaMid
+
 #region Sofa Blue
 - type: entity
   name: sofa
@@ -513,7 +606,7 @@
     sprite: _Starlight/Structures/Furniture/Sofas/sofa_corner.rsi
     layers:
     - state: base
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Physics
     bodyType: Static
   - type: StaticPrice
@@ -536,7 +629,7 @@
     sprite: _Starlight/Structures/Furniture/Sofas/sofa_end_left.rsi
     layers:
     - state: base
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Physics
     bodyType: Static
   - type: StaticPrice
@@ -559,7 +652,7 @@
     sprite: _Starlight/Structures/Furniture/Sofas/sofa_end_right.rsi
     layers:
     - state: base
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Physics
     bodyType: Static
   - type: StaticPrice
@@ -582,7 +675,7 @@
     sprite: _Starlight/Structures/Furniture/Sofas/sofa_middle.rsi
     layers:
     - state: base
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Physics
     bodyType: Static
   - type: StaticPrice

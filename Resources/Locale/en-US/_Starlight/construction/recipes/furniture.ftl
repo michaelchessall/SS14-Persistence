@@ -18,6 +18,11 @@ construction-recipe-comfy-bench-red-left = comfortable bench (red, end, left)
 construction-recipe-comfy-bench-red-right = comfortable bench (red, end, right)
 construction-recipe-comfy-bench-red-mid = comfortable bench (red, middle)
 
+construction-recipe-comfy-bench-purple-corner = comfortable bench (purple, corner)
+construction-recipe-comfy-bench-purple-left = comfortable bench (purple, end, left)
+construction-recipe-comfy-bench-purple-right = comfortable bench (purple, end, right)
+construction-recipe-comfy-bench-purple-mid = comfortable bench (purple, middle)
+
 construction-recipe-comfy-bench-blue-corner = comfortable bench (blue, corner)
 construction-recipe-comfy-bench-blue-left = comfortable bench (blue, end, left)
 construction-recipe-comfy-bench-blue-right = comfortable bench (blue, end, right)

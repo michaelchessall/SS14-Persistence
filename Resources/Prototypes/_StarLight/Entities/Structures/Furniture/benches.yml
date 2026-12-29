@@ -365,7 +365,7 @@
     - state: bench_solo_base
       color: "#767e82"
     - state: bench_solo_cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBench
@@ -381,7 +381,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchCorner
@@ -397,7 +397,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchLeft
@@ -413,7 +413,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchRight
@@ -429,7 +429,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchMid

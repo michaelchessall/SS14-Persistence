@@ -105,6 +105,59 @@
   conditions:
     - !type:TileNotBlocked
 
+#region Purple
+- type: construction
+  id: SofaCornerPurple
+  name: construction-recipe-sofa-purple-corner
+  graph: SofaSL
+  startNode: start
+  targetNode: purpleSofaCorner
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SofaEndLeftPurple
+  name: construction-recipe-sofa-purple-left
+  graph: SofaSL
+  startNode: start
+  targetNode: purpleSofaLeft
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SofaEndRightPurple
+  name: construction-recipe-sofa-purple-right
+  graph: SofaSL
+  startNode: start
+  targetNode: purpleSofaRight
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SofaMiddlePurple
+  name: construction-recipe-sofa-purple-mid
+  graph: SofaSL
+  startNode: start
+  targetNode: purpleSofaMid
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
 #region Blue
 - type: construction
   id: SofaCornerBlue
