@@ -146,21 +146,6 @@
 
 #region Bench Red
 - type: entity
-  id: BenchRedComfy
-  suffix: Solo. Red
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    layers:
-    - state: bench_solo_base
-      color: "#767e82"
-    - state: bench_solo_cover
-      color: "#8c4141"
-  - type: Construction
-    graph: Seat
-    node: redComfBench
-
-- type: entity
   id: BenchRedComfyCorner
   suffix: Corner. Red
   parent: BenchComfy
@@ -225,21 +210,6 @@
     node: redComfBenchMid
 
 #region Bench Blue
-- type: entity
-  id: BenchBlueComfy
-  suffix: Solo. Blue
-  parent: BenchComfy
-  components:
-  - type: Sprite
-    layers:
-    - state: bench_solo_base
-      color: "#767e82"
-    - state: bench_solo_cover
-      color: "#334e6d"
-  - type: Construction
-    graph: Seat
-    node: blueComfBench
-
 - type: entity
   id: BenchBlueComfyCorner
   suffix: Corner. Blue
@@ -395,7 +365,7 @@
     - state: bench_solo_base
       color: "#767e82"
     - state: bench_solo_cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBench
@@ -411,7 +381,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchCorner
@@ -427,7 +397,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchLeft
@@ -443,7 +413,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchRight
@@ -459,7 +429,7 @@
     - state: base
       color: "#767e82"
     - state: cover
-      color: "#3c9950"
+      color: "#1F413F"
   - type: Construction
     graph: BenchSL
     node: greenComfBenchMid
