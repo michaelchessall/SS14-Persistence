@@ -1577,6 +1577,26 @@
   - sprite: _Persistence14/Objects/Fun/Plushies/Meera.rsi
     state: icon
 
+#Pale Plushie
+
+- type: foodSequenceElement
+  id: PlushiePale
+  scale: 0.8, 0.8
+  name: food-sequence-cotton-burger-content-plushie-pale
+  sprites:
+  - sprite: _Persistence14/Objects/Fun/Plushies/Pale.rsi
+    state: icon
+
+#Mimii Plushie
+
+- type: foodSequenceElement
+  id: PlushieMimii
+  scale: 0.8, 0.8
+  name: food-sequence-cotton-burger-content-plushie-mimii
+  sprites:
+  - sprite: _Persistence14/Objects/Fun/Plushies/Mimii.rsi
+    state: icon
+
 #Llewellyn Plushie
 - type: foodSequenceElement
   id: PlushieLlewellyn
