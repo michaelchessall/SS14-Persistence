@@ -272,9 +272,9 @@
   - type: Stack
     count: 1
 
-# Following not used currently
+# Edited to be refinable for Persistence 14
 - type: entity
-  parent: MaterialBase
+  parent: [ MaterialBase, BaseSlicingRefinable ]
   id: MaterialHideBear
   name: bear hide
   components:
@@ -289,6 +289,13 @@
   - type: Item
     sprite: Clothing/Head/Misc/hides.rsi
     heldPrefix: bear
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialCloth1
+      amount: 3
+  - type: PhysicalComposition # 50% of the amount of cloth you'd obtain upon butchering
+    materialComposition:
+      Cloth: 150
   - type: Clothing
     sprite: Clothing/Head/Misc/hides.rsi
     equippedPrefix: bear

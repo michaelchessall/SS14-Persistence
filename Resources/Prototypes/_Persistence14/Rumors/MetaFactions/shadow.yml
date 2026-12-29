@@ -26,6 +26,7 @@
     - ShadowRumorContract
   rewardsToOffer: 2
 
+
 - type: metaFactionLevel
   id: Shadow3
   name: Truth Seeker
@@ -55,6 +56,7 @@
   rumorRewards:
     - ShadowUpgradeModule
     - TradeGood
+    - ShadowHonkGun
     - ShadowCodexFragment
     - EDagger
     - VoiceMaskImplanter
