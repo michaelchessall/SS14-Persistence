@@ -49,6 +49,7 @@
     - Payload
     - ClothMade
 
+#Persistence 14 Dont use EmitsoundOnUse for these as it makes them unremovable.
 - type: entity
   abstract: true
   parent: [SolutionFood, SolutionSmall, BaseItem, BaseStash]
