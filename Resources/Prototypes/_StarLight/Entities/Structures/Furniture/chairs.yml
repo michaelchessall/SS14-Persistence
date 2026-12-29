@@ -77,7 +77,7 @@
 - type: entity
   name: comfy chair
   suffix: Gray
-  id: ComfyChair
+  id: ComfyChairStarlight
   parent: ChairBase
   description: It looks comfy.
   components:
