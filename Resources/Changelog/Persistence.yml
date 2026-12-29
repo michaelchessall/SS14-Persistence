@@ -660,4 +660,11 @@ Entries:
   id: 80
   time: '2026-12-29T21:34:45.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1129
+- author: SeniorCaution
+  changes:
+  - message: Re-added code for full replacement accent punctuation
+    type: Fix
+  id: 81
+  time: '2026-12-29T22:02:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1121
 Order: 0
