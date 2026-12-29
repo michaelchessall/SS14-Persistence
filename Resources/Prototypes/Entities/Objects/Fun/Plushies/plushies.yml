@@ -1570,7 +1570,7 @@
 - type: entity
   parent: BasePlushieEmbeddable
   id: PlushiePale
-  name: Pale plushie of silence
+  name: Pale plush of silence
   description: A recreation of the enigmatic Pale Slime of Silence! Adorned in her Director of Hospitality uniform, this tiny pale slimey mime has the same smooth membrane, and the same soft, sludgy, sticky hair.
   components:
   - type: Sprite
@@ -1597,15 +1597,15 @@
   - type: Extractable
     juiceSolution:
       reagents:
-      - ReagentId: Nothing
-        Quantity: 30
+      - ReagentId: MuteToxin
+        Quantity: 10
   - type: Solution
     solution:
       maxVol: 20
       reagents:
       - ReagentId: Fiber
         Quantity: 10
-      - ReagentId: Nothing
+      - ReagentId: MuteToxin
         Quantity: 10
   - type: MeleeWeapon
     soundHit: *PlushiePaleSound
