@@ -79,14 +79,12 @@
                           VerticalExpand="True"
                           Orientation="Vertical"
                           MinWidth="250"
-                          MinHeight="100"
                           Margin="0 4 0 0">
                 <BoxContainer Orientation="Vertical" VerticalAlignment="Center" Margin="8 0 0 8">
-                    <Label Name="BloodstreamContentsHeaderText" Text="{Loc 'health-analyzer-window-entity-bloodstream-contents-header'}" Visible="False"/>
-                    <Label Name="BloodstreamNotFoundText" Text="{Loc 'health-analyzer-window-entity-bloodstream-not-found'}" Visible="False"/>
+                <Label Name="BloodstreamContentsHeaderText" Text="{Loc 'health-analyzer-window-entity-bloodstream-contents-header'}" StyleClasses="field-label"/>
                 </BoxContainer>
 
-                <PanelContainer HorizontalExpand="True" VerticalExpand="True" MinWidth="350">
+                <PanelContainer HorizontalExpand="True" VerticalExpand="True" MinWidth="350" MinHeight="100">
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#1B1B1E" BorderThickness="1" BorderColor="#3B3E56" />
                     </PanelContainer.PanelOverride>
@@ -96,6 +94,7 @@
                             Name="BloodstreamContainer"
                             Margin="5"
                             Columns="2">
+                            <Label Name="BloodstreamContentsEmptyText" Text="{Loc 'health-analyzer-window-entity-bloodstream-contents-empty-text'}" StyleClasses="field-label" Visible="False"/>
                         </GridContainer>
                     </ScrollContainer>
                 </PanelContainer>

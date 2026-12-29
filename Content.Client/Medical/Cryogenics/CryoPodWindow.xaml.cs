@@ -100,7 +100,8 @@ public sealed partial class CryoPodWindow : FancyWindow
             if (msg.Vitals is { } vitals)
             {
                 var target = _entityManager.GetEntity(msg.Health.TargetEntity);
-                VitalsAnalyzer.Update((vitals, target!.Value, true));
+                // VitalsAnalyzer.Update((vitals, target!.Value, true)); // Offbrand
+                VitalsAnalyzer.Populate(vitals); // Offbrand
                 VitalsAnalyzer.Visible = true;
                 HealthAnalyzer.Visible = false;
             }

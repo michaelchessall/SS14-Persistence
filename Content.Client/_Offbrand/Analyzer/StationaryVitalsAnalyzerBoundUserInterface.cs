@@ -22,22 +22,40 @@ public sealed class StationaryVitalsAnalyzerBoundUserInterface : BoundUserInterf
         return _control;
     }
 
-    public override void Update()
-    {
-        base.Update();
+    // protected override void Open()
+    // {
+    //     base.Open();
+    //
+    //     _window = this.CreateWindow<VitalsAnalyzerWindow>();
+    //     _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+    //     // Update();
+    // }
 
-        if (_control is null)
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        if (_control == null)
             return;
 
-        if (EntMan.TryGetComponent<VitalsAnalyzerComponent>(Owner, out var vitalsAnalyzer) &&
-            vitalsAnalyzer.Data is { } data &&
-            EntMan.TryGetComponent<AnalyzerComponent>(Owner, out var analyzer) && analyzer.ActualTarget is { } actualTarget)
-        {
-            _control.Update((data, actualTarget, analyzer.IsUpdating));
-        }
-        else
-        {
-            _control.Update(null);
-        }
+        if (message is not VitalsAnalyzerScannedUserMessage cast)
+            return;
+
+        _control.Populate(cast.State);
     }
+
+    // public override void Update()
+    // {
+    //     base.Update();
+    //
+    //     if (_control is null)
+    //         return;
+    //
+    //     if (EntMan.TryGetComponent<AnalyzerComponent>(Owner, out var analyzer) && analyzer.ActualTarget is { } actualTarget)
+    //     {
+    //         _control.Update((data, actualTarget, analyzer.IsUpdating));
+    //     }
+    //     else
+    //     {
+    //         _control.Update(null);
+    //     }
+    // }
 }

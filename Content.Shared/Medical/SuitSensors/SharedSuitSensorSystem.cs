@@ -30,7 +30,7 @@ public abstract partial class SharedSuitSensorSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     // [Dependency] private MobThresholdSystem _mobThresholdSystem = default!; // Offbrand - unusued
-    [Dependency] private VitalsAnalyzerSystem _vitalsAnalyzer = default!; // Offbrand - we do need that
+    [Dependency] private SharedVitalsAnalyzerSystem _vitalsAnalyzer = default!; // Offbrand - we do need that
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private SharedDoAfterSystem _doAfterSystem = default!;
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;

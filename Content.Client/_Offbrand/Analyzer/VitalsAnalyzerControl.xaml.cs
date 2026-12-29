@@ -1,5 +1,6 @@
 using Content.Shared._Offbrand.Analyzers;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Damage.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
@@ -24,9 +25,12 @@ public sealed partial class VitalsAnalyzerControl : BoxContainer
         IoCManager.InjectDependencies(this);
     }
 
-    public void Update((VitalsData, EntityUid, bool)? scan)
+    public void Populate(VitalsAnalyzerUiState state)
     {
-        if (scan is not var (data, target, updating))
+
+        var nullableTarget = _entity.GetEntity(state.TargetEntity);
+
+        if (nullableTarget is not { } target || state.VitalsData is not { } vitalsData)
         {
             NoPatientPlaceholder.Visible = true;
             Sections.Visible = false;
@@ -37,13 +41,8 @@ public sealed partial class VitalsAnalyzerControl : BoxContainer
         Sections.Visible = true;
 
         PatientView.SetEntity(target);
-        PatientView.Visible = updating;
-        OutOfRange.Visible = !updating;
-
-        Sections.Modulate =
-            updating
-                ? Color.White
-                : Color.White.WithAlpha(0.4f);
+        // PatientView.Visible = updating;
+        // OutOfRange.Visible = !updating;
 
         NameLabel.Text = Identity.Name(target, _entity);
         SpeciesLabel.Text =
@@ -52,32 +51,32 @@ public sealed partial class VitalsAnalyzerControl : BoxContainer
                 ? Loc.GetString(_prototype.Index(humanoidComponent.Species).Name)
                 : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
 
-        SpO2Label.Text = Loc.GetString(data.Spo2Name);
-        SpO2Value.Text = Loc.GetString("offbrand-vitals-spo2-value", ("value", $"{data.Spo2 * 100:F0}"));
+        SpO2Label.Text = Loc.GetString(vitalsData.Spo2Name);
+        SpO2Value.Text = Loc.GetString("offbrand-vitals-spo2-value", ("value", $"{vitalsData.Spo2 * 100:F0}"));
 
-        BrainActivityValue.Text = Loc.GetString("offbrand-vitals-brain-activity-value", ("value", $"{data.BrainHealth * 100:F0}"));
+        BrainActivityValue.Text = Loc.GetString("offbrand-vitals-brain-activity-value", ("value", $"{vitalsData.BrainHealth * 100:F0}"));
 
-        RespiratoryRateValue.Text = Loc.GetString("offbrand-vitals-respiratory-rate-value", ("value", data.RespiratoryRate));
+        RespiratoryRateValue.Text = Loc.GetString("offbrand-vitals-respiratory-rate-value", ("value", vitalsData.RespiratoryRate));
 
-        EtCO2Label.Text = Loc.GetString(data.Etco2Name);
-        EtCO2Value.Text = Loc.GetString("offbrand-vitals-etco2-value", ("value", data.Etco2));
+        EtCO2Label.Text = Loc.GetString(vitalsData.Etco2Name);
+        EtCO2Value.Text = Loc.GetString("offbrand-vitals-etco2-value", ("value", vitalsData.Etco2));
 
-        var (systolic, diastolic) = data.BloodPressure;
+        var (systolic, diastolic) = vitalsData.BloodPressure;
         BloodPressureValue.Text = Loc.GetString("offbrand-vitals-blood-pressure-value", ("systolic", systolic), ("diastolic", diastolic));
-        BloodVolumeValue.Text = Loc.GetString("offbrand-vitals-blood-volume-value", ("value", $"{data.BloodLevel * 100:F0}"));
+        BloodVolumeValue.Text = Loc.GetString("offbrand-vitals-blood-volume-value", ("value", $"{vitalsData.BloodLevel * 100:F0}"));
 
-        HeartRateValue.Text = Loc.GetString("offbrand-vitals-heart-rate-value", ("value", data.HeartRate));
+        HeartRateValue.Text = Loc.GetString("offbrand-vitals-heart-rate-value", ("value", vitalsData.HeartRate));
 
-        BodyTemperatureValue.Text = Loc.GetString("offbrand-vitals-body-temperature-value", ("value-celsius", TemperatureHelpers.KelvinToCelsius(data.Temperature).ToString("0.0")), ("value-kelvin", data.Temperature.ToString("0.0")));
+        BodyTemperatureValue.Text = Loc.GetString("offbrand-vitals-body-temperature-value", ("value-celsius", TemperatureHelpers.KelvinToCelsius(vitalsData.Temperature).ToString("0.0")), ("value-kelvin", vitalsData.Temperature.ToString("0.0")));
 
-        DrawBloodstreamContents(data.Reagents); // Persistence: Display bloodstream contents in health analyzers
+        DrawBloodstreamContents(vitalsData.Reagents); // Persistence: Display bloodstream contents in health analyzers
 
-        if (!data.CanScanWounds)
+        if (!vitalsData.CanScanWounds)
         {
             WoundSection.Visible = false;
         }
 
-        if (data.Wounds is null || data.Wounds.Wounds is not {} woundList)
+        if (vitalsData.Wounds is null || vitalsData.Wounds.Wounds is not {} woundList)
             return;
 
         AlertsContainer.RemoveAllChildren();
@@ -91,21 +90,93 @@ public sealed partial class VitalsAnalyzerControl : BoxContainer
             });
         }
 
-        AlertsContainer.Visible = data.Wounds.Wounds.Count > 0 ? true : false;
+        AlertsContainer.Visible = vitalsData.Wounds.Wounds.Count > 0 ? true : false;
     }
+
+    // public void Update((VitalsData, EntityUid, bool)? scan)
+    // {
+    //     if (scan is not var (data, target, updating))
+    //     {
+    //         NoPatientPlaceholder.Visible = true;
+    //         Sections.Visible = false;
+    //         return;
+    //     }
+    //
+    //     NoPatientPlaceholder.Visible = false;
+    //     Sections.Visible = true;
+    //
+    //     PatientView.SetEntity(target);
+    //     PatientView.Visible = updating;
+    //     OutOfRange.Visible = !updating;
+    //
+    //     Sections.Modulate =
+    //         updating
+    //             ? Color.White
+    //             : Color.White.WithAlpha(0.4f);
+    //
+    //     NameLabel.Text = Identity.Name(target, _entity);
+    //     SpeciesLabel.Text =
+    //         _entity.TryGetComponent<HumanoidProfileComponent>(target,
+    //             out var humanoidComponent)
+    //             ? Loc.GetString(_prototype.Index(humanoidComponent.Species).Name)
+    //             : Loc.GetString("health-analyzer-window-entity-unknown-species-text");
+    //
+    //     SpO2Label.Text = Loc.GetString(data.Spo2Name);
+    //     SpO2Value.Text = Loc.GetString("offbrand-vitals-spo2-value", ("value", $"{data.Spo2 * 100:F0}"));
+    //
+    //     BrainActivityValue.Text = Loc.GetString("offbrand-vitals-brain-activity-value", ("value", $"{data.BrainHealth * 100:F0}"));
+    //
+    //     RespiratoryRateValue.Text = Loc.GetString("offbrand-vitals-respiratory-rate-value", ("value", data.RespiratoryRate));
+    //
+    //     EtCO2Label.Text = Loc.GetString(data.Etco2Name);
+    //     EtCO2Value.Text = Loc.GetString("offbrand-vitals-etco2-value", ("value", data.Etco2));
+    //
+    //     var (systolic, diastolic) = data.BloodPressure;
+    //     BloodPressureValue.Text = Loc.GetString("offbrand-vitals-blood-pressure-value", ("systolic", systolic), ("diastolic", diastolic));
+    //     BloodVolumeValue.Text = Loc.GetString("offbrand-vitals-blood-volume-value", ("value", $"{data.BloodLevel * 100:F0}"));
+    //
+    //     HeartRateValue.Text = Loc.GetString("offbrand-vitals-heart-rate-value", ("value", data.HeartRate));
+    //
+    //     BodyTemperatureValue.Text = Loc.GetString("offbrand-vitals-body-temperature-value", ("value-celsius", TemperatureHelpers.KelvinToCelsius(data.Temperature).ToString("0.0")), ("value-kelvin", data.Temperature.ToString("0.0")));
+    //
+    //     DrawBloodstreamContents(data.Reagents); // Persistence: Display bloodstream contents in health analyzers
+    //
+    //     if (!data.CanScanWounds)
+    //     {
+    //         WoundSection.Visible = false;
+    //     }
+    //
+    //     if (data.Wounds is null || data.Wounds.Wounds is not {} woundList)
+    //         return;
+    //
+    //     AlertsContainer.RemoveAllChildren();
+    //     foreach (var wound in woundList)
+    //     {
+    //         AlertsContainer.AddChild(new RichTextLabel
+    //         {
+    //             Text = Loc.GetString(wound.LocaleBase, ("target", Loc.GetString(wound.OrganType.ToLowerInvariant()))),
+    //             Margin = new Thickness(0, 4),
+    //             MaxWidth = 300
+    //         });
+    //     }
+    //
+    //     AlertsContainer.Visible = data.Wounds.Wounds.Count > 0 ? true : false;
+    // }
 
     // Start Persistence: Display bloodstream contents in health analyzers
     private void DrawBloodstreamContents(Dictionary<ProtoId<ReagentPrototype>, (FixedPoint2 InBloodstream, FixedPoint2 Metabolites)>? bloodContents)
     {
         BloodstreamContainer.RemoveAllChildren();
 
+        BloodstreamSection.Visible = bloodContents is null;
         if (bloodContents is null)
         {
-            BloodstreamNotFoundText.Visible = true;
+            BloodstreamSection.Visible = true;
             return;
         }
+        BloodstreamSection.Visible = true;
 
-        BloodstreamContentsHeaderText.Visible = true;
+        BloodstreamContentsEmptyText.Visible = bloodContents.Count == 0;
 
         foreach (var (reagent, quantity) in bloodContents)
         {

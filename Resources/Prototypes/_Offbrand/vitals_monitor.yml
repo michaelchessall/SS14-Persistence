@@ -22,6 +22,8 @@
         type: HandheldVitalsAnalyzerBoundUserInterface
   - type: Analyzer
   - type: VitalsAnalyzer
+    withWounds: true
+    withReagents: true
   - type: HandheldAnalyzer
     endScanSound:
       path: "/Audio/Items/Medical/healthscanner.ogg"
@@ -52,6 +54,8 @@
         type: StationaryVitalsAnalyzerBoundUserInterface
         interactionRange: -1
   - type: VitalsAnalyzer
+    withWounds: false
+    withReagents: true
   - type: StationaryAnalyzer
   - type: StationaryVitalsAnalyzer
     uiKey: enum.HealthAnalyzerUiKey.Key

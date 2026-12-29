@@ -134,7 +134,7 @@ public sealed class CryoPodUserMessage : BoundUserInterfaceMessage
     public List<ReagentQuantity>? Beaker;
     public List<ReagentQuantity>? Injecting;
     public bool HasDamage;
-    public VitalsData? Vitals; // Offbrand
+    public VitalsAnalyzerUiState? Vitals; // Offbrand
 
     public CryoPodUserMessage(
         GasMixEntry gasMix,
@@ -143,7 +143,7 @@ public sealed class CryoPodUserMessage : BoundUserInterfaceMessage
         List<ReagentQuantity>? beaker,
         List<ReagentQuantity>? injecting,
         bool hasDamage,
-        VitalsData? vitals) // Offbrand
+        VitalsAnalyzerUiState? vitals) // Offbrand
     {
         GasMix = gasMix;
         Health = health;

@@ -12,7 +12,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Offbrand.Analyzers;
 
-public sealed partial class VitalsAnalyzerSystem : EntitySystem
+public abstract partial class SharedVitalsAnalyzerSystem : EntitySystem
 {
     [Dependency] private PerfusionSystem _perfusion = default!;
     [Dependency] private BodySystem _body = default!;
@@ -21,19 +21,18 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
-    private const string MedicineGroup = "Medicine";
     private static readonly ProtoId<MetabolismStagePrototype> MetabolitesStage = "Metabolites";
 
     [SubscribeLocalEvent]
     private void OnAnalyzerUpdated(Entity<VitalsAnalyzerComponent> ent, ref AnalyzerUpdatedEvent args)
     {
-        ent.Comp.Data = TakeSample(args.Target);
-        Dirty(ent);
+        UpdateScannedUser(ent, args.Target);
     }
 
-    private Dictionary<ProtoId<ReagentPrototype>, (FixedPoint2 InBloodstream, FixedPoint2 Metabolites)>? SampleReagents(EntityUid uid, out bool hasNonMedical)
+    public abstract void UpdateScannedUser(EntityUid uid, EntityUid target);
+
+    private Dictionary<ProtoId<ReagentPrototype>, (FixedPoint2 InBloodstream, FixedPoint2 Metabolites)>? SampleReagents(EntityUid uid)
     {
-        hasNonMedical = false;
         if (!TryComp<BloodstreamComponent>(uid, out var bloodstream))
             return null;
 
@@ -49,12 +48,6 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
                 continue;
 
             ProtoId<ReagentPrototype> reagent = reagentId.Prototype;
-
-            if (ProtoMan.Index(reagent).Group != MedicineGroup)
-            {
-                hasNonMedical = true;
-                continue;
-            }
 
             if (!ret.ContainsKey(reagent))
                 ret[reagent] = (0, 0);
@@ -75,11 +68,6 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
 
             foreach (var (reagent, quantity) in metabolitesSolution.Contents)
             {
-                if (ProtoMan.Index<ReagentPrototype>(reagent.Prototype).Group != MedicineGroup)
-                {
-                    hasNonMedical = true;
-                    continue;
-                }
 
                 if (!ret.ContainsKey(reagent.Prototype))
                     ret[reagent.Prototype] = (0, 0);
@@ -91,7 +79,7 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
         return ret;
     }
 
-    public VitalsData? TakeSample(EntityUid uid, bool withWounds = true)
+    public VitalsData? TakeSample(EntityUid uid, bool withWounds = true, bool withReagents = true)
     {
         if (!TryComp<PerfusionComponent>(uid, out var heartrate))
             return null;
@@ -104,30 +92,28 @@ public sealed partial class VitalsAnalyzerSystem : EntitySystem
 
         var (upper, lower) = _perfusion.BloodPressure((uid, heartrate));
 
-        var hasNonMedical = false;
-        var reagents = withWounds ? SampleReagents(uid, out hasNonMedical) : null;
+        var reagents = withReagents ? SampleReagents(uid) : null;
 
-        return new VitalsData()
-            {
-                BrainHealth = 1f - brainDamageThresholds.DisplayDamage.Float() / brainDamageThresholds.DisplayMaxDamage.Float(),
-                BloodPressure = (upper, lower),
-                HeartRate = _perfusion.HeartRate((uid, heartrate)),
-                HeartStrain = heartrate.Strain,
-                Etco2 = _perfusion.Etco2((uid, heartrate)),
-                RespiratoryRate = _perfusion.RespiratoryRate((uid, heartrate)),
-                RespiratoryRateModifier = _perfusion.ComputeRespiratoryRateModifier((uid, heartrate)),
-                Spo2 = _perfusion.Spo2((uid, heartrate)).Float(),
-                Etco2Name = heartrate.Etco2Name,
-                Etco2GasName = heartrate.Etco2GasName,
-                Spo2Name = heartrate.Spo2Name,
-                Spo2GasName = heartrate.Spo2GasName,
-                Wounds = SampleWounds(uid),
-                Reagents = reagents,
-                NonMedicalReagents = hasNonMedical,
-                BloodLevel = _bloodstream.GetBloodLevel(uid),
-                CanScanWounds = withWounds,
-                Temperature = temperature.Temperature,
-            };
+        return new VitalsData
+        {
+            BrainHealth = 1f - brainDamageThresholds.DisplayDamage.Float() / brainDamageThresholds.DisplayMaxDamage.Float(),
+            BloodPressure = (upper, lower),
+            HeartRate = _perfusion.HeartRate((uid, heartrate)),
+            HeartStrain = heartrate.Strain,
+            Etco2 = _perfusion.Etco2((uid, heartrate)),
+            RespiratoryRate = _perfusion.RespiratoryRate((uid, heartrate)),
+            RespiratoryRateModifier = _perfusion.ComputeRespiratoryRateModifier((uid, heartrate)),
+            Spo2 = _perfusion.Spo2((uid, heartrate)).Float(),
+            Etco2Name = heartrate.Etco2Name,
+            Etco2GasName = heartrate.Etco2GasName,
+            Spo2Name = heartrate.Spo2Name,
+            Spo2GasName = heartrate.Spo2GasName,
+            Wounds = SampleWounds(uid),
+            Reagents = reagents,
+            BloodLevel = _bloodstream.GetBloodLevel(uid),
+            CanScanWounds = withWounds,
+            Temperature = temperature.Temperature,
+        };
     }
     public WoundLocList? SampleWounds(EntityUid uid)
     {

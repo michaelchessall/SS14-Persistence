@@ -12,6 +12,7 @@ public sealed partial class StationaryVitalsAnalyzerSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
+    [Dependency] private SharedVitalsAnalyzerSystem _vitalsAnalyzer = default!;
 
     [SubscribeLocalEvent]
     private void OnAfterUpdated(Entity<StationaryVitalsAnalyzerComponent> ent, ref AfterAnalyzerUpdatedEvent args)
@@ -44,11 +45,13 @@ public sealed partial class StationaryVitalsAnalyzerSystem : EntitySystem
 
     private void UpdateAppearance(Entity<StationaryVitalsAnalyzerComponent> ent)
     {
-        if (Comp<VitalsAnalyzerComponent>(ent).Data is not { } scanned)
-        {
-            ClearAppearance(ent);
+        if (!TryComp<AnalyzerComponent>(ent, out var analyzerComp) || analyzerComp.ActualTarget is null)
             return;
-        }
+
+        var vitals = _vitalsAnalyzer.TakeSample(analyzerComp.ActualTarget.Value, false);
+
+        if (vitals is not { } scanned)
+            return;
 
         // Brain activity
         if (ent.Comp.BrainActivityThresholds.LowestMatch(scanned.BrainHealth) is { } brainActivity)

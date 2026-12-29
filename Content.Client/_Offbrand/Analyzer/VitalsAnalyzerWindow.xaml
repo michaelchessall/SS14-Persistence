@@ -3,10 +3,11 @@
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
     xmlns:ui="clr-namespace:Content.Client._Offbrand.Analyzer"
     MaxHeight="700"
-    MinHeight="500"
+    MinHeight="530"
     MinWidth="775">
 
     <ui:VitalsAnalyzerControl
         Name="VitalsAnalyzer" Access="Public"
         Margin="16" />
+
 </controls:FancyWindow>

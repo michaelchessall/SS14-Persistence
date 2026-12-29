@@ -1,17 +1,23 @@
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
+using Content.Shared.Inventory;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._Offbrand.Analyzers;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
-[Access(typeof(VitalsAnalyzerSystem))]
+[RegisterComponent, NetworkedComponent] //, AutoGenerateComponentState(true)]
+[Access(typeof(SharedVitalsAnalyzerSystem))]
 public sealed partial class VitalsAnalyzerComponent : Component
 {
-    [AutoNetworkedField]
-    public VitalsData? Data;
+    [DataField]
+    public bool WithWounds = true;
+
+    [DataField]
+    public bool WithReagents = true;
 }
 
 [DataDefinition, Serializable, NetSerializable]
@@ -58,9 +64,6 @@ public sealed partial class VitalsData
 
     [DataField]
     public Dictionary<ProtoId<ReagentPrototype>, (FixedPoint2 InBloodstream, FixedPoint2 Metabolites)>? Reagents;
-
-    [DataField]
-    public bool NonMedicalReagents;
 
     [DataField]
     public float BloodLevel;

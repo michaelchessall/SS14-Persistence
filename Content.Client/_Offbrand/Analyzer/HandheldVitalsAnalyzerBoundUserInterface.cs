@@ -19,26 +19,38 @@ public sealed class HandheldVitalsAnalyzerBoundUserInterface : BoundUserInterfac
         base.Open();
 
         _window = this.CreateWindow<VitalsAnalyzerWindow>();
-        Update();
+        _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+        // Update();
     }
 
-    public override void Update()
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        base.Update();
-
-        if (_window is null)
+        if (_window == null)
             return;
 
-        _window.Title = Identity.Name(Owner, EntMan);
-        if (EntMan.TryGetComponent<VitalsAnalyzerComponent>(Owner, out var vitalsAnalyzer) &&
-            vitalsAnalyzer.Data is { } data &&
-            EntMan.TryGetComponent<AnalyzerComponent>(Owner, out var analyzer) && analyzer.ActualTarget is { } actualTarget)
-        {
-            _window.VitalsAnalyzer.Update((data, actualTarget, analyzer.IsUpdating));
-        }
-        else
-        {
-            _window.VitalsAnalyzer.Update(null);
-        }
+        if (message is not VitalsAnalyzerScannedUserMessage cast)
+            return;
+
+        _window.Populate(cast);
     }
+
+    // public override void Update()
+    // {
+    //     base.Update();
+    //
+    //     if (_window is null)
+    //         return;
+    //
+    //     _window.Title = Identity.Name(Owner, EntMan);
+    //     if (EntMan.TryGetComponent<VitalsAnalyzerComponent>(Owner, out var vitalsAnalyzer) &&
+    //         vitalsAnalyzer.Data is { } data &&
+    //         EntMan.TryGetComponent<AnalyzerComponent>(Owner, out var analyzer) && analyzer.ActualTarget is { } actualTarget)
+    //     {
+    //         _window.VitalsAnalyzer.Update((data, actualTarget, analyzer.IsUpdating));
+    //     }
+    //     else
+    //     {
+    //         _window.VitalsAnalyzer.Update(null);
+    //     }
+    // }
 }
