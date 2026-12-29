@@ -624,4 +624,11 @@ Entries:
   id: 76
   time: '2026-12-27T18:45:35.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1096
+- author: NuclearCreeperIII
+  changes:
+  - message: persistsave command now falls back to creating a new autosave
+    type: Tweak
+  id: 77
+  time: '2026-12-29T20:24:44.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1127
 Order: 0
