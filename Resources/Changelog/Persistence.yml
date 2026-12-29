@@ -651,4 +651,13 @@ Entries:
   id: 79
   time: '2026-12-29T21:29:59.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1123
+- author: Cluckers1
+  changes:
+  - message: Added 2 new plushies, Pale and Mimii
+    type: Add
+  - message: Meera can now give HUGS!
+    type: Tweak
+  id: 80
+  time: '2026-12-29T21:34:45.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1129
 Order: 0
