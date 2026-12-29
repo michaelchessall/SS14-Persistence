@@ -116,7 +116,7 @@ public sealed partial class LightSleepSonarOverlay : Robust.Client.Graphics.Over
     public LightSleepSonarOverlay()
     {
         IoCManager.InjectDependencies(this);
-        ZIndex = 1;
+        ZIndex = 12; // This goes over grayscale
         _echoShader = _prototypeManager.Index(_echoShaderId).InstanceUnique();
         _transform = _entityManager.System<TransformSystem>();
         _container = _entityManager.System<SharedContainerSystem>();
