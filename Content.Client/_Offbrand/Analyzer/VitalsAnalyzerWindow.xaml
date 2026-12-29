@@ -4,8 +4,7 @@
     xmlns:ui="clr-namespace:Content.Client._Offbrand.Analyzer"
     MaxHeight="700"
     MinHeight="500"
-    MaxWidth="780"
-    MinWidth="780">
+    MinWidth="775">
 
     <ui:VitalsAnalyzerControl
         Name="VitalsAnalyzer" Access="Public"
