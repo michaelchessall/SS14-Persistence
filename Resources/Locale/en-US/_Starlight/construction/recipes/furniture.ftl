@@ -18,11 +18,6 @@ construction-recipe-comfy-bench-red-left = comfortable bench (red, end, left)
 construction-recipe-comfy-bench-red-right = comfortable bench (red, end, right)
 construction-recipe-comfy-bench-red-mid = comfortable bench (red, middle)
 
-construction-recipe-comfy-bench-purple-corner = comfortable bench (purple, corner)
-construction-recipe-comfy-bench-purple-left = comfortable bench (purple, end, left)
-construction-recipe-comfy-bench-purple-right = comfortable bench (purple, end, right)
-construction-recipe-comfy-bench-purple-mid = comfortable bench (purple, middle)
-
 construction-recipe-comfy-bench-blue-corner = comfortable bench (blue, corner)
 construction-recipe-comfy-bench-blue-left = comfortable bench (blue, end, left)
 construction-recipe-comfy-bench-blue-right = comfortable bench (blue, end, right)
@@ -59,6 +54,11 @@ construction-recipe-sofa-blue-corner = sofa (blue, corner)
 construction-recipe-sofa-blue-left = sofa (blue, end, left)
 construction-recipe-sofa-blue-right = sofa (blue, end, right)
 construction-recipe-sofa-blue-mid = sofa (blue, middle)
+
+construction-recipe-sofa-purple-corner = sofa (purple, corner)
+construction-recipe-sofa-purple-left = sofa (purple, end, left)
+construction-recipe-sofa-purple-right = sofa (purple, end, right)
+construction-recipe-sofa-purple-mid = sofa (purple, middle)
 
 construction-recipe-sofa-red-corner = sofa (red, corner)
 construction-recipe-sofa-red-left = sofa (red, end, left)
