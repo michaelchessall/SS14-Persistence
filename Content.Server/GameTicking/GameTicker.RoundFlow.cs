@@ -39,6 +39,7 @@ namespace Content.Server.GameTicking
         [Dependency] private DiscordWebhook _discord = default!;
         [Dependency] private RoleSystem _role = default!;
         [Dependency] private ITaskManager _taskManager = default!;
+        [Dependency] private PersistenceMapLoaderSystem _persistenceMapLoader = default!;
 
         private static readonly Counter RoundNumberMetric = Metrics.CreateCounter(
             "ss14_round_number",
@@ -98,39 +99,6 @@ namespace Content.Server.GameTicking
         ///     Must be called before the runlevel is set to InRound.
         /// </remarks>
         ///
-        private void SaveMaps()
-        {
-            _map.SetPaused(DefaultMap, true);
-            bool finalSaveFound = false;
-            var initial = new ResPath("current");
-            ResPath? path = initial;
-            int indof = 0;
-            if (_resourceManager.UserData.Exists(initial.ToRootedPath()))
-            {
-                while (!finalSaveFound)
-                {
-                    indof++;
-                    if (path == null) break;
-                    var next = new ResPath($"current{indof}");
-                    if (_resourceManager.UserData.Exists(next.ToRootedPath()))
-                    {
-                        path = next;
-                    }
-                    else
-                    {
-                        finalSaveFound = true;
-                        path = new ResPath($"current{indof}");
-                    }
-                }
-            }
-            var start = _gameTiming.CurTime;
-            bool save_stat = _loader.TrySaveMap(DefaultMap, path!.Value);
-            var end = _gameTiming.CurTime;
-            var finaltime = start - end;
-            _adminLogger.Add(LogType.EventRan, LogImpact.Extreme, $"MAP SAVE STATUS: {save_stat} TIME TAKEN: {finaltime.TotalSeconds}");
-            _map.SetPaused(DefaultMap, false);
-        }
-
         private void LoadMaps()
         {
             if (_map.MapExists(DefaultMap))
@@ -859,7 +827,6 @@ namespace Content.Server.GameTicking
         }
         private void UpdateRoundFlow(float frameTime)
         {
-
             if (_cfg.GetCVar(CCVars.AutoSaveEnabled) && RunLevel == GameRunLevel.InRound)
             {
                 RoundLengthMetric.Inc(frameTime);
@@ -893,11 +860,9 @@ namespace Content.Server.GameTicking
                 {
                     _timeToNextSave = TimeSpan.Zero;
                     _warnings = 3;
-                    SaveMaps();
+                    _persistenceMapLoader.TrySaveMapProgressive(DefaultMap, "current", out _);
                     SendServerMessage("Game Saved.");
                 }
-
-
             }
 
             if (_roundStartTime == TimeSpan.Zero ||

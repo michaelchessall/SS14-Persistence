@@ -2,7 +2,9 @@ cmd-ssd-desc = Mark yourself as SSD
 
 cmd-persistencesave-desc = Saves server data to a persistence file to be loaded later.
 cmd-persistencesave-usage = persistencesave <mapId> [filePath - default: game.map (CCVar)]
-cmd-persistencesave-no-path = filePath was not specified and CCVar {$cvar} is not set. Manually set the filePath param in order to save the map.
+cmd-persistencesave-no-path = filePath was not specified and no fallback was found.
+cmd-persistencesave-success = Map saved to file {$filename}.
+cmd-persistencesave-failure = Map failed to save.
 
 cmd-persistencesavechar-desc = Saves entity data to a persistence file to be loaded later.
 cmd-persistencesavechar-usage = persistencesavechar <mobId> [filePath - default: game.map (CCVar)

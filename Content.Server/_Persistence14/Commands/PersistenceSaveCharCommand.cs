@@ -13,7 +13,6 @@ namespace Content.Server._Persistence14.Commands;
 [AdminCommand(AdminFlags.Server)]
 public sealed class PersistenceSaveCharCommand : LocalizedEntityCommands
 {
-    [Dependency] private readonly IConfigurationManager _config = default!;
     [Dependency] private readonly MapLoaderSystem _mapLoader = default!;
     [Dependency] private IResourceManager _resource = default!;
 
@@ -36,10 +35,10 @@ public sealed class PersistenceSaveCharCommand : LocalizedEntityCommands
         var entId = new EntityUid(intMapId);
 
 
-        var saveFilePath = (args.Length > 1 ? args[1] : null) ?? _config.GetCVar(CCVars.GameMap);
+        var saveFilePath = (args.Length > 1 ? args[1] : null);
         if (string.IsNullOrWhiteSpace(saveFilePath))
         {
-            shell.WriteError(Loc.GetString("cmd-persistencesave-no-path", ("cvar", nameof(CCVars.GameMap))));
+            shell.WriteError(Loc.GetString("cmd-persistencesave-no-path"));
             return;
         }
 
