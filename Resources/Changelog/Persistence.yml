@@ -674,4 +674,11 @@ Entries:
   id: 82
   time: '2026-12-29T22:07:49.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1122
+- author: nathan736
+  changes:
+  - message: 'Extended tape recorders can now be researched by science T1 service, Credit : bee4082 , art: another_fish_in_the_sea'
+    type: Add
+  id: 83
+  time: '2026-12-29T22:10:31.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1076
 Order: 0
