@@ -270,6 +270,11 @@
     Plastic: 50
 
 - type: latheRecipe
+  parent: BasePlushieRecipe
+  id: PlushieMimii
+  result: PlushieMimii
+
+- type: latheRecipe
   id: PlushieDawn
   parent: BasePlushieRecipe
   result: PlushieDawn
@@ -339,6 +344,16 @@
   id: PlushieCade
   parent: BasePlushieRecipe
   result: PlushieCade
+  completetime: 5
+  materials:
+    Cloth: 300
+    Cotton: 1000
+    Biomass: 30
+
+- type: latheRecipe
+  id: PlushiePale
+  parent: BasePlushieRecipe
+  result: PlushiePale
   completetime: 5
   materials:
     Cloth: 300
