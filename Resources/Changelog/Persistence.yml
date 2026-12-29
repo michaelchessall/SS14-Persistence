@@ -631,4 +631,13 @@ Entries:
   id: 77
   time: '2026-12-29T20:24:44.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1127
+- author: tishaak
+  changes:
+  - message: ships colliding from autodock
+    type: Fix
+  - message: ships now use their parked location for unparking
+    type: Tweak
+  id: 78
+  time: '2026-12-29T20:49:52.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1128
 Order: 0
