@@ -667,4 +667,11 @@ Entries:
   id: 81
   time: '2026-12-29T22:02:10.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1121
+- author: SeniorCaution
+  changes:
+  - message: Explosions no longer leave permanent light.
+    type: Fix
+  id: 82
+  time: '2026-12-29T22:07:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1122
 Order: 0
