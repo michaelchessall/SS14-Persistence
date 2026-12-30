@@ -688,4 +688,11 @@ Entries:
   id: 84
   time: '2026-12-29T22:13:45.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1118
+- author: amareyeen
+  changes:
+  - message: Comfy Chairs, Sofas, Benches, Pews and regal chair/throne.
+    type: Add
+  id: 85
+  time: '2026-12-30T19:54:14.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1134
 Order: 0
