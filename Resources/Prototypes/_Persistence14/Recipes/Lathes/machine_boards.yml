@@ -1,0 +1,5 @@
+- type: latheRecipe
+  parent: [ BaseCircuitboardRecipe, BaseGeneralMachineRecipeCategory ]
+  id: PlushieLatheCircuitboard
+  result: PlushieLatheCircuitboard
+

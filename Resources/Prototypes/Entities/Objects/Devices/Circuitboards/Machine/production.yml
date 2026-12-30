@@ -1,4 +1,4 @@
-﻿- type: entity
+- type: entity
   id: AutolatheMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: autolathe machine board
@@ -216,16 +216,6 @@
   components:
   - type: MachineBoard
     prototype: UniformPrinter
-    stackRequirements:
-      Manipulator: 3
-
-- type: entity
-  id: PlushieLatheCircuitboard
-  parent: BaseMachineCircuitboard
-  name: plushie lathe machine board
-  components:
-  - type: MachineBoard
-    prototype: PlushieLathe
     stackRequirements:
       Manipulator: 3
 
