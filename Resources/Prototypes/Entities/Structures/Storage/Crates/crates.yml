@@ -193,6 +193,16 @@
   - type: Sprite
     sprite: _Persistence14/Structures/storage/Crates/solarlegion.rsi
 
+- type: entity
+  parent: CrateGenericSteel
+  id: CrateShadow
+  name: Elder crate
+  components:
+  - type: Icon
+    sprite: _Persistence14/Structures/storage/Crates/shadow.rsi
+  - type: Sprite
+    sprite: _Persistence14/Structures/storage/Crates/shadow.rsi
+
 # Secure Crates
 
 - type: entity
@@ -359,6 +369,16 @@
     sprite: _Persistence14/Structures/storage/Crates/solarlegionsecure.rsi
   - type: Sprite
     sprite: _Persistence14/Structures/storage/Crates/solarlegionsecure.rsi
+
+- type: entity
+  parent: CrateBaseSecure
+  id: CrateShadowSecure
+  name: Elder secure crate
+  components:
+  - type: Icon
+    sprite: _Persistence14/Structures/storage/Crates/shadowsecure.rsi
+  - type: Sprite
+    sprite: _Persistence14/Structures/storage/Crates/shadowsecure.rsi
 
 - type: entity
   parent: [ BaseCrate, StructureHealthContainerFlimsy ]
