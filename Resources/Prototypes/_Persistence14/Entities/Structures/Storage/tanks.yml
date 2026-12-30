@@ -52,11 +52,11 @@
           !type:PhysShapeAabb
           bounds: "-0.41,0,0.41,0.47"
         density: 190
-        hard: true
         mask:
         - MachineMask
         layer:
-        - BulletImpassable
+        - MachineLayer
+        - InteractImpassable
   - type: StaticPrice
     price: 150
   - type: Sprite
