@@ -23,6 +23,11 @@
     - PersistanceCommunityPlushies
     - LizardPlushies
   - type: MaterialStorage
-    whitelist: *StandardMaterialWhitelist
+    whitelist: &StandardMaterialWhitelist
+      tags:
+        - Sheet
+        - RawMaterial
+        - Ingot
+        - SheetPaper
   - type: OreSiloClient
 
