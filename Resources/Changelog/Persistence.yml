@@ -695,4 +695,17 @@ Entries:
   id: 85
   time: '2026-12-30T19:54:14.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1134
+- author: AraiMaia
+  changes:
+  - message: You can now knock on airlocks and firelocks with alt-click. Combat mode makes you pound on them instead.
+    type: Add
+  - message: Talking on the radio now makes a click that people near you can hear.
+    type: Add
+  - message: Writing on paper now makes noise while you're writing
+    type: Add
+  - message: Using a computer now makes typing sounds.
+    type: Add
+  id: 86
+  time: '2026-12-30T19:56:44.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1132
 Order: 0
