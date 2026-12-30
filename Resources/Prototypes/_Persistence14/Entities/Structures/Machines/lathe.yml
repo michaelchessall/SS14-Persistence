@@ -20,6 +20,7 @@
     runningState: building
     staticPacks:
     - Plushies
+    - PersistanceCommunityPlushies
     - LizardPlushies
   - type: MaterialStorage
     whitelist: *StandardMaterialWhitelist
