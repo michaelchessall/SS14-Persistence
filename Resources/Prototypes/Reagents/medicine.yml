@@ -1105,43 +1105,36 @@
   color: "#d5d5e4"
   metabolisms:
     Bloodstream:
-      # tweaked to be more effective but have side effects.
-      # a 20u dose lasts ~33 minutes. guidebook lists this as primarily treating narcolepsy.
-      # this is also a lot easier to obtain than diphenylmethylamine.
+      # Persistence Start
       metabolismRate: 0.01
       effects:
-      # don't continuously apply side effects if they have narcolepsy
-      - !type:NestedEffect
+      - !type:NestedEffect # don't continuously apply side effects if they have narcolepsy
         proto: NarcolepsyMedSideEffects
         conditions:
         - !type:HasComponent
           component: Narcolepsy
           inverted: true
-      # if they do have narcolepsy, only occasionally run side effects.
-      - !type:RandomInterval
+      - !type:RandomInterval # if they do have narcolepsy, only occasionally run side effects.
         min: 30
         max: 120
         proto: NarcolepsyMedSideEffects
         conditions:
         - !type:HasComponent
           component: Narcolepsy
-      # apply side effects when about to overdose.
-      - !type:NestedEffect
+      - !type:NestedEffect # apply side effects when about to overdose.
         proto: NarcolepsyMedSideEffects
         conditions:
         - !type:ReagentCondition
           reagent: Ethyloxyephedrine
           min: 35
 
-      # vomit when overdosing.
-      - !type:Vomit
+      - !type:Vomit # vomit when overdosing.
         conditions:
         - !type:ReagentCondition
           reagent: Ethyloxyephedrine
           min: 40
         probability: 0.2
-      # do poison damage when overdosing.
-      - !type:HealthChange
+      - !type:HealthChange # do poison damage when overdosing.
         conditions:
         - !type:ReagentCondition
           reagent: Ethyloxyephedrine
@@ -1150,15 +1143,16 @@
           types:
             Poison: 2
         probability: 0.02
+      # Persistence End
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
-        time: 0.1
+        time: 10
         type: Remove
       - !type:ResetNarcolepsy
         conditions:
         - !type:ReagentCondition
           reagent: Ethyloxyephedrine
-          min: 0.1
+          min: 0.1 # Persistence: need less in bloodstream to treat narcolepsy
       - !type:PopupMessage
         visualType: Medium
         messages: ["ethyloxyephedrine-effect-feeling-awake", "ethyloxyephedrine-effect-clear-mind"]
@@ -1175,19 +1169,16 @@
   color: "#b0abaa"
   metabolisms:
     Bloodstream:
-      # tweaked to have pretty minimal side effects, but at the cost of lasting less.
-      # 20u dose lasts ~6 minutes
-      metabolismRate: 0.05
+      # Persistence Start
+      metabolismRate: 0.05 # tweaked to last longer
       effects:
-      # chance to deal damage & vomit when at high dosages
-      # to discourage taking enough medication for long periods of time.
-      - !type:Vomit
+      - !type:Vomit # chance to vomit at high dosages
         conditions:
         - !type:ReagentCondition
           reagent: Diphenylmethylamine
           min: 120 # ~40 minutes
         probability: 0.2
-      - !type:HealthChange
+      - !type:HealthChange # chance to take damage at high dosages
         conditions:
         - !type:ReagentCondition
           reagent: Diphenylmethylamine
@@ -1196,7 +1187,7 @@
           types:
             Poison: 1
         probability: 0.02
-      # rest is mostly unchanged.
+      # Persistence End
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 10
@@ -1205,7 +1196,7 @@
         conditions:
         - !type:ReagentCondition
           reagent: Diphenylmethylamine
-          min: 1 ###lowered from 5 so a basic 5u pill with now grant 40 seconds of narcolepsy protection instead of you know 1 second####
+          min: 1 # Persistence: lowered from 5 so a basic 5u pill with now grant 40 seconds of narcolepsy protection instead of you know 1 second####
       - !type:PopupMessage
         visualType: Medium
         messages: ["ethyloxyephedrine-effect-feeling-awake", "ethyloxyephedrine-effect-clear-mind"]
