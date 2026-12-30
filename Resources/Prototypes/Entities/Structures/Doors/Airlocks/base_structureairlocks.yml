@@ -1,9 +1,22 @@
-﻿- type: entity
+- type: entity
   parent: [ BaseStructure, StructureHealthDoor ]
   id: Airlock
   name: airlock
   description: It opens, it closes, and maybe crushes you.
   components:
+  - type: Knockable # Funky, relocated by Persistance14
+    knockSound:
+      collection: FunkyDoorKnock
+      params:
+        volume: -2
+        variation: 0.05
+    poundSound:
+      collection: FunkyDoorPound
+      params:
+        volume: 1
+        variation: 0.05
+        maxDistance: 20
+
   - type: Anchorable
     flags:
     - Anchorable
