@@ -159,7 +159,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         var xform = Transform(uid);
 
         if (component.ReclaimMaterials)
-            SpawnMaterialsFromComposition(uid, item, completion * component.Efficiency, xform: xform);
+            SpawnMaterialsFromComposition(uid, item, completion * component.Efficiency, component.EjectContents, xform: xform);
 
         var playSound = true;
 
@@ -195,6 +195,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
     private void SpawnMaterialsFromComposition(EntityUid reclaimer,
         EntityUid item,
         float efficiency,
+        bool ejectMaterials,
         MaterialStorageComponent? storage = null,
         TransformComponent? xform = null,
         PhysicalCompositionComponent? composition = null)
@@ -213,6 +214,9 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
             var outputAmount = (int)(amount * efficiency * modifier);
             _materialStorage.TryChangeMaterialAmount(reclaimer, material, outputAmount, storage);
         }
+
+        if (!ejectMaterials) // Added for Persistence14 to allow internal storage of materials
+            return;
 
         foreach (var (storedMaterial, storedAmount) in storage.Storage)
         {

@@ -53,6 +53,17 @@ public abstract class SharedTapeRecorderSystem : EntitySystem
     }
 
     /// <summary>
+    /// Persistence: changes a cassette's maximum capacity and syncs it to clients.
+    /// Used by the upgrade module system, since the component is access-restricted to this system.
+    /// </summary>
+    public void AddMaxCapacity(Entity<TapeCassetteComponent> tape, TimeSpan amount)
+    {
+        var newCapacity = tape.Comp.MaxCapacity + amount;
+        tape.Comp.MaxCapacity = newCapacity < TimeSpan.Zero ? TimeSpan.Zero : newCapacity;
+        Dirty(tape);
+    }
+
+    /// <summary>
     /// Process active tape recorder modes
     /// </summary>
     public override void Update(float frameTime)

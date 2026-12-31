@@ -101,6 +101,10 @@
     mode: Diagonal
     key: walls
     base: diagonal-
+  - type: Damageable
+    damageModifierSet: StructuralMetallicStrong
+  - type: Injurable
+    damageContainer: StructuralInorganic
     
 - type: entity
   id: GrilleReinforcedFlimsy

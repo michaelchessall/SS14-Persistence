@@ -167,11 +167,12 @@
   recipeUnlocks:
     ShuttleConsoleCircuitboard: 1
     ThrusterMachineCircuitboard: 4
-    ThrusterWallmountCircuitboard: 4
+    ThrusterWallmountCircuitboard: 4 # Persistence
     GyroscopeMachineCircuitboard: 2
-    GyroscopeFloorMachineCircuitboard: 2
+    GyroscopeFloorMachineCircuitboard: 2 # Persistence
     MiniGravityGeneratorCircuitboard: 1
     StationAnchorCircuitboard: 1
+    ComputerIFFCircuitboard: 1 # Persistence
 
 - type: technology
   id: AdvancedAtmospherics
@@ -227,13 +228,15 @@
     state: icon
   discipline: Industrial
   tier: 2
-  cost: 27500
+  cost: 30000
   recipeUnlocks:
     Miningsuit: 2
     Engineeringsuit: 2
+    WaffleCoEngisuit: 2
     Atmossuit: 2
     AtmosFireSuit: 2
     AtmosFireHelmet: 2
+    WaffleCoAtmossuit: 2
     ExtendedEmergencyOxygenTank: 2
     ExtendedEmergencyNitrogenTank: 2
   technologyPrerequisites:
@@ -256,6 +259,26 @@
   - AdvancedPowercells
 
 - type: technology
+  id: LuxuryDepartmentalEquipment
+  name: research-technology-luxury-departmental-equipment
+  icon:
+    sprite: Clothing/Shoes/Boots/magboots-advanced.rsi
+    state: icon
+  discipline: Industrial
+  tier: 3
+  cost: 50000
+  recipeUnlocks:
+    HandheldCrewMonitorEmpty: 2
+    ClothingBeltChiefEngineer: 1
+    CaptainSabre: 1
+    ClothingShoesBootsMagAdv: 1
+    ClothingHandsKnuckleDustersQM: 1
+    ClothingOuterArmorCaptainCarapace: 1
+    ClothingOuterCoatHoSTrench: 1
+    BoxFolderQmClipboard: 1
+    JetpackCaptain: 1
+
+- type: technology
   id: LuxuryEVA
   name: research-technology-luxury-eva
   icon:
@@ -269,6 +292,7 @@
     Researchdirectorsuit: 1
     Chiefmedicalsuit: 1
     Chiefengineersuit: 1
+    WaffleCoElitesuit: 1
     Captainsuit: 1
     ClothingHandsGlovesCaptain: 1
   technologyPrerequisites:

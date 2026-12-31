@@ -35,9 +35,6 @@ public sealed partial class PlantTolerancesSystem : EntitySystem
         _botany.TryGetPlantComponent<PlantConsumeExudeGasComponent>(ent, prototypeId, out var gas);
         UpdateModifiers(atmospheric, chemical, gas);
 
-        if (ent.HasValue && Resolve(ent.Value, ref atmospheric)) // I'm not fully sure if i actually have to do this.
-            Dirty<PlantAtmosphericComponent>((ent.Value, atmospheric));
-
         return true;
     }
 

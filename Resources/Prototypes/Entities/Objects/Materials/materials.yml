@@ -1,5 +1,5 @@
 - type: entity
-  parent: MaterialBase
+  parent: [MaterialBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: MaterialCardboard
   name: cardboard
   suffix: Full
@@ -33,6 +33,8 @@
     prototype: CarpetCard
     doAfter: 0.5
     removeOnInteract: true
+  - type: QuickConstructable # DEN quick construction
+    category: Cardboard
 
 - type: entity
   parent: MaterialCardboard
@@ -194,7 +196,7 @@
     count: 1
 
 - type: entity
-  parent: MaterialBase
+  parent: [MaterialBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: MaterialWoodPlank
   name: wood
   suffix: Full
@@ -227,6 +229,8 @@
       reagents:
       - ReagentId: Cellulose
         Quantity: 10
+  - type: QuickConstructable # DEN quick construction
+    category: Wood
 
 - type: entity
   parent: MaterialWoodPlank
@@ -272,9 +276,9 @@
   - type: Stack
     count: 1
 
-# Following not used currently
+# Edited to be refinable for Persistence 14
 - type: entity
-  parent: MaterialBase
+  parent: [ MaterialBase, BaseSlicingRefinable ]
   id: MaterialHideBear
   name: bear hide
   components:
@@ -289,6 +293,13 @@
   - type: Item
     sprite: Clothing/Head/Misc/hides.rsi
     heldPrefix: bear
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialCloth1
+      amount: 3
+  - type: PhysicalComposition # 50% of the amount of cloth you'd obtain upon butchering
+    materialComposition:
+      Cloth: 150
   - type: Clothing
     sprite: Clothing/Head/Misc/hides.rsi
     equippedPrefix: bear
@@ -594,7 +605,7 @@
     count: 1
 
 - type: entity
-  parent: [SolutionCompositeNormalStackable, MaterialBase, FoodBase]
+  parent: [SolutionCompositeNormalStackable, MaterialBase, FoodBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
   id: MaterialWebSilk
   name: silk
   description: A webby material.
@@ -630,6 +641,8 @@
   - type: Item
     sprite: Objects/Materials/silk.rsi
     heldPrefix: silk
+  - type: QuickConstructable # DEN quick construction
+    category: Silk
 
 - type: entity
   parent: MaterialWebSilk

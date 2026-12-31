@@ -26,6 +26,7 @@
     - ShadowRumorContract
   rewardsToOffer: 2
 
+
 - type: metaFactionLevel
   id: Shadow3
   name: Truth Seeker
@@ -42,9 +43,10 @@
     - FreedomImplanter
     - Jaws
     - KnuckleDusters
-    - IchorCigarettes
+    - SyndiCigarettes
     - RaidSuit
-    - CombatToolbox
+    - Chameleon
+    - PrecursorDefib
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 
@@ -54,6 +56,7 @@
   rumorRewards:
     - ShadowUpgradeModule
     - TradeGood
+    - ShadowHonkGun
     - ShadowCodexFragment
     - EDagger
     - VoiceMaskImplanter
@@ -63,7 +66,6 @@
     - EShield
     - ECrossbow
     - RadioJammer
-    - Chameleon
     - AdvancedTeleporterChip
   rewardsToOffer: 2
 

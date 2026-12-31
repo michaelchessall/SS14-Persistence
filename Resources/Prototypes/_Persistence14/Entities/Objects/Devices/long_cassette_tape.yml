@@ -1,0 +1,34 @@
+# _Persistence14 content: unlocked by the Extended Cassettes research.
+# Same as the normal cassette tape (180s) but with three times the capacity (540s = 9 minutes).
+# Fits the tape recorder through the inherited FitsInTapeRecorder component, no code changes needed.
+- type: entity
+  parent: CassetteTape
+  id: CassetteTapeLong
+  name: extended cassette tape
+  description: A long-play magnetic tape that can hold up to nine minutes of content.
+  components:
+  # Same base and ribbon layers as the normal tape (the inherited RandomSprite still tints the base),
+  # plus an untinted stripes overlay so extended tapes are recognizable in any color.
+  - type: Sprite
+    sprite: DeltaV/Objects/Devices/cassette_tapes.rsi
+    layers:
+    - state: tape_greyscale
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+    - state: tape_ribbonoverlay
+      map: [ "enum.ToggleableVisuals.Layer" ]
+      visible: false
+    - sprite: _Persistence14/Objects/Devices/extended_cassette_tapes.rsi
+      state: tape_stripes
+  - type: TapeCassette
+    maxCapacity: 540
+    repairWhitelist:
+      tags:
+      - Screwdriver
+      - Write
+  - type: StaticPrice
+    price: 60
+  # Only the extended tape accepts upgrade modules; the normal cassette tape is not Upgradeable.
+  - type: Upgradeable
+    upgrades:
+      TapeCapacityGreen: 0
+      TapeCapacityZenith: 0

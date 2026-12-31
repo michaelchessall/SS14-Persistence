@@ -74,7 +74,6 @@
     - map: ["computerLayerScreen"]
       state: unshaded
   - type: Anchorable
-    flags: none
 
 - type: entity
   parent: ComputerBankATMWithdraw

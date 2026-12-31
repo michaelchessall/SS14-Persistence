@@ -1,6 +1,8 @@
+using JetBrains.Annotations;
 using Content.Shared.Paper;
 using Content.Shared.Persistence.Paper;
-using JetBrains.Annotations;
+using Content.Client._Funkystation.Paper; // funky
+using Content.Shared._Funkystation.Paper; // funky
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
@@ -26,6 +28,7 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
         _window.OnSaved += InputOnTextEntered;
         _window.OnSignatureRequested += OnSignatureRequested;
         _window.OnSignatureFieldRequested += OnSignatureFieldRequested;
+        _window.OnWriting += OnWriting; // funky, scribbles while you write
 
         if (EntMan.TryGetComponent<PaperComponent>(Owner, out var paper))
         {
@@ -54,7 +57,17 @@ public sealed class PaperBoundUserInterface : BoundUserInterface
         }
     }
 
-    private void OnSignatureRequested(int signatureIndex) => SendMessage(new PaperSignatureRequestMessage(signatureIndex));
     private void OnSignatureFieldRequested(string field) => SendMessage(new PaperSignatureFieldRequestMessage(field));
 
+    // funky, everyone hear you're still at it
+    private void OnWriting()
+    {
+        if (EntMan.System<PaperWritingSystem>().TryWrite())
+            SendMessage(new PaperWritingMessage());
+    }
+
+    private void OnSignatureRequested(int signatureIndex)
+    {
+        SendMessage(new PaperSignatureRequestMessage(signatureIndex));
+    }
 }

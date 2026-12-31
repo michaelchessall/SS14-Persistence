@@ -1,4 +1,6 @@
+using Content.Server._Persistence14.GameTicking;
 using Content.Server.Administration;
+using Content.Server.GameTicking;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
@@ -13,43 +15,52 @@ namespace Content.Server._Persistence14.Commands;
 [AdminCommand(AdminFlags.Server)]
 public sealed class PersistenceSaveGrid : LocalizedEntityCommands
 {
-    [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private PersistenceMapLoaderSystem _persistenceMapLoader = default!;
     [Dependency] private IResourceManager _resource = default!;
+    [Dependency] private GameTicker _gameTicker = default!;
 
     public override string Command => "persistencesave";
 
     public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (args.Length < 1 || args.Length > 2)
+        if (args.Length > 2)
         {
             shell.WriteError(Loc.GetString("shell-wrong-arguments-number"));
             return;
         }
 
-        if (!int.TryParse(args[0], out var intMapId))
+        MapId mapId;
+        if (args.Length == 0)
+            mapId = _gameTicker.DefaultMap;
+        else if (!int.TryParse(args[0], out var intMapId))
         {
             shell.WriteError(Loc.GetString("cmd-parse-failure-integer", ("arg", args[0])));
             return;
         }
+        else
+            mapId = new MapId(intMapId);
 
-        var mapId = new MapId(intMapId);
         if (!_map.MapExists(mapId))
         {
             shell.WriteError(Loc.GetString("cmd-savemap-not-exist"));
             return;
         }
 
-        var saveFilePath = (args.Length > 1 ? args[1] : null) ?? _config.GetCVar(CCVars.GameMap);
-        if (string.IsNullOrWhiteSpace(saveFilePath))
+        bool save_stat;
+        var saveFilePath = args.Length > 1 ? args[1] : null;
+        if (saveFilePath != null)
+            save_stat = _persistenceMapLoader.TrySaveMap(mapId, saveFilePath);
+        else
         {
-            shell.WriteError(Loc.GetString("cmd-persistencesave-no-path", ("cvar", nameof(CCVars.GameMap))));
-            return;
+            saveFilePath = "current";
+            save_stat = _persistenceMapLoader.TrySaveMapProgressive(mapId, saveFilePath, out var resultPath);
+            saveFilePath = resultPath;
         }
 
-        bool save_stat = _mapLoader.TrySaveMap(mapId, new ResPath(saveFilePath));
-        shell.WriteLine(Loc.GetString("Did the map save? ") + $"{save_stat}");
+        shell.WriteLine(save_stat
+            ? Loc.GetString("cmd-persistencesave-success", ("filename", saveFilePath))
+            : Loc.GetString("cmd-persistencesave-failure"));
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)

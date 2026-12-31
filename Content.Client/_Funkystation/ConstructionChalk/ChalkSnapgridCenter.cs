@@ -13,7 +13,7 @@ public sealed partial class ChalkSnapgridCenter : SnapgridCenter
 
     private readonly SharedTransformSystem _transformSystem;
 
-    public ChalkSnapgridCenter(PlacementManager pMan) : base(pMan)
+    public ChalkSnapgridCenter(PlacementSystem pMan) : base(pMan)
     {
         IoCManager.InjectDependencies(this);
         _transformSystem = _entityManager.System<SharedTransformSystem>();

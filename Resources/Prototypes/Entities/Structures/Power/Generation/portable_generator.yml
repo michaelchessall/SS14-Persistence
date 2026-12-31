@@ -157,7 +157,7 @@
       fuelMaterial: Plasma
       multiplier: 0.01
     - type: MaterialStorage
-      storageLimit: 5000
+      storageLimit: 50000
       materialWhiteList: [Plasma]
     - type: PortableGenerator
       startChance: 0.8
@@ -218,7 +218,7 @@
       fuelMaterial: Uranium
       multiplier: 0.01
     - type: MaterialStorage
-      storageLimit: 5000
+      storageLimit: 50000
       materialWhiteList: [Uranium]
     - type: PortableGenerator
     - type: PowerMonitoringDevice
@@ -367,7 +367,7 @@
       fuelMaterial: Coal
       multiplier: 0.01
     - type: MaterialStorage
-      storageLimit: 5000
+      storageLimit: 50000
       materialWhiteList: [Coal]
     - type: PortableGenerator
       startChance: 0.5
@@ -440,7 +440,7 @@
       fuelMaterial: Phoron
       multiplier: 0.01
     - type: MaterialStorage
-      storageLimit: 2500 #5000 before
+      storageLimit: 25000 #5000 before
       materialWhiteList: [Phoron]
     - type: PortableGenerator
       startChance: 0.95

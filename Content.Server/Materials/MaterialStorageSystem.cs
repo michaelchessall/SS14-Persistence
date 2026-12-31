@@ -80,9 +80,9 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
                 return;
 
             var volumePerSheet = composition.MaterialComposition.FirstOrDefault(kvp => kvp.Key == msg.Material).Value;
-            var sheetsToExtract = Math.Min(msg.SheetsToExtract, _stackSystem.GetMaxCount(material.StackEntity.Value));
+            //var sheetsToExtract = Math.Min(msg.SheetsToExtract, _stackSystem.GetMaxCount(material.StackEntity.Value)); Changed for Persistence14 to allow multi-stack dumping...
 
-            volume = sheetsToExtract * volumePerSheet;
+            volume = msg.SheetsToExtract * volumePerSheet;
         }
 
         if (volume <= 0 || !TryChangeMaterialAmount(uid, msg.Material, -volume))

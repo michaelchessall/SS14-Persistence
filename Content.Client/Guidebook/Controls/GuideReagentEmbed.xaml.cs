@@ -6,6 +6,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Contraband;
+using Content.Shared.Kitchen;
 using Content.Shared.Localizations;
 using Content.Shared.Metabolism;
 using JetBrains.Annotations;
@@ -122,11 +123,21 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
             .ThenBy(p => p.Products.Count)
             .ToList();
 
-        if (reactions.Any())
+        var beverageRecipes = _prototype.EnumeratePrototypes<BeverageRecipePrototype>()
+            .Where(p => !p.SecretRecipe && p.Result == reagent.ID)
+            .OrderBy(p => p.ID)
+            .ToList();
+
+        if (reactions.Any() || beverageRecipes.Any())
         {
             foreach (var reactionPrototype in reactions)
             {
                 RecipesDescriptionContainer.AddChild(new GuideReagentReaction(reactionPrototype, _prototype, _systemManager));
+            }
+
+            foreach (var beverageRecipe in beverageRecipes)
+            {
+                RecipesDescriptionContainer.AddChild(new GuideBeverageRecipeEmbed(beverageRecipe));
             }
         }
         else

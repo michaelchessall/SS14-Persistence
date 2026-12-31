@@ -39,6 +39,16 @@
     state: throwing_knives
 
 - type: rumorReward
+  id: ShadowHonkGun
+  name: Eye of a Behonker
+  description: "An eye of one of the Honkmother's many horned angels, ethically sourced of course."
+  price: 20000
+  product: WeaponBehonkerLaser
+  icon:
+    sprite: Objects/Weapons/Guns/Battery/behonker_eye.rsi
+    state: base
+
+- type: rumorReward
   id: ShadowEDagger
   name: Energy Dagger
   description: "A very dangerous energy dagger that can reflect shots. Can be stored in pockets when turned off. Makes a lot of noise when used or turned on."

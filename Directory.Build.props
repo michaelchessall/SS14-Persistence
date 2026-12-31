@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Sets warning level to 0, disabling standard compiler warnings -->
+    <WarningLevel>0</WarningLevel>
+  </PropertyGroup>
+</Project>
+

@@ -46,7 +46,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      50: Dead
+      40: Dead
   - type: ToolRefinable
     refineResult:
     - id: DiamondOre1
@@ -63,7 +63,7 @@
     maxCharge: 1000
     startingCharge: 1000
   - type: Gun
-    fireRate: 0.5
+    fireRate: 0.2
     useKey: false
     selectedMode: SemiAuto
     availableModes:
