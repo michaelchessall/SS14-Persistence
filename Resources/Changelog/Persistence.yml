@@ -708,4 +708,13 @@ Entries:
   id: 86
   time: '2026-12-30T19:56:44.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1132
+- author: melody-rs
+  changes:
+  - message: Tweaked narcolepsy medications to last longer and have some extra downsides
+    type: Tweak
+  - message: Fixed painkillers yawning a lot
+    type: Fix
+  id: 87
+  time: '2026-12-31T15:36:41.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1114
 Order: 0
