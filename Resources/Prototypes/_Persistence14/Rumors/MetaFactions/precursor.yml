@@ -50,7 +50,7 @@
     - PrecursorHardsuitSyndie
     - PrecursorMedHardsuitSyndie
     - SyndicateHolsterReward
-  rewardsToOffer: 19
+  rewardsToOffer: 2
 
 - type: metaFactionLevel
   id: Precursor4

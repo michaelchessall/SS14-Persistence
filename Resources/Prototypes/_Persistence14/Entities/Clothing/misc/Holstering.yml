@@ -100,7 +100,7 @@
   parent: [Holstering, ClothingBeltNeckStorageBase, BaseSyndicateContraband]
   id: ClothingBeltSyndieHolster
   name: syndicate shoulder holster
-  description: A deep shoulder holster capable of holding two magazines.
+  description: A deep shoulder holster capable of holding a sidearm and two magazines.
   components:
   - type: Sprite
     sprite: Clothing/Belt/syndieholster.rsi
