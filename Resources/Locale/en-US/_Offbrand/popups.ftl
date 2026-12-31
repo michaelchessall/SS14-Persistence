@@ -45,7 +45,7 @@ neural-suppression-applied = Your thoughts turn inwards as the world and your bo
 critical-brain-damage-applied = Your brain feels cut off from the world.
 brain-oxygen-depleted = Your brain struggles to control your limbs.
 severe-brain-damage-applied = Your brain struggles to direct your body.
-fatal-brain-damage-applied = Your soul's connection to your brain is severed permanently.
+fatal-brain-damage-applied = Everything goes blank. You are dead.
 
 iv-bag-none-inserted = The IV stand doesn't have a bag in it.
 iv-bag-start-connection-user = You begin to search for a vein in { $target }...

@@ -19,6 +19,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using System.Linq;
 using System.Text;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using static Robust.Client.UserInterface.Controls.BaseButton;
 using static Robust.Client.UserInterface.Controls.MenuBar;
 
@@ -29,6 +31,7 @@ public sealed partial class AcceptDeathMenu : DefaultWindow
 {
     public TimeSpan ACDCooldown = TimeSpan.Zero;
     public TimeSpan SOSCooldown = TimeSpan.Zero;
+    public MobState MobState = MobState.Invalid;
 
     public AcceptDeathBoundUserInterface? Owner;
 
@@ -43,7 +46,13 @@ public sealed partial class AcceptDeathMenu : DefaultWindow
     {
         ACDCooldown = state.acceptDeathCooldown;
         SOSCooldown = state.sosCooldown;
-        if (ACDCooldown > TimeSpan.Zero)
+        MobState = state.mobState;
+        if (MobState != MobState.Dead)
+        {
+            AcceptDeathButton.Disabled = true;
+            AcceptDeathButton.Text = "Available after death";
+        }
+        else if (ACDCooldown > TimeSpan.Zero)
         {
             AcceptDeathButton.Disabled = true;
             AcceptDeathButton.Text = $"Available in:{ACDCooldown.ToString("mm\\:ss")}";
@@ -53,6 +62,7 @@ public sealed partial class AcceptDeathMenu : DefaultWindow
             AcceptDeathButton.Disabled = false;
             AcceptDeathButton.Text = $"Accept Death";
         }
+
         if (SOSCooldown > TimeSpan.Zero)
         {
             SOSButton.Disabled = true;
@@ -64,10 +74,16 @@ public sealed partial class AcceptDeathMenu : DefaultWindow
             SOSButton.Text = "Broadcast SOS";
         }
     }
+
     private void UpdateSkipButton(float deltaSeconds)
     {
         ACDCooldown -= TimeSpan.FromSeconds(deltaSeconds);
-        if (ACDCooldown > TimeSpan.Zero)
+        if (MobState != MobState.Dead)
+        {
+            AcceptDeathButton.Disabled = true;
+            AcceptDeathButton.Text = "Available after death";
+        }
+        else if (ACDCooldown > TimeSpan.Zero)
         {
             AcceptDeathButton.Disabled = true;
             AcceptDeathButton.Text = $"Available in:{ACDCooldown.ToString("mm\\:ss")}";

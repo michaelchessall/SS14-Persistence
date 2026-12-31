@@ -5,6 +5,7 @@ using Content.Server.GameTicking;
 using Content.Server.Popups;
 using Content.Server.Preferences.Managers;
 using Content.Server.Radio.EntitySystems;
+using Content.Shared._Offbrand.StatusEffects;
 using Content.Shared.AcceptDeath;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -136,14 +137,18 @@ public sealed partial class CritMobActionsSystem : EntitySystem
         if (!_ui.TryToggleUi(user, AcceptDeathUiKey.Key, actor.PlayerSession))
             return;
 
-        UpdateUserInterface(user, jobnetEnt, component);
+        MobState? currentState = null;
+        if (TryComp<MobStateComponent>(user, out var mobState))
+            currentState = mobState.CurrentState;
+
+        UpdateUserInterface(user, jobnetEnt, component, currentState);
     }
-    public void UpdateUserInterface(EntityUid? user, EntityUid jobnet, MobStateActionsComponent? component = null)
+    public void UpdateUserInterface(EntityUid? user, EntityUid jobnet, MobStateActionsComponent? component = null, MobState? mobState = null)
     {
         if (!Resolve(jobnet, ref component) || user == null || component == null)
             return;
 
-        var state = new AcceptDeathUpdateState(component.AcceptDeathCooldown - _timing.CurTime, component.SOSCooldown - _timing.CurTime);
+        var state = new AcceptDeathUpdateState(component.AcceptDeathCooldown - _timing.CurTime, component.SOSCooldown - _timing.CurTime, mobState);
         _ui.SetUiState(jobnet, AcceptDeathUiKey.Key, state);
     }
     private void OnAcceptDeath(EntityUid uid, MobStateActionsComponent component, AcceptDeathEvent args)
@@ -159,12 +164,15 @@ public sealed partial class CritMobActionsSystem : EntitySystem
         if (state.CurrentState != MobState.Dead) return false;
         return true;
     }
-    public bool ValidateSOS(EntityUid uid, MobStateActionsComponent component)
+
+    public bool ValidateSOS(EntityUid uid, MobStateActionsComponent component, out MobState? currentState)
     {
+        currentState = null;
         if (component.SOSCooldown > _timing.CurTime) return false;
         TryComp<MobStateComponent>(uid, out var state);
         if (state == null) return false;
-        if (state.CurrentState != MobState.Dead) return false;
+        if (state.CurrentState == MobState.Alive) return false;
+        currentState = state.CurrentState;
         return true;
     }
 
@@ -179,7 +187,7 @@ public sealed partial class CritMobActionsSystem : EntitySystem
 
     private void TriggerSOS(EntityUid uid, MobStateActionsComponent component, AcceptDeathSOSMessage args)
     {
-        if (!ValidateSOS(uid, component))
+        if (!ValidateSOS(uid, component, out var state))
         {
             return;
         }
@@ -188,7 +196,9 @@ public sealed partial class CritMobActionsSystem : EntitySystem
 
         var overrideEv = new GetSosOverrideEvent(speakerOverride: EnsureDeathNetworkSpeaker(xform.Coordinates));
         RaiseLocalEvent(uid, overrideEv);
-        var message = overrideEv.MessageOverride ?? $"{Name(uid)} has died at ({mapPos.X:F1}, {mapPos.Y:F1}) and is broadcasting an SOS.";
+        var message = "";
+        if (state == MobState.Critical) message = overrideEv.MessageOverride ?? $"{Name(uid)} is in critical condition at ({mapPos.X:F1}, {mapPos.Y:F1}) and is broadcasting an SOS.";
+        else message = overrideEv.MessageOverride ?? $"{Name(uid)} has died at ({mapPos.X:F1}, {mapPos.Y:F1}) and is broadcasting an SOS.";
 
         var speaker = overrideEv.SpeakerOverride ?? uid;
         var commonID = "Common";
@@ -196,7 +206,7 @@ public sealed partial class CritMobActionsSystem : EntitySystem
         _radio.SendRadioMessage(speaker, message, common, speaker, escapeMarkup: true, useNetworkOverride: true, transmitterRange: float.PositiveInfinity);
         var respawnTime = TimeSpan.FromSeconds(_configurationManager.GetCVar(CCVars.AcceptDeathTime));
         component.SOSCooldown = _timing.CurTime + respawnTime;
-        UpdateUserInterface(uid, uid, component);
+        UpdateUserInterface(uid, uid, component, state);
     }
 
     private void FinalizeAcceptDeath(EntityUid uid, MobStateActionsComponent component, AcceptDeathFinalizeMessage args)

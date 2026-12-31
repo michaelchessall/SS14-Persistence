@@ -33,6 +33,15 @@
   - type: LightningTarget
     priority: 2
     lightningExplode: false
+  - type: MobStateActions
+    actions:
+      Critical:
+#      - ActionCritSuccumb # Persistence: Not usable
+#      - ActionCritFakeDeath #Persistence: Not usable
+      - ActionCritLastWords
+      - ActionAcceptDeath # Persistence
+      Dead:
+      - ActionAcceptDeath # Persistence
 
 - type: entity
   abstract: true

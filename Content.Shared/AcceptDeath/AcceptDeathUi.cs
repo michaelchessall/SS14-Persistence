@@ -1,3 +1,4 @@
+using Content.Shared.Mobs;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.AcceptDeath;
@@ -13,10 +14,12 @@ public sealed class AcceptDeathUpdateState : BoundUserInterfaceState
 {
     public TimeSpan acceptDeathCooldown;
     public TimeSpan sosCooldown;
-    public AcceptDeathUpdateState(TimeSpan acceptDeathCooldown, TimeSpan sosCooldown)
+    public MobState mobState;
+    public AcceptDeathUpdateState(TimeSpan acceptDeathCooldown, TimeSpan sosCooldown, MobState? mobState)
     {
         this.acceptDeathCooldown = acceptDeathCooldown;
         this.sosCooldown = sosCooldown;
+        this.mobState = mobState ?? MobState.Invalid;
     }
 }
 
