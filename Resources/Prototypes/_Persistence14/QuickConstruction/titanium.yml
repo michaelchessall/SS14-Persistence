@@ -1,0 +1,6 @@
+- type: quickConstructionCategory
+  id: Titanium
+  constructionEntries:
+  - CrateSecureTitanium
+  - TitaniumRod
+  - LockerSecureTitanium
