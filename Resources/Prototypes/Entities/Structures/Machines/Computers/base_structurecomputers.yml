@@ -5,6 +5,14 @@
   placement:
     mode: SnapgridCenter
   components:
+  - type: WritingSound # Forky, Relocated by Persistance14
+    delay: 1
+    sound:
+      collection: Keyboard
+      params:
+        volume: -1
+        variation: 0.10
+        pitch: 1.10
   - type: Animateable
   - type: MeleeSound
     soundGroups:

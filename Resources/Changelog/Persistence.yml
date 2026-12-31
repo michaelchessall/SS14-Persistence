@@ -617,4 +617,120 @@ Entries:
   id: 75
   time: '2026-12-23T18:51:49.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1108
+- author: nathan736
+  changes:
+  - message: Shuttle console UI is far more visually usable
+    type: Tweak
+  id: 76
+  time: '2026-12-27T18:45:35.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1096
+- author: NuclearCreeperIII
+  changes:
+  - message: persistsave command now falls back to creating a new autosave
+    type: Tweak
+  id: 77
+  time: '2026-12-29T20:24:44.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1127
+- author: tishaak
+  changes:
+  - message: ships colliding from autodock
+    type: Fix
+  - message: ships now use their parked location for unparking
+    type: Tweak
+  id: 78
+  time: '2026-12-29T20:49:52.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1128
+- author: Cluckers1
+  changes:
+  - message: Added new grids and rumors.
+    type: Add
+  - message: Added and buffed Behonker eye for the shadow market.
+    type: Add
+  - message: Bear pelts can be cut for cloth.
+    type: Tweak
+  id: 79
+  time: '2026-12-29T21:29:59.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1123
+- author: Cluckers1
+  changes:
+  - message: Added 2 new plushies, Pale and Mimii
+    type: Add
+  - message: Meera can now give HUGS!
+    type: Tweak
+  id: 80
+  time: '2026-12-29T21:34:45.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1129
+- author: SeniorCaution
+  changes:
+  - message: Re-added code for full replacement accent punctuation
+    type: Fix
+  id: 81
+  time: '2026-12-29T22:02:10.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1121
+- author: SeniorCaution
+  changes:
+  - message: Explosions no longer leave permanent light.
+    type: Fix
+  id: 82
+  time: '2026-12-29T22:07:49.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1122
+- author: nathan736
+  changes:
+  - message: 'Extended tape recorders can now be researched by science T1 service, Credit : bee4082 , art: another_fish_in_the_sea'
+    type: Add
+  id: 83
+  time: '2026-12-29T22:10:31.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1076
+- author: nullnominal
+  changes:
+  - message: AAC Tablets
+    type: Add
+  id: 84
+  time: '2026-12-29T22:13:45.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1118
+- author: amareyeen
+  changes:
+  - message: Comfy Chairs, Sofas, Benches, Pews and regal chair/throne.
+    type: Add
+  id: 85
+  time: '2026-12-30T19:54:14.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1134
+- author: AraiMaia
+  changes:
+  - message: You can now knock on airlocks and firelocks with alt-click. Combat mode makes you pound on them instead.
+    type: Add
+  - message: Talking on the radio now makes a click that people near you can hear.
+    type: Add
+  - message: Writing on paper now makes noise while you're writing
+    type: Add
+  - message: Using a computer now makes typing sounds.
+    type: Add
+  id: 86
+  time: '2026-12-30T19:56:44.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1132
+- author: melody-rs
+  changes:
+  - message: Tweaked narcolepsy medications to last longer and have some extra downsides
+    type: Tweak
+  - message: Fixed painkillers yawning a lot
+    type: Fix
+  id: 87
+  time: '2026-12-31T15:36:41.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1114
+- author: Beridot
+  changes:
+  - message: Fixed troughs, they can be moved now
+    type: Fix
+  id: 88
+  time: '2026-12-31T16:33:39.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1117
+- author: Joaco545
+  changes:
+  - message: Ported quick construction menu from The Den
+    type: Add
+  - message: Added quick construction menu to persistence-specific materials
+    type: Add
+  id: 89
+  time: '2026-12-31T16:53:07.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1119
 Order: 0

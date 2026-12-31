@@ -98,6 +98,7 @@
   - SynthesizerInstrument
   - PushHorn
   - PlushieSoundActivator # _Persistence14 content
+  - CassetteTapeLong # _Persistence14 content: Extended Cassettes research
 
 - type: latheRecipePack
   id: ServiceBoards

@@ -49,6 +49,60 @@
     - Payload
     - ClothMade
 
+#Persistence 14 Dont use EmitsoundOnUse for these as it makes them unremovable.
+- type: entity
+  abstract: true
+  parent: [SolutionFood, SolutionSmall, BaseItem, BaseStash]
+  id: BasePlushieEmbeddable
+  components:
+  - type: EmitSoundOnUse
+    sound: &BasePlushieEmbSound
+      collection: ToySqueak
+      params:
+        volume: -4
+  - type: EmitSoundOnLand
+    sound: *BasePlushieEmbSound
+  - type: EmitSoundOnCollide
+    sound: *BasePlushieEmbSound
+  - type: EmitSoundOnTrigger
+    sound: *BasePlushieEmbSound
+  - type: UseDelay
+    delay: 1.0
+  - type: MeleeWeapon
+    attackRate: 1.0
+    wideAnimationRotation: 180
+    soundHit: *BasePlushieEmbSound
+    damage:
+      types:
+        Blunt: 0
+    hidden: true
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+  - type: StaticPrice
+    price: 5
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound: *BasePlushieEmbSound
+    delay: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 30
+  - type: Tag
+    tags:
+    - Payload
+    - ClothMade
+    - BulletFoam
+    - Trash
+  - type: Ammo
+  - type: ThrowingAngle
+    angle: 180
+  - type: LandAtCursor
+  - type: EmbeddableProjectile
+    removalTime: .2
+
 - type: entity
   parent: BasePlushie
   id: PlushieThrongler
@@ -1340,7 +1394,7 @@
       CottonBurger: PlushieAvali
 
 - type: entity
-  parent: BasePlushie
+  parent: BasePlushieEmbeddable
   id: PlushieMeera
   name: Meera plushie
   description: Meera is always happy to help whether thats killing monkeys fixing the TEG or murder shes willing to put in the hours.
@@ -1355,7 +1409,7 @@
         volume: -5
   - type: EmitSoundOnLand
     sound: *PlushieMeeraSound
-  - type: EmitSoundOnActivate
+  - type: EmitSoundOnCollide
     sound: *PlushieMeeraSound
   - type: EmitSoundOnTrigger
     sound: *PlushieMeeraSound
@@ -1395,8 +1449,6 @@
   - type: EmitSoundOnUse
     sound: &PlushieLlewellynSound
       path: /Audio/Voice/Vulpkanin/dog_bark2.ogg
-      params:
-        volume: -5
   - type: EmitSoundOnLand
     sound: *PlushieLlewellynSound
   - type: EmitSoundOnActivate
@@ -1515,6 +1567,117 @@
   - type: FoodSequenceElement
     entries:
       CottonBurger: PlushieEva
+
+- type: entity
+  parent: BasePlushieEmbeddable
+  id: PlushiePale
+  name: Pale plush of silence
+  description: A recreation of the enigmatic Pale Slime of Silence! Adorned in her Director of Hospitality uniform, this tiny pale slimey mime has the same smooth membrane, and the same soft, sludgy, sticky hair.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Objects/Fun/Plushies/Pale.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushiePaleSound
+      path: /Audio/Voice/Slime/slime_squish.ogg
+      params:
+        volume: -50
+  - type: EmitSoundOnCollide
+    sound: *PlushiePaleSound
+  - type: EmitSoundOnLand
+    sound: *PlushiePaleSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushiePaleSound
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      path: /Audio/Voice/Human/femalescream_2.ogg
+      params:
+        volume: -1000
+    transferAmount: 10
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: MuteToxin
+        Quantity: 10
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
+      - ReagentId: MuteToxin
+        Quantity: 10
+  - type: MeleeWeapon
+    soundHit: *PlushiePaleSound
+  - type: Clothing
+    quickEquip: false
+    sprite: _Persistence14/Objects/Fun/Plushies/Pale.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.09"
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushiePale
+
+
+- type: entity
+  parent: BasePlushie
+  id: PlushieMimii
+  name: Mimii plushie
+  description: A former chemist, turned entertainer and mental support for Medical. However, you may get a revival out of her as a treat.  She still wears her old chemist uniform for some reason, yet it's weirdly comforting that she does.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Objects/Fun/Plushies/Mimii.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushieMimiiSound
+      path: /Audio/_Starlight/Voice/Felionoid/cat_purr2.ogg
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_chirp2.ogg
+      params:
+        volume: -5
+  - type: EmitSoundOnActivate
+    sound: *PlushieMimiiSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieMimiiSound
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_cry_3.ogg
+      params:
+        volume: -5
+    transferAmount: 10
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: Psicodine
+        Quantity: 30
+  - type: Solution
+    solution:
+      maxVol: 20
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 10
+      - ReagentId: Psicodine
+        Quantity: 10
+  - type: MeleeWeapon
+    soundHit: *PlushieMimiiSound
+  - type: Clothing
+    quickEquip: false
+    sprite: _Persistence14/Objects/Fun/Plushies/Mimii.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushieMimii
 
 - type: entity
   parent: BasePlushie

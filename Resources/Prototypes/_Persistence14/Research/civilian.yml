@@ -28,6 +28,19 @@
   technologyPrerequisites:
   - EVAManufacturing
 
+# Tier 1 CivilianServices research that unlocks 5 prints of the extended (3x length) cassette tape.
+- type: technology
+  id: ExtendedCassettes
+  name: research-technology-extended-cassettes
+  icon:
+    sprite: DeltaV/Objects/Devices/cassette_tapes.rsi
+    state: tape_greyscale
+  discipline: CivilianServices
+  tier: 1
+  cost: 2500
+  recipeUnlocks:
+    CassetteTapeLong: 5
+
 # Refill Technologies: Used to restock consumable parts of larger tech unlocks
 - type: technology
   id: LauncherSyringeRestock
