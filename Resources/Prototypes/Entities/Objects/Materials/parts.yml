@@ -15,7 +15,7 @@
     - ConstructionMaterial
 
 - type: entity
-  parent: [PartBase, BaseQuickConstructionMaterial] # DEN add quick construction parent
+  parent: PartBase
   id: PartRodMetal
   name: metal rod
   suffix: Full
@@ -64,8 +64,6 @@
     tags:
     - ConstructionMaterial
     - PartRodMetal
-  - type: QuickConstructable # DEN quick construction
-    category: MetalRod
 
 - type: entity
   parent: PartRodMetal
