@@ -717,4 +717,11 @@ Entries:
   id: 87
   time: '2026-12-31T15:36:41.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1114
+- author: Beridot
+  changes:
+  - message: Fixed troughs, they can be moved now
+    type: Fix
+  id: 88
+  time: '2026-12-31T16:33:39.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1117
 Order: 0
