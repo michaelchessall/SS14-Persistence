@@ -724,4 +724,13 @@ Entries:
   id: 88
   time: '2026-12-31T16:33:39.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1117
+- author: Joaco545
+  changes:
+  - message: Ported quick construction menu from The Den
+    type: Add
+  - message: Added quick construction menu to persistence-specific materials
+    type: Add
+  id: 89
+  time: '2026-12-31T16:53:07.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1119
 Order: 0
