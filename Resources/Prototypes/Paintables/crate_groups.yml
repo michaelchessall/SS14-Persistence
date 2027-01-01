@@ -11,6 +11,7 @@
     surgery: CrateSurgery
     syndicate: CrateSyndicate
     solarlegion: CrateSolarLegion
+    shadow: CrateShadow
 
 - type: paintableGroup
   id: CratePlastic
@@ -40,3 +41,4 @@
     weapon: CrateWeaponSecure
     syndicate: CrateSyndicateSecure
     solarlegion: CrateSolarLegionSecure
+    shadow: CrateShadowSecure

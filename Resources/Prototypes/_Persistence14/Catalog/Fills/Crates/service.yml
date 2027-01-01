@@ -52,7 +52,7 @@
         - id: ClothingOuterWinterSyndie
 
 - type: entity
-  parent: CrateGenericSteel
+  parent: CrateShadowSecure
   id: CrateShadowMerch
   name: Occult paraphernalia crate
   description: A dark steel crate filled with occult goodies.
