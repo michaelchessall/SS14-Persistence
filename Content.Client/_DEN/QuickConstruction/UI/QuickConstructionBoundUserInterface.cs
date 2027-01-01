@@ -19,11 +19,11 @@ namespace Content.Client._DEN.QuickConstruction.UI;
 public sealed class QuickConstructionBoundUserInterface : BoundUserInterface
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private PlacementSystem _placementMan = default!;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private EntityManager _entManager = default!;
 
     private readonly EntityWhitelistSystem _whitelistSystem;
+    private PlacementSystem _placementSystem => _entManager.System<PlacementSystem>();
 
     private SimpleRadialMenu? _menu;
 
@@ -135,7 +135,7 @@ public sealed class QuickConstructionBoundUserInterface : BoundUserInterface
             return;
         }
 
-        _placementMan.BeginPlacing(new PlacementInformation
+        _placementSystem.BeginPlacing(new PlacementInformation
         {
             IsTile = false,
             PlacementOption = proto.PlacementMode,
