@@ -313,6 +313,33 @@
   - type: PointLight
     color: "#ffffff"
 
+#Ratvar helmet
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
+  id: ClothingHeadHelmetHardsuitRatvarCloak
+  name: Ratvarian exohood
+  description: The fibers of this hood seem to be an unknown alloy of brass capable of protecting from the cold voids of space.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Clothing/Head/Helmets/Hardsuits/ratvarcloak.rsi
+  - type: PointLight
+    color: blue
+    radius: 6
+    energy: 3.5
+  - type: PressureProtection
+    highPressureMultiplier: 0.08
+    lowPressureMultiplier: 1000
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Cold: 0.9
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
 #Leviathan hardsuit helmet
 - type: entity
   parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
