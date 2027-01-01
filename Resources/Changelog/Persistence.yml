@@ -733,4 +733,11 @@ Entries:
   id: 89
   time: '2026-12-31T16:53:07.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1119
+- author: S-K-Tiger
+  changes:
+  - message: Crash when attempting to copy thresholds in a air alarm.
+    type: Fix
+  id: 90
+  time: '2027-01-01T04:16:19.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1137
 Order: 0

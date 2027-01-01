@@ -15,6 +15,11 @@
       Ammonia: stationAmmonia
       NitrousOxide: stationNO
       Frezon: danger
+      Hydrogen: stationHydrogen
+      Chlorine: stationChlorine
+      Fluorine: stationFluorine
+      Methane: stationMethane
+      ChlorineTrifluoride: stationChlorineTrifluoride
 
 - type: entity
   parent: [AirSensorVoxBase, AirSensor]
