@@ -2,3 +2,9 @@
   id: AACTablet
   recipes:
   - AACTablet
+
+- type: latheRecipePack
+  id: PersistanceServiceBoardsStatic
+  recipes:
+  - PlushieLatheCircuitboard
+

@@ -1,0 +1,130 @@
+- type: entity
+  parent: BasePlushie
+  id: PlushieAvali
+  name: avali plushie
+  description: A small stuffed avali plushie, hold them gently like hamburger.
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Objects/Fun/Plushies/Avali.rsi
+    state: icon
+  - type: EmitSoundOnUse
+    sound: &PlushieAvaliSound
+      path: /Audio/_Starlight/Voice/Resomi/resomi_squawk_1.ogg
+      params:
+        volume: -5
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_chirp2.ogg
+      params:
+        volume: -5
+  - type: EmitSoundOnActivate
+    sound: *PlushieAvaliSound
+  - type: EmitSoundOnTrigger
+    sound: *PlushieAvaliSound
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound:
+      path: /Audio/_Starlight/Voice/Resomi/resomi_cry_3.ogg
+      params:
+        volume: -5
+  - type: MeleeWeapon
+    soundHit: *PlushieAvaliSound
+  - type: Clothing
+    quickEquip: false
+    sprite: _Persistence14/Objects/Fun/Plushies/Avali.rsi
+    slots:
+    - HEAD
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+  - type: FoodSequenceElement
+    entries:
+      CottonBurger: PlushieAvali
+
+# Dont use EmitsoundOnUse for these as it makes them unremovable.
+- type: entity
+  abstract: true
+  parent: [SolutionFood, SolutionSmall, BaseItem, BaseStash]
+  id: BasePlushieEmbeddable
+  components:
+  - type: EmitSoundOnUse
+    sound: &BasePlushieEmbSound
+      collection: ToySqueak
+      params:
+        volume: -4
+  - type: EmitSoundOnLand
+    sound: *BasePlushieEmbSound
+  - type: EmitSoundOnCollide
+    sound: *BasePlushieEmbSound
+  - type: EmitSoundOnTrigger
+    sound: *BasePlushieEmbSound
+  - type: UseDelay
+    delay: 1.0
+  - type: MeleeWeapon
+    attackRate: 1.0
+    wideAnimationRotation: 180
+    soundHit: *BasePlushieEmbSound
+    damage:
+      types:
+        Blunt: 0
+    hidden: true
+  - type: PhysicalComposition
+    materialComposition:
+      Cloth: 100
+  - type: StaticPrice
+    price: 5
+  - type: Edible
+    requiresSpecialDigestion: true
+    useSound: *BasePlushieEmbSound
+    delay: 2
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: Fiber
+        Quantity: 30
+  - type: Tag
+    tags:
+    - Payload
+    - ClothMade
+    - BulletFoam
+    - Trash
+  - type: Ammo
+  - type: ThrowingAngle
+    angle: 180
+  - type: LandAtCursor
+  - type: EmbeddableProjectile
+    removalTime: .2
+
+- type: entity
+  parent: BasePlushie
+  id: WawaPlushie
+  name: wawa plushie
+  description: Wa!
+  components:
+  - type: Sprite
+    sprite: _Persistence14/Objects/Fun/Plushies/Wawa.rsi
+    layers:
+    - state: base
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+    - state: stick
+
+  - type: RandomSprite
+    available:
+    - enum.DamageStateVisualLayers.Base:
+        base: ScurretColors
+
+  - type: EmitSoundOnUse
+    sound: /Audio/Animals/wawa_achoo.ogg
+  - type: EmitSoundOnLand
+    sound: /Audio/Animals/wawa_chillin.ogg
+  - type: EmitSoundOnActivate
+    sound: /Audio/Animals/wawa_statement.ogg
+  - type: EmitSoundOnTrigger
+    sound: /Audio/Animals/wawa_chatter.ogg
+  - type: EmitSoundOnCollide
+    sound: /Audio/Animals/wawa_exclaim.ogg
+  - type: MeleeWeapon
+    soundHit: /Audio/Animals/wawa_mock.ogg
+  - type: Edible
+    useSound: /Audio/Animals/wawa_protest.ogg
+

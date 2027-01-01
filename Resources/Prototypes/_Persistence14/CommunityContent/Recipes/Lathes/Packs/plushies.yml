@@ -1,0 +1,19 @@
+- type: latheRecipePack
+  id: PersistanceCommunityPlushies
+  recipes:
+  - PlushieMeera
+  - PlushieLlewellyn
+  - PlushieDawn
+  - PlushieAna
+  - PlushieKamryn
+  - PlushieEva
+  - PlushieCade
+  - PlushieIsolde
+  - PlushieHuna
+  - PlushieHelena
+  - PlushieMadeline
+  - PlushieRuby
+  - PlushieMimii
+  - PlushiePale
+
+
