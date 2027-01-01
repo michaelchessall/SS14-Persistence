@@ -740,4 +740,13 @@ Entries:
   id: 90
   time: '2027-01-01T04:16:19.0000000+00:00'
   url: https://github.com/michaelchessall/SS14-Persistence/pull/1137
+- author: Cluckers1
+  changes:
+  - message: Added new elder crates by Kjackhammer
+    type: Add
+  - message: syndicate logo now paintable with spray painter
+    type: Add
+  id: 91
+  time: '2027-01-01T23:39:21.0000000+00:00'
+  url: https://github.com/michaelchessall/SS14-Persistence/pull/1138
 Order: 0
