@@ -429,32 +429,3 @@
 #    - !type:PlantAdjustNutrient
 #      amount: 1
 #      nutrient: Frezon
-
-- type: reagent
-  id: Methane
-  name: reagent-name-methane
-  desc: reagent-desc-methane
-  physicalDesc: reagent-physical-desc-gaseous
-  flavor: bitter
-  color: "#8B7D6B"
-  boilingPoint: -161.5
-  meltingPoint: -182.5
-  reactiveEffects:
-    Flammable:
-      methods: [ Touch ]
-      effects:
-      - !type:Flammable
-        multiplier: 0.9
-  metabolisms:
-    Respiration:
-      effects:
-      - !type:HealthChange
-        damage:
-          types:
-            Asphyxiation: 0.5
-            Poison: 0.5
-      - !type:AdjustAlert
-        alertType: Toxins
-        minScale: 1.5
-        clear: True
-        time: 5

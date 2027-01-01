@@ -19,51 +19,6 @@
 #          types:
 #            Poison: 4
 
-- type: reagent
-  id: Phoron
-  name: reagent-name-phoron
-  group: Toxins
-  desc: reagent-desc-phoron
-  physicalDesc: reagent-physical-desc-gaseous
-  flavor: bitter
-  color: "#c45a9e"
-  recognizable: true
-  boilingPoint: -127.3
-  meltingPoint: -186.4
-  plantMetabolism:
-    - !type:PlantAdjustNutrient
-      amount: 1
-      nutrient: Titanium
-    - !type:PlantAdjustNutrient
-      amount: 1
-      nutrient: Clown
-    - !type:PlantAdjustNutrient
-      amount: 2
-      nutrient: Plasma
-  metabolisms:
-    Bloodstream:
-      effects:
-      - !type:HealthChange
-        damage:
-          types:
-            Poison: 3
-      - !type:AdjustAlert
-        alertType: Toxins
-        minScale: 2.0
-        time: 10
-    Respiration:
-      effects:
-      - !type:HealthChange
-        ignoreResistances: true
-        damage:
-          types:
-            Poison: 0.5
-  reactiveEffects:
-    Flammable:
-      methods: [ Touch ]
-      effects:
-      - !type:Flammable
-
 #- type: reagent
 #  id: CarpoToxin
 #  name: reagent-name-carpotoxin
@@ -489,9 +444,6 @@
 #        conditions:
 #        - !type:MetabolizerTypeCondition
 #          type: [Animal, Arachnid] # Applying damage to the mobs with lower metabolism capabilities
-#        - !type:MetabolizerTypeCondition
-#          type: [Slime] # Persistence 14 - Excludes slimes from taking damage since slime stomachs are now animal organs
-#          inverted: true
 #        damage:
 #          types:
 #            Poison: 0.4
@@ -504,37 +456,37 @@
 #            type: [Slime] # Persistence 14 - Excludes slimes from vomiting since slime stomachs are now animal organs
 #            inverted: true
 
-- type: reagent
-  id: TartaricAcid
-  name: reagent-name-tartaric-acid
-  group: Toxins
-  desc: reagent-desc-tartaric-acid
-  physicalDesc: reagent-physical-desc-grainy
-  color: "#ffffff"
-  meltingPoint: 351
-  boilingPoint: 554
-  metabolisms:
-    Bloodstream:
-      metabolismRate: 0.05
-      effects:
-      - !type:HealthChange
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [Animal] # Applying damage to the mobs with lower metabolism capabilities
-        - !type:MetabolizerTypeCondition
-          type: [Slime] # Persistence 14 - Excludes slimes from taking damage since slime stomachs are now animal organs
-          inverted: true
-        damage:
-          types:
-            Poison: 1.2
-      - !type:Vomit
-        probability: 0.04 #Scaled for time, not metabolismrate.
-        conditions:
-        - !type:MetabolizerTypeCondition
-          type: [ Animal, Arachnid ]
-        - !type:MetabolizerTypeCondition
-            type: [Slime] # Persistence 14 - Excludes slimes from vomiting since slime stomachs are now animal organs
-            inverted: true
+# - type: reagent
+#   id: TartaricAcid
+#   name: reagent-name-tartaric-acid
+#   group: Toxins
+#   desc: reagent-desc-tartaric-acid
+#   physicalDesc: reagent-physical-desc-grainy
+#   color: "#ffffff"
+#   meltingPoint: 351
+#   boilingPoint: 554
+#   metabolisms:
+#     Bloodstream:
+#       metabolismRate: 0.05
+#       effects:
+#       - !type:HealthChange
+#         conditions:
+#         - !type:MetabolizerTypeCondition
+#           type: [Animal] # Applying damage to the mobs with lower metabolism capabilities
+#         - !type:MetabolizerTypeCondition
+#           type: [Slime] # Persistence 14 - Excludes slimes from taking damage since slime stomachs are now animal organs
+#           inverted: true
+#         damage:
+#           types:
+#             Poison: 1.2
+#       - !type:Vomit
+#         probability: 0.04 #Scaled for time, not metabolismrate.
+#         conditions:
+#         - !type:MetabolizerTypeCondition
+#           type: [ Animal, Arachnid ]
+#         - !type:MetabolizerTypeCondition
+#             type: [Slime] # Persistence 14 - Excludes slimes from vomiting since slime stomachs are now animal organs
+#             inverted: true
 
 #- type: reagent
 #  id: Amatoxin

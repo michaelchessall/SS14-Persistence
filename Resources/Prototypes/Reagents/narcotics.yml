@@ -376,6 +376,10 @@
       - !type:ModifyStatusEffect
         effectProto: StatusEffectPainSuppressionNocturine
         time: 4
+        conditions:
+        - !type:ReagentCondition
+          reagent: Nocturine
+          min: 8
 
 - type: reagent
   id: MuteToxin

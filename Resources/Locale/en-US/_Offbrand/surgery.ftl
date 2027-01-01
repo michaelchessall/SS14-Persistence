@@ -44,3 +44,5 @@ cavity-slot-insertion-examine = The patient needs to not have an item already in
 cavity-slot-insertion-guide = The patient needs to not have an item already in the chest cavity.
 
 surgery-cleanup-name = cleanup
+
+Surgery = Surgery
