@@ -21,7 +21,7 @@
 - type: rumorReward
   id: SoLMerchCrate
   name: Solar Legion paraphernalia Crate
-  description: "A crate of what makes the threshold livable. The community... and cookies."
+  description: "A crate of what makes the Threshold livable. The community... and cookies."
   price: 1200
   product: CrateSoLMerch
   icon:
@@ -38,3 +38,13 @@
     sprite: Objects/Misc/bureaucracy.rsi
     state: paper_dotmatrix_words
     color: Red
+
+- type: rumorReward
+  id: SolarSpacerHardsuit
+  name: Solar Spacer Hardsuit Bundle
+  description: "Solar Legion higherups found the designs for a new hardsuit in their files. This hardsuit is the perfect reward for those loyal enough to brave the Threshold. All for One, One for All."
+  price: 30000
+  product: SLSpacerHardsuitBundle
+  icon:
+    sprite: _Persistence14/Clothing/OuterClothing/Hardsuits/solarspacer.rsi
+    state: icon

@@ -89,6 +89,8 @@
     - board_slot
   - type: StaticPrice
     price: 184
+  - type: AccessReader
+  - type: ActivatableUIRequiresAccess
 
 - type: entity
   id: FlatpackerNoBoardEffect

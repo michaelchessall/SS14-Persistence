@@ -10,7 +10,9 @@
     sprite: _NF/Objects/Specific/Engineering/construction_bag.rsi
     layers:
     - state: icon
-      map: ["enumToggleableVisuals.Layer"]
+    - state: icon-on
+      map: ["enum.ToggleableVisuals.Layer"]
+      visible: false
   - type: Clothing
     sprite: _NF/Objects/Specific/Engineering/construction_bag.rsi
     quickEquip: false
@@ -40,11 +42,12 @@
     visuals:
       enum.MagnetPickupVisuals.Enabled:
         enum.ToggleableVisuals.Layer:
-          True: { state: icon-on }
-          False: { state: icon }
+          True: { visible: true }
+          False: { visible: false }
   - type: MagnetPickup
     slotFlags: null
     requireActiveHand: false
+    active: false
 
 # not making crafting recipe for it, seems a lil OP
 

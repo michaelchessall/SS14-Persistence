@@ -23,8 +23,9 @@ public sealed partial class TapeCassetteComponent : Component
 
     /// <summary>
     /// Maximum capacity of this tape
+    /// Networked (Persistence) because upgrade modules can raise it after spawn.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     public TimeSpan MaxCapacity = TimeSpan.FromSeconds(120);
 
     /// <summary>

@@ -5,6 +5,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using System.Diagnostics.CodeAnalysis;
+using Robust.Shared.Timing;
 
 namespace Content.Server.Power.EntitySystems
 {
@@ -12,8 +13,10 @@ namespace Content.Server.Power.EntitySystems
     {
         [Dependency] private SharedMapSystem _map = default!;
         [Dependency] private EntityQuery<ExtensionCableProviderComponent> _cableProviderQuery = default!;
+        [Dependency] private IGameTiming _timing = default!;
 
-        bool _initialized = false;
+        TimeSpan _nextUpdateTime = TimeSpan.Zero;
+        TimeSpan _updateInterval = TimeSpan.FromSeconds(20);
 
         public override void Initialize()
         {
@@ -35,7 +38,7 @@ namespace Content.Server.Power.EntitySystems
 
         public override void Update(float frameTime)
         {
-            if (_initialized)
+            if (_nextUpdateTime < _timing.CurTime)
                 return;
 
             var query = EntityQueryEnumerator<ExtensionCableReceiverComponent>();
@@ -53,7 +56,7 @@ namespace Content.Server.Power.EntitySystems
                 }
             }
 
-            _initialized = true;
+            _nextUpdateTime = _timing.CurTime + _updateInterval;
         }
 
         #region Provider

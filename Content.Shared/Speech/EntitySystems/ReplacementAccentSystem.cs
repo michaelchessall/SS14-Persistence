@@ -20,6 +20,7 @@ public sealed partial class ReplacementAccentSystem : RelayAccentSystem<Replacem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IConfigurationManager _configurationManager = default!; // Persistence: Full replacement accent preserves punctuation
 
     private readonly Dictionary<ProtoId<ReplacementAccentPrototype>, (Regex regex, string replacement)[]>
         _cachedReplacements = new();
@@ -76,7 +77,23 @@ public sealed partial class ReplacementAccentSystem : RelayAccentSystem<Replacem
         // ideally both aren't used at the same time (but we don't have a way to enforce that in serialization yet)
         if (prototype.FullReplacements != null)
         {
-            return prototype.FullReplacements.Length != 0 ? Loc.GetString(random.Pick(prototype.FullReplacements)) : "";
+            // Start Persistence: Preserve punctuation for full replacement
+            string punctuation;
+            if (message.Length >= 3 && message.Substring(message.Length - 3) == "...")
+                punctuation = "...";
+            else if (message.Length >= 2 && message.Substring(message.Length - 2) == "!!")
+                punctuation = "!!";
+            else if (message.Length >= 1 &&
+                     (message.Last().ToString() == "," ||
+                      message.Last().ToString() == "." ||
+                      message.Last().ToString() == "!" ||
+                      message.Last().ToString() == "?"))
+                punctuation = message.Last().ToString();
+            else
+                punctuation = _configurationManager.GetCVar(CCVars.ChatPunctuation) ? "." : "";
+            // End Persistence
+
+            return prototype.FullReplacements.Length != 0 ? Loc.GetString(random.Pick(prototype.FullReplacements)) + punctuation : ""; // Persistence: Add + punctuation
         }
 
         // Prohibition of repeated word replacements.

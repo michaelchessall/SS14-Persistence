@@ -16,8 +16,6 @@ namespace Content.Shared.Construction.Conditions
     [DataDefinition]
     public sealed partial class ReverseWallmountCondition : IConstructionCondition
     {
-        [Dependency] private IEntityManager _entManager = default!;
-
         public bool Condition(EntityUid user, EntityCoordinates location, Direction direction)
         {
             var entManager = IoCManager.Resolve<IEntityManager>();
@@ -46,7 +44,7 @@ namespace Content.Shared.Construction.Conditions
             var tagSystem = entManager.System<TagSystem>();
 
             var userToObjRaycastResults = physics.IntersectRayWithPredicate(entManager.GetComponent<TransformComponent>(user).MapID, rUserToObj, maxLength: length,
-                predicate: (e) => !_entManager.HasComponent<WallComponent>(e));
+                predicate: (e) => !entManager.HasComponent<WallComponent>(e));
 
             var targetWall = userToObjRaycastResults.FirstOrNull();
 
@@ -57,7 +55,7 @@ namespace Content.Shared.Construction.Conditions
             // check that we didn't try to build wallmount that facing another adjacent wall
             var rAdjWall = new CollisionRay(objWorldPosition, directionWithOffset.Normalized(), (int)CollisionGroup.Impassable);
             var adjWallRaycastResults = physics.IntersectRayWithPredicate(entManager.GetComponent<TransformComponent>(user).MapID, rAdjWall, maxLength: 0.5f,
-               predicate: e => e == targetWall.Value.HitEntity || !_entManager.HasComponent<WallComponent>(e));
+               predicate: e => e == targetWall.Value.HitEntity || !entManager.HasComponent<WallComponent>(e));
 
             return !adjWallRaycastResults.Any();
         }

@@ -1,5 +1,8 @@
 using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Systems;
+using System.Linq;
+using Content.Shared.Atmos.Monitor.Components;
+using Robust.Shared.Utility;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Atmos.Monitor;
@@ -28,6 +31,7 @@ public sealed partial class AtmosMonitorData : BaseAtmosDeviceData
 
     public AtmosMonitorData(float pressure, float temperature, float totalMoles, AtmosAlarmType alarmState, Dictionary<Gas, float> gases, AtmosAlarmThreshold pressureThreshold, AtmosAlarmThreshold temperatureThreshold, Dictionary<Gas, AtmosAlarmThreshold> gasThresholds, string name)
     {
+        DebugTools.Assert(Enumerable.SequenceEqual<Gas>(gasThresholds.Keys, Enum.GetValues<Gas>()));
         Pressure = pressure;
         Temperature = temperature;
         TotalMoles = totalMoles;

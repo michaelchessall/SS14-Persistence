@@ -39,6 +39,18 @@
   descriptionAddon: "Kill all hostile creatures aboard!"
 
 - type: rumor
+  id: ExterminateZenith
+  name: Quake Debris
+  description: "A recent time quake seems to have pulled something in from the Zenith threshold, records show that this is some form of copy of a previous station, regardless there's creatures to be killed so go take a look."
+  eventGrids:
+    - /Maps/Rumors/Exterminate/Medium/zenith-dock-kill.yml
+    - /Maps/Rumors/Exterminate/Medium/zenith-scihall-kill.yml
+  cashReward: 5000
+  reputationReward: 70
+  completionType: Exterminate
+  descriptionAddon: "Kill all hostile creatures aboard!"
+
+- type: rumor
   id: ExterminateGreen
   name: Corpse Disposal
   description: "An old NT station got dumped into the Threshold, we need you to go in and make sure its cleared of all hostiles."

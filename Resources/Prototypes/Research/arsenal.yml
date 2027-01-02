@@ -236,10 +236,11 @@
     state: icon
   discipline: Arsenal
   tier: 3
-  cost: 75000
+  cost: 90000
   recipeUnlocks:
     WeaponAdvancedLaser: 1
     PortableRecharger: 2
+    WeaponAntiqueLaser: 1
 
 - type: technology
   id: ThermalWeaponry

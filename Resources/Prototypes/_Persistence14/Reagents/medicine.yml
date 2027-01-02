@@ -1307,11 +1307,45 @@
   color: "#d5d5e4"
   metabolisms:
     Bloodstream:
+      # Persistence Start
+      metabolismRate: 0.01
       effects:
-      - !type:Jitter
-      - !type:GenericStatusEffect
-        key: Stutter
-        component: StutteringAccent
+      - !type:NestedEffect # don't continuously apply side effects if they have narcolepsy
+        proto: NarcolepsyMedSideEffects
+        conditions:
+        - !type:HasComponent
+          component: Narcolepsy
+          inverted: true
+      - !type:RandomInterval # if they do have narcolepsy, only occasionally run side effects.
+        min: 30
+        max: 120
+        proto: NarcolepsyMedSideEffects
+        conditions:
+        - !type:HasComponent
+          component: Narcolepsy
+      - !type:NestedEffect # apply side effects when about to overdose.
+        proto: NarcolepsyMedSideEffects
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ethyloxyephedrine
+          min: 35
+
+      - !type:Vomit # vomit when overdosing.
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ethyloxyephedrine
+          min: 40
+        probability: 0.2
+      - !type:HealthChange # do poison damage when overdosing.
+        conditions:
+        - !type:ReagentCondition
+          reagent: Ethyloxyephedrine
+          min: 40
+        damage:
+          types:
+            Poison: 2
+        probability: 0.02
+      # Persistence End
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 10
@@ -1320,7 +1354,7 @@
         conditions:
         - !type:ReagentCondition
           reagent: Ethyloxyephedrine
-          min: 10
+          min: 0.1 # Persistence: need less in bloodstream to treat narcolepsy
       - !type:PopupMessage
         visualType: Medium
         messages: ["ethyloxyephedrine-effect-feeling-awake", "ethyloxyephedrine-effect-clear-mind"]
@@ -1338,8 +1372,25 @@
   color: "#b0abaa"
   metabolisms:
     Bloodstream:
-      metabolismRate: 0.1
+      # Persistence Start
+      metabolismRate: 0.05 # tweaked to last longer
       effects:
+      - !type:Vomit # chance to vomit at high dosages
+        conditions:
+        - !type:ReagentCondition
+          reagent: Diphenylmethylamine
+          min: 120 # ~40 minutes
+        probability: 0.2
+      - !type:HealthChange # chance to take damage at high dosages
+        conditions:
+        - !type:ReagentCondition
+          reagent: Diphenylmethylamine
+          min: 120 # ~40 minutes
+        damage:
+          types:
+            Poison: 1
+        probability: 0.02
+      # Persistence End
       - !type:ModifyStatusEffect
         effectProto: StatusEffectDrowsiness
         time: 10
@@ -1348,7 +1399,7 @@
         conditions:
         - !type:ReagentCondition
           reagent: Diphenylmethylamine
-          min: 5
+          min: 1 # Persistence: lowered from 5 so a basic 5u pill with now grant 40 seconds of narcolepsy protection instead of you know 1 second####
       - !type:PopupMessage
         visualType: Medium
         messages: ["ethyloxyephedrine-effect-feeling-awake", "ethyloxyephedrine-effect-clear-mind"]
@@ -2035,9 +2086,11 @@
     Bloodstream:
       metabolismRate: 0.01
       effects:
-      - !type:Emote
-        emote: Yawn
-        probability: 0.1
+      - !type:RandomInterval
+        min: 10
+        max: 30
+        proto: PainkillerYawn
+
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.65
         sprintSpeedModifier: 0.65
@@ -2067,26 +2120,11 @@
         - !type:ReagentCondition
           reagent: Acetaminophen
           min: 25
-      - !type:PopupMessage # we dont have sanity/mood so this will have to do
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-painfree"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            max: 15
-      - !type:PopupMessage
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-strength"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            min: 16
+      - !type:RandomInterval
+        min: 5
+        max: 15
+        proto: PainkillerPopupAceta
+
 
 - type: reagent
   id: Algesiprol
@@ -2110,9 +2148,10 @@
             max: 16
           - !type:DamageThreshold
             max: 80
-      - !type:Emote
-        emote: Yawn
-        probability: 0.1
+      - !type:RandomInterval
+        min: 10
+        max: 30
+        proto: PainkillerYawn
       - !type:MovementSpeedModifier
         walkSpeedModifier: 0.5
         sprintSpeedModifier: 0.45
@@ -2139,25 +2178,9 @@
         - !type:ReagentCondition
           reagent: Algesiprol
           min: 10
-      - !type:PopupMessage # we dont have sanity/mood so this will have to do
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-painfree"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            max: 80
-      - !type:PopupMessage
-        type: Local
-        visualType: Medium
-        messages:
-        - "painkiller-medicine-effect-strength"
-        - "painkiller-medicine-effect-drowsy"
-        probability: 0.15
-        conditions:
-          - !type:DamageThreshold
-            min: 81
+      - !type:RandomInterval
+        min: 10
+        max: 30
+        proto: PainkillerPopupAlge
 
 #endregion ps-14 unique chems

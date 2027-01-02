@@ -57,3 +57,14 @@
   cashReward: 2500
   reputationReward: 50
   descriptionAddon: "Board the grid!"
+
+- type: rumor
+  id: DiscoverZenith
+  name: Quake Debris
+  description: "A recent time quake seems to have pulled something in from the Zenith threshold, records show that this is some form of copy of a previous station, regardless there's salvage to be claimed so go take a look."
+  eventGrids:
+    - /Maps/Rumors/Salvage/Large/zenith-dock.yml
+    - /Maps/Rumors/Salvage/Large/zenith-scihall.yml
+  cashReward: 2500
+  reputationReward: 50
+  descriptionAddon: "Board the grid!"

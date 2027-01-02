@@ -25,6 +25,7 @@
   - ClothingHeadHatHardhatYellowEmpty
   - AccessConfigurator
   - GridConfigurator
+  - DoorRemoteCustom # Persistence: add door remote
   - ToolboxMechanical
   - VoiceSensorCopper
   - SignallerCopper
@@ -49,6 +50,19 @@
   - EmergencyFunnyOxygenTank
 # Persistence: make emergency eva suit craftable
   - EmergencyEVAsuit
+
+# Persistence: add flasks
+- type: latheRecipePack
+  id: FlasksStatic
+  recipes:
+  - DrinkVacuumFlask
+  - DrinkLithiumFlask
+  - DrinkFlaskBar
+  - DrinkFlask
+  - DrinkHosFlask
+  - DrinkDetFlask
+  - DrinkShinyFlask
+  - DrinkFlaskOld
 
 - type: latheRecipePack
   id: ElectronicsStatic
@@ -114,6 +128,10 @@
   - JawsOfLife
   - Fulton
   - FultonBeacon
+  - ClothingShoesBootsMagAdv
+  - JetpackCaptain
+  - ClothingBeltChiefEngineer
+  - BoxFolderQmClipboard
 
 - type: latheRecipePack
   id: AtmosTools

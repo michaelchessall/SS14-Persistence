@@ -53,6 +53,7 @@ spray-painter-tab-category-posters = Posters
 spray-painter-tab-category-signs = Signs
 spray-painter-tab-category-decals = Decals
 
+
 # Groups (subtabs)
 spray-painter-tab-group-airlockstandard = Standard
 spray-painter-tab-group-airlockglass = Glass
@@ -75,6 +76,7 @@ spray-painter-tab-group-itemcontainers = Containers
 spray-painter-tab-group-itempdas = PDAs
 spray-painter-tab-group-itemheadsets = Headsets
 spray-painter-tab-group-pillbottle = Pill Bottles
+spray-painter-tab-group-doorremotes = Door Remotes
 # End Persistence
 
 # Airlocks
@@ -199,6 +201,7 @@ spray-painter-style-cratesteel-science = Science
 spray-painter-style-cratesteel-surgery = Surgery
 spray-painter-style-cratesteel-syndicate = Syndicate
 spray-painter-style-cratesteel-solarlegion = Solar Legion
+spray-painter-style-cratesteel-shadow = Elder
 
 spray-painter-style-crateplastic-basic = Basic
 spray-painter-style-crateplastic-chemistry = Chemistry
@@ -220,6 +223,7 @@ spray-painter-style-cratesecure-secgear = Secgear
 spray-painter-style-cratesecure-weapon = Weapon
 spray-painter-style-cratesecure-syndicate = Syndicate
 spray-painter-style-cratesecure-solarlegion = Solar Legion
+spray-painter-style-cratesecure-shadow = Elder
 
 # Canisters
 spray-painter-style-canisters-air = Air
@@ -356,6 +360,19 @@ spray-painter-style-pillbottle-cyan = Cyan
 spray-painter-style-pillbottle-blue = Blue
 spray-painter-style-pillbottle-purple = Purple
 
+# Items - Door Remotes
+
+spray-painter-style-doorremotes-custom = Custom
+spray-painter-style-doorremotes-command = Command
+spray-painter-style-doorremotes-security = Security
+spray-painter-style-doorremotes-armory = Armory
+spray-painter-style-doorremotes-service = Service
+spray-painter-style-doorremotes-research = Research
+spray-painter-style-doorremotes-engineering = Engineering
+spray-painter-style-doorremotes-medical = Medical
+spray-painter-style-doorremotes-cargo = Cargo
+
+
 # End Persistence
 
 # Posters
@@ -483,6 +500,7 @@ spray-painter-style-posters-botany-fear = Fear of Hydroponics
 spray-painter-style-posters-cat-ears = Safety: Cat Ears
 spray-painter-style-posters-pyrotherapy = Pyrotherapy
 spray-painter-style-posters-eclipse-reminder = Eclipse Reminder
+spray-painter-style-posters-dream-on = Dream on!
 
 # Standard Signs
 spray-painter-style-signstandard-blank = Blank

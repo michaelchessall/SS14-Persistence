@@ -139,21 +139,21 @@
   group: market
 
 - type: cargoProduct
-  id: CMOLocker
-  icon:
-    sprite: Clothing/Head/Hardsuits/medical.rsi
-    state: icon
-  product: LockerChiefMedicalOfficerFilledHardsuit
-  cost: 12500
-  category: cargoproduct-category-name-medical
-  group: market2
-
-- type: cargoProduct
   id: MedicalTechFabCircuitboard
   icon:
     sprite: Objects/Misc/module.rsi
     state: cpu_medical
   product: MedicalTechFabCircuitboard
   cost: 7500
+  category: cargoproduct-category-name-medical
+  group: market2
+
+- type: cargoProduct
+  id: MedTekCartridge
+  icon:
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-med
+  product: MedTekCartridge
+  cost: 1000
   category: cargoproduct-category-name-medical
   group: market2

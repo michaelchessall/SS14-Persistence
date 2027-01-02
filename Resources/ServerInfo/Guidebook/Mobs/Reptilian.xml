@@ -2,7 +2,7 @@
   # Unathi
 
   <Box>
-    <GuideEntityEmbed Entity="AppearanceReptilian" Caption=""/>
+    <GuideEntityEmbed Entity="AppearanceReptilian" Caption="" Scale="7"/>
   </Box>
 
   Unathi can ONLY eat fruits and meat, but can eat raw meat and drink blood without any ill effects.
