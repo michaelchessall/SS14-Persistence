@@ -14,7 +14,7 @@ on:
         options:
         - US
         - EU
-        #- Experimental
+        - Experimental
         #- Live
         - All
 
@@ -26,7 +26,7 @@ jobs:
       source_ref: ${{ github.ref_name }}
       fork_id: pss14-us
     secrets: inherit
-  
+
   publish-eu:
     if: inputs.server == 'EU' || inputs.server == 'Live' || inputs.server == 'All'
     uses: ./.github/workflows/publish-base.yml
@@ -34,13 +34,11 @@ jobs:
       source_ref: ${{ github.ref_name }}
       fork_id: pss14-eu
     secrets: inherit
-  
-  # TODO: Set up experimental branch publishing
-  # publish-experimental:
-  #   if: inputs.server == 'Experimental' || inputs.server == 'All'
-  #   uses: ./.github/workflows/publish-base
-  #   with:
-  #     source_ref: ${{ github.ref_name }}
-  #     fork_id: pss14-experimental
-  #   secrets: inherit
-  
+
+  publish-experimental:
+    if: inputs.server == 'Experimental' || inputs.server == 'All'
+    uses: ./.github/workflows/publish-base
+    with:
+     source_ref: ${{ github.ref_name }}
+     fork_id: pss14-exp
+    secrets: inherit

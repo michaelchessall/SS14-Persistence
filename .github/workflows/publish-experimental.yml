@@ -1,0 +1,12 @@
+name: Publish Experimental
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish-base.yml
+    with:
+      source_ref: server-experimental
+      fork_id: pss14-exp
+    secrets: inherit
