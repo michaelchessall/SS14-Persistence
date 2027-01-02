@@ -5,7 +5,7 @@ namespace Content.Shared.Kitchen;
 
 public sealed partial class RecipeManager : EntitySystem
 {
-    public List<FoodRecipePrototype> Recipes { get; private set; } = new();
+    public Dictionary<EntProtoId, List<FoodRecipePrototype>> Recipes { get; private set; } = new(); // Persi14: Type changed for cooking rework
 
     public override void Initialize()
     {
@@ -23,10 +23,16 @@ public sealed partial class RecipeManager : EntitySystem
 
     private void ReloadRecipes()
     {
-        Recipes = ProtoMan
+        var temp = ProtoMan
             .EnumeratePrototypes<FoodRecipePrototype>()
-            .Where(x => !x.SecretRecipe)
-            .OrderByDescending(x => x.IngredientCount())
-            .ToList();
+            .SelectMany(i => i.CookingDevices, (proto, device) => new { proto, device })
+            .OrderByDescending(x => x.proto.IngredientCount());
+
+        foreach (var item in temp)
+        {
+            if (!Recipes.ContainsKey(item.device))
+                Recipes[item.device] = [];
+            Recipes[item.device].Add(item.proto);
+        }
     }
 }
