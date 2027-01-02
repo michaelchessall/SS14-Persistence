@@ -201,6 +201,7 @@ spray-painter-style-cratesteel-science = Science
 spray-painter-style-cratesteel-surgery = Surgery
 spray-painter-style-cratesteel-syndicate = Syndicate
 spray-painter-style-cratesteel-solarlegion = Solar Legion
+spray-painter-style-cratesteel-shadow = Elder
 
 spray-painter-style-crateplastic-basic = Basic
 spray-painter-style-crateplastic-chemistry = Chemistry
@@ -222,6 +223,7 @@ spray-painter-style-cratesecure-secgear = Secgear
 spray-painter-style-cratesecure-weapon = Weapon
 spray-painter-style-cratesecure-syndicate = Syndicate
 spray-painter-style-cratesecure-solarlegion = Solar Legion
+spray-painter-style-cratesecure-shadow = Elder
 
 # Canisters
 spray-painter-style-canisters-air = Air
