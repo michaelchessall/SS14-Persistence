@@ -1,0 +1,113 @@
+# Generated beverage brewer recipes: HotDrinks
+
+- type: beverageRecipe
+  id: RecipeCafeLatte
+  group: HotDrinks
+  result: CafeLatte
+  amount: 2
+  time: 5
+  reagents:
+    Coffee: 1
+    Milk: 1
+
+- type: beverageRecipe
+  id: RecipeCoffee
+  group: HotDrinks
+  result: Coffee
+  amount: 10
+  time: 6
+  solids:
+    FoodCoffeeBeans: 1
+  reagents:
+    Water: 10
+
+- type: beverageRecipe
+  id: RecipeGreenTea
+  group: HotDrinks
+  result: GreenTea
+  amount: 10
+  time: 6
+  solids:
+    LeavesTea: 1
+  reagents:
+    Water: 10
+
+- type: beverageRecipe
+  id: RecipeHotCocoa
+  group: HotDrinks
+  result: HotCocoa
+  amount: 2
+  time: 5
+  reagents:
+    Water: 1
+    CocoaPowder: 1
+
+- type: beverageRecipe
+  id: RecipeIcedCoffee
+  group: HotDrinks
+  result: IcedCoffee
+  amount: 3
+  time: 5
+  reagents:
+    Coffee: 2
+    Ice: 1
+
+- type: beverageRecipe
+  id: RecipeIcedGreenTea
+  group: HotDrinks
+  result: IcedGreenTea
+  amount: 3
+  time: 5
+  reagents:
+    GreenTea: 2
+    Ice: 1
+
+- type: beverageRecipe
+  id: RecipeIcedTea
+  group: HotDrinks
+  result: IcedTea
+  amount: 3
+  time: 5
+  reagents:
+    Ice: 1
+    Tea: 2
+
+- type: beverageRecipe
+  id: RecipeIrishCoffee
+  group: HotDrinks
+  result: IrishCoffee
+  amount: 2
+  time: 5
+  reagents:
+    Coffee: 1
+    IrishCream: 1
+
+- type: beverageRecipe
+  id: RecipeRewriter
+  group: HotDrinks
+  result: Rewriter
+  amount: 2
+  time: 5
+  reagents:
+    Coffee: 1
+    SpaceMountainWind: 1
+
+- type: beverageRecipe
+  id: RecipeSoyLatte
+  group: HotDrinks
+  result: SoyLatte
+  amount: 2
+  time: 5
+  reagents:
+    Coffee: 1
+    MilkSoy: 1
+
+- type: beverageRecipe
+  id: RecipeTea
+  group: HotDrinks
+  result: Tea
+  amount: 6
+  time: 5
+  reagents:
+    TeaPowder: 1
+    Water: 5

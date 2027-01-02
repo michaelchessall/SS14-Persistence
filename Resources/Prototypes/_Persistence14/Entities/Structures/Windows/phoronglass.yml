@@ -1,0 +1,190 @@
+- type: entity
+  id: PhoronGlassWindow
+  name: phoron glass window
+  parent: [BaseDeltaPressurePhoronGlass, BaseWindowStructure, BaseRCDResistant]
+  components:
+  - type: Sprite
+    drawdepth: WallTops
+    sprite: Structures/Windows/phoron_window.rsi
+  - type: Icon
+    sprite: Structures/Windows/phoron_window.rsi
+  - type: Damageable
+    damageModifierSet: GlassPlasmaMod # TODO: Give this its own damageModifierSet
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800 # TODO: Lower this after giving it better damage modifiers
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPhoron:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    base: window
+  - type: Construction
+    graph: Window
+    node: phoronGlassWindow
+  - type: Appearance
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 3
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks.rsi
+  - type: StaticPrice
+    price: 100
+  - type: RadiationBlocker
+    resistance: 2
+  - type: StructureLeak # Persistence
+    messages: StructureLeakMessages
+
+- type: entity
+  id: ReinforcedPhoronGlassWindow
+  name: reinforced phoron glass window
+  parent: [BaseDeltaPressureReinforcedPhoronGlass, BaseWindowStructure, BaseRCDResistant]
+  components:
+  - type: Sprite
+    drawdepth: WallTops
+    sprite: Structures/Windows/reinforced_phoron_window.rsi
+  - type: Icon
+    sprite: Structures/Windows/reinforced_phoron_window.rsi
+  - type: Damageable
+    damageModifierSet: GlassReinforcedPlasmaMod # TODO: Give this its own damageModifierSet
+  - type: RadiationBlocker
+    resistance: 4
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1200 # TODO: Lower this after giving it better damage modifiers
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPhoron:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    base: rwindow
+  - type: Construction
+    graph: Window
+    node: reinforcedPhoronGlassWindow
+  - type: Appearance
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 6
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks.rsi
+  - type: StaticPrice
+    price: 132
+
+- type: entity
+  id: PhoronGlassWindowDirectional
+  parent: [BaseDeltaPressurePhoronGlass, BaseWindowStructureDirectional, BaseRCDResistant]
+  name: directional phoron glass window
+  description: Don't smudge up the glass down there.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Window
+  components:
+  - type: Sprite
+    sprite: Structures/Windows/directional.rsi
+    state: phoron_window
+  - type: Icon
+    sprite: Structures/Windows/directional.rsi
+    state: phoron_window
+  - type: Construction
+    graph: WindowDirectional
+    node: phoronGlassWindowDirectional
+  - type: Appearance
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 1.5
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi
+  - type: Damageable
+    damageModifierSet: GlassPlasmaMod # TODO: Give this its own damageModifierSet
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400 # TODO: Lower this after giving it better damage modifiers
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPhoron:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 50
+
+- type: entity
+  id: ReinforcedPhoronGlassWindowDirectional
+  parent: [BaseDeltaPressureReinforcedPhoronGlass, BaseWindowStructureDirectional, BaseRCDResistant]
+  name: directional reinforced phoron glass window
+  description: Don't smudge up the glass down there.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Window
+  components:
+  - type: Sprite
+    sprite: Structures/Windows/directional.rsi
+    state: phoron_reinforced_window
+  - type: Icon
+    sprite: Structures/Windows/directional.rsi
+    state: phoron_reinforced_window
+  - type: Construction
+    graph: WindowDirectional
+    node: reinforcedPhoronGlassWindowDirectional
+  - type: Appearance
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 3
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks_directional.rsi
+  - type: Damageable
+    damageModifierSet: GlassReinforcedPlasmaMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800 # TODO: Lower this after giving it better damage modifiers
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassPhoron:
+            min: 1
+            max: 1
+          PartRodMetal:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 66

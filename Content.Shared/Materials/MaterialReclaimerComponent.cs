@@ -159,6 +159,12 @@ public sealed partial class MaterialReclaimerComponent : Component
     /// </summary>
     [DataField]
     public bool GibOnEmag = true;
+
+    /// <summary>
+    /// If it should eject the contents of its storage container onto the ground.
+    /// </summary>
+    [DataField]
+    public bool EjectContents = true;
 }
 
 [NetSerializable, Serializable]

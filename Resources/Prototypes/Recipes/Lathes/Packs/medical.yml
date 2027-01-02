@@ -111,6 +111,9 @@
   - LauncherSyringe
   - MiniSyringe
   - AdvancedJetInjector
+  - HandheldCrewMonitorEmpty
+  - Hypospray
+  - SyndiHypo
 
 - type: latheRecipePack
   id: MedicalBoards

@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: BeverageBrewerMachineCircuitboard
+  name: beverage brewer machine board
+  description: A machine printed circuit board for a beverage brewer.
+  components:
+  - type: Sprite
+    state: service
+  - type: MachineBoard
+    prototype: BeverageBrewer
+    stackRequirements:
+      Manipulator: 2
+      Glass: 2
+      Cable: 2

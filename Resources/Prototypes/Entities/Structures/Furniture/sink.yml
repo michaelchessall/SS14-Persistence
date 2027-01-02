@@ -62,6 +62,9 @@
       path: /Audio/Ambience/Objects/drain.ogg
   - type: Forensics
     canDnaBeCleaned: false
+  - type: Construction
+    graph: SinkEmpty
+    node: sinkempty
 
 - type: entity
   parent: SinkEmpty

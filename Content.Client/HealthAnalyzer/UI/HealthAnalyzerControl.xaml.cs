@@ -103,9 +103,11 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 : Loc.GetString("health-analyzer-window-entity-unknown-text");
 
         // Total Damage
+        _entityManager.TryGetComponent<MobThresholdsComponent>(target.Value, out var mobThresholdsComponent);
 
-        DamageLabel.Text = _damageable.GetTotalDamage(target.Value).ToString();
-
+        var totalDamage = _damageable.GetTotalDamage(target.Value);
+        DamageLabel.Text = totalDamage.ToString();
+        DamageLabel.FontColorOverride = GetDamageColor(mobThresholdsComponent, totalDamage);
         // Alerts
 
         var showAlerts = state.Unrevivable == true || state.Bleeding == true;
@@ -141,9 +143,29 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
 
         var damagePerType = _damageable.GetAllDamage(target.Value).DamageDict;
 
-        DrawDiagnosticGroups(damageSortedGroups, damagePerType);
+        DrawDiagnosticGroups(damageSortedGroups, damagePerType, mobThresholdsComponent);
 
         DrawBloodstreamContents(state.BloodContents); // Persistence: Display bloodstream contents in health analyzers
+    }
+
+    private static Color GetDamageColor(MobThresholdsComponent? thresholdsComp, FixedPoint2 damage)
+    {
+        if (thresholdsComp == null)
+            return Color.White;
+
+        var maxThreshold = thresholdsComp.MaxHpThreshold;
+        var lowThreshold = maxThreshold == default ? 40 : 40 * maxThreshold / 100;
+        var highThreshold = maxThreshold == default ? 90 : 90 * maxThreshold / 100;
+
+        if (damage.Int() == 0)
+            return Color.White;
+        if (damage.Int() <= lowThreshold)
+            return Color.Olive;
+        if (damage.Int() <= highThreshold)
+            return Color.DarkOrange;
+        if (damage.Int() > highThreshold)
+            return Color.Red;
+        return Color.White;
     }
 
     private static string GetStatus(MobState mobState)
@@ -161,7 +183,8 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
 
     private void DrawDiagnosticGroups(
         Dictionary<ProtoId<DamageGroupPrototype>, FixedPoint2> groups,
-        IReadOnlyDictionary<ProtoId<DamageTypePrototype>, FixedPoint2> damageDict)
+        IReadOnlyDictionary<ProtoId<DamageTypePrototype>, FixedPoint2> damageDict,
+        MobThresholdsComponent? thresholdsComp)
     {
         GroupsContainer.RemoveAllChildren();
 
@@ -182,7 +205,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                 Orientation = LayoutOrientation.Vertical,
             };
 
-            groupContainer.AddChild(CreateDiagnosticGroupTitle(groupTitleText, damageGroupId));
+            groupContainer.AddChild(CreateDiagnosticGroupTitle(groupTitleText, damageGroupId, GetDamageColor(thresholdsComp, damageAmount)));
 
             GroupsContainer.AddChild(groupContainer);
 
@@ -200,7 +223,10 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
                     ("amount", typeAmount)
                 );
 
-                groupContainer.AddChild(CreateDiagnosticItemLabel(damageString.Insert(0, " · ")));
+                groupContainer.AddChild(new Label
+                {
+                    Text = damageString.Insert(0, " · "),
+                });
             }
         }
     }
@@ -257,15 +283,7 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
         return _spriteSystem.Frame0(rsiSprite);
     }
 
-    private static Label CreateDiagnosticItemLabel(string text)
-    {
-        return new Label
-        {
-            Text = text,
-        };
-    }
-
-    private BoxContainer CreateDiagnosticGroupTitle(string text, string id)
+    private BoxContainer CreateDiagnosticGroupTitle(string text, string id, Color labelColor)
     {
         var rootContainer = new BoxContainer
         {
@@ -280,7 +298,11 @@ public sealed partial class HealthAnalyzerControl : BoxContainer
             Texture = GetTexture(id.ToLower())
         });
 
-        rootContainer.AddChild(CreateDiagnosticItemLabel(text));
+        rootContainer.AddChild(new Label
+        {
+            Text = text,
+            FontColorOverride = labelColor,
+        });
 
         return rootContainer;
     }

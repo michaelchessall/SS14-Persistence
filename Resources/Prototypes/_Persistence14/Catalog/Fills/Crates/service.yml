@@ -52,7 +52,7 @@
         - id: ClothingOuterWinterSyndie
 
 - type: entity
-  parent: CrateGenericSteel
+  parent: CrateShadowSecure
   id: CrateShadowMerch
   name: Occult paraphernalia crate
   description: A dark steel crate filled with occult goodies.
@@ -80,7 +80,7 @@
 
 
 - type: entity
-  parent: CrateSolarLegion
+  parent: CrateSolarLegionSecure
   id: CrateSoLMerch
   name: Solar Legion paraphernalia crate
   description: A Red and Yellow crate filled with Solar Legion Merch.

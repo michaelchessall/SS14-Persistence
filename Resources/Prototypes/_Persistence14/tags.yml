@@ -82,6 +82,8 @@
 ## S ##
 
 ## T ##
+- type: Tag
+  id: ThrusterWallmountElectronics # ConstructionGraph: WallmountThrusterGraph
 
 ## U ##
 

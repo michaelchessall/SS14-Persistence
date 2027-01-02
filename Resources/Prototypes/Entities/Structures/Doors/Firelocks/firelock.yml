@@ -5,6 +5,18 @@
   name: firelock
   description: Apply crowbar.
   components:
+  - type: Knockable # Funky, relocated by Persistance14
+    knockSound:
+      collection: FunkyDoorKnock
+      params:
+        volume: -2
+        variation: 0.05
+    poundSound:
+      collection: FunkyDoorPound
+      params:
+        volume: 1
+        variation: 0.05
+        maxDistance: 20
   - type: Anchorable
     flags:
     - Anchorable

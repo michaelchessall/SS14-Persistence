@@ -288,6 +288,36 @@
     Gold: 50 # A bit of gold for the gold ornaments on it!
   unlockUses: 4
 
+- type: latheRecipe
+  id: Hypospray
+  result: Hypospray
+  categories:
+  - Tools
+  completetime: 5
+  materials:
+    Titanium: 500
+    Glass: 500
+    Plastic: 250
+    Silver: 400
+    Gold: 50
+    Plasma: 100
+  unlockUses: 1
+
+- type: latheRecipe
+  id: SyndiHypo
+  result: SyndiHypo
+  categories:
+  - Tools
+  completetime: 5
+  materials:
+    Titanium: 500
+    Glass: 500
+    Plastic: 250
+    Silver: 400
+    Gold: 50
+    Plasma: 100
+  unlockUses: 1
+
 #RCM14 IV
 - type: latheRecipe
   id: CMBloodPack

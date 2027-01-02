@@ -1,0 +1,71 @@
+- type: entity
+  id: BeverageBrewer
+  parent: [ BaseMachinePowered, SmallConstructibleMachine, BaseSmallConstructibleMachineDestructible ]
+  name: beverage brewer
+  description: A powered brewer and mixer that turns whole ingredients and liquid reagents into almost any drink.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/mixer.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    offset: "0.0,0.4"
+    state: mixer_empty
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.17,0,0.20,0.4"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Appearance
+  - type: ActivatableUI
+    key: enum.BeverageBrewerUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.BeverageBrewerUiKey.Key:
+        type: BeverageBrewerBoundUserInterface
+  - type: BeverageBrewer
+  - type: ItemSlots
+    slots:
+      beverageInput:
+        name: beverage-brewer-input-label
+        whitelist:
+          components:
+          - FitsInDispenser
+      beverageOutput:
+        name: beverage-brewer-output-label
+        whitelist:
+          components:
+          - FitsInDispenser
+  - type: ContainerContainer
+    containers:
+      beverageInput: !type:ContainerSlot
+      beverageOutput: !type:ContainerSlot
+      beverageSolids: !type:Container
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - beverageInput
+    - beverageOutput
+    - beverageSolids
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: PowerState
+    idlePowerDraw: 5
+    workingPowerDraw: 1000
+  - type: Machine
+    board: BeverageBrewerMachineCircuitboard
+  - type: GuideHelp
+    guides:
+    - Bartender
+    - Drinks
+    - BeverageRecipes

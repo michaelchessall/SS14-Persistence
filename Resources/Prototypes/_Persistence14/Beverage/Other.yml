@@ -1,0 +1,66 @@
+# Generated beverage brewer recipes: Other
+
+- type: beverageRecipe
+  id: RecipeAloe
+  group: Other
+  result: Aloe
+  amount: 10
+  time: 8
+  solids:
+    FoodAloe: 1
+  reagents:
+    Water: 8
+    Sugar: 1
+
+- type: beverageRecipe
+  id: RecipeDryRamen
+  group: Other
+  result: DryRamen
+  amount: 8
+  time: 5
+  reagents:
+    Flour: 5
+    Water: 2
+    TableSalt: 1
+
+- type: beverageRecipe
+  id: RecipeGrenadine
+  group: Other
+  result: Grenadine
+  amount: 10
+  time: 8
+  solids:
+    FoodPomegranate: 2
+  reagents:
+    Sugar: 2
+    Water: 2
+
+- type: beverageRecipe
+  id: RecipeHotRamen
+  group: Other
+  result: HotRamen
+  amount: 6
+  time: 5
+  reagents:
+    DryRamen: 5
+    Water: 2
+
+- type: beverageRecipe
+  id: RecipeJuiceBerryPoison
+  group: Other
+  result: JuiceBerryPoison
+  amount: 10
+  time: 5
+  reagents:
+    JuiceBerry: 9
+    Amatoxin: 1
+
+- type: beverageRecipe
+  id: RecipeMopwata
+  group: Other
+  result: Mopwata
+  amount: 10
+  time: 5
+  reagents:
+    Water: 10
+    Ammonia: 1
