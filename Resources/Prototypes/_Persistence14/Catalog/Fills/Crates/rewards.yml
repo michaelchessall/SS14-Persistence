@@ -13,6 +13,20 @@
           tableId: SyndicateHardsuitExtrasEntityTable
 
 - type: entity
+  parent: CrateShadowSecure
+  id: CrateShadowRatvarCloak
+  name: Ratvarian exocloak crate
+  description: A dark steel crate wirring with a sonorous rhythm.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingOuterHardsuitRatvarCloak
+        - !type:NestedSelector
+          tableId: SyndicateHardsuitExtrasEntityTable
+
+- type: entity
   parent: CrateSyndicateSecure
   id: CrateSyndicateCommanderBundle
   name: Syndicate Commander bundle

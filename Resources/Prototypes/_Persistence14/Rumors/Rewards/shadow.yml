@@ -78,3 +78,13 @@
   icon:
     sprite: _Persistence14/Clothing/Head/Helmets/Hardsuits/leviathan.rsi
     state: icon
+
+- type: rumorReward
+  id: ShadowRatvarHardsuit
+  name: Ratvarian Exocloak
+  description: "Made from the finest of alloy silk this exocloak provides exceptional protection against the horrors of the threshold."
+  price: 12000
+  product: CrateShadowRatvarCloak
+  icon:
+    sprite: _Persistence14/Clothing/OuterClothing/Hardsuits/ratvarcloak.rsi
+    state: icon
