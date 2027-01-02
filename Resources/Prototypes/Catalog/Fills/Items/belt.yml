@@ -223,12 +223,12 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        # - id: WeaponRevolverInspector
+        - id: WeaponRevolverInspector
         - id: SpeedLoaderMagnum
-  - type: ContainerFill
-    containers:
-      item:
-      - WeaponRevolverInspector
+#  - type: ContainerFill
+#   containers:
+#    item:
+#   - WeaponRevolverInspector
 
 - type: entity
   id: ClothingBeltChefFilled

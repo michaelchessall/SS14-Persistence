@@ -349,7 +349,7 @@
   name: Syndicate holster
   description: "A large shoulder holster capable of storing a sidearm and two magazines."
   price: 7500
-  product: ClothingBeltSyndieHolster
+  product: ClothingShoulderSyndieHolster
   icon:
     sprite: Clothing/Belt/syndieholster.rsi
     state: icon

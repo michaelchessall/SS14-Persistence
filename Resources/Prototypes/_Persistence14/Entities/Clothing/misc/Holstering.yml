@@ -57,7 +57,7 @@
           tags:
           - Sidearm
 
-## Holsters/Bandoliers. Many more to come.
+## Holsters/Bandoliers for shoulder slot. Many more to come maybe.
 
 
 - type: entity
@@ -79,23 +79,23 @@
     capacity: 16 #14<16
 
 - type: entity
-  parent: [ ClothingBeltNeckStorageBase, Holstering ]
-  id: ClothingBeltHolster
+  parent: [ ClothingBeltNeckBase, Holstering ]
+  id: ClothingShoulderHolster
   name: shoulder holster
-  description: 'A holster to carry a handgun and a spare magazine. WARNING: Badasses only.'
+  description: 'A shoulder holster to carry a handgun. WARNING: Badasses only.'
   components:
   - type: Sprite
-    sprite: Clothing/Belt/holster.rsi
+    sprite: Clothing/Belt/shoulderholster.rsi
   - type: Clothing
-    sprite: Clothing/Belt/holster.rsi
-  - type: Storage
-    grid:
-    - 0,0,0,1
-    whitelist:
-      components:
-      # - Gun
-      - BallisticAmmoProvider
-      - CartridgeAmmo
+    sprite: Clothing/Belt/shoulderholster.rsi
+  #- type: Storage
+  #  grid:
+  #  - 0,0,0,0
+  #  whitelist:
+  #    components:
+  #    - Gun
+  #    - BallisticAmmoProvider
+  #    - CartridgeAmmo
   - type: Item
     size: Ginormous
     shape:
@@ -103,9 +103,9 @@
 
 - type: entity
   parent: [Holstering, ClothingBeltNeckStorageBase, BaseSyndicateContraband]
-  id: ClothingBeltSyndieHolster
+  id: ClothingShoulderSyndieHolster
   name: syndicate shoulder holster
-  description: A deep shoulder holster capable of holding a sidearm and two magazines.
+  description: A deep shoulder holster capable of holding a sidearm and magazine.
   components:
   - type: Sprite
     sprite: Clothing/Belt/syndieholster.rsi
@@ -115,7 +115,7 @@
     maxItemSize: Huge
     grid:
     - 0,0,0,1
-    - 2,0,2,1
+    # - 2,0,2,1
     whitelist:
       components:
       # - Gun
