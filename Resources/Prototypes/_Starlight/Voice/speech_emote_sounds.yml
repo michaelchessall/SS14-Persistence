@@ -49,6 +49,8 @@
       path: /Audio/_Starlight/Voice/Resomi/resomi_whistle.ogg
     Chirp:
       collection: ResomiChirp
+    Flap:
+      path: /Audio/Voice/Moth/moth_flap.ogg
 
 - type: emoteSounds
   id: FemaleAvali
@@ -100,3 +102,7 @@
       path: /Audio/_Starlight/Voice/Resomi/resomi_whistle.ogg
     Chirp:
       collection: ResomiChirp
+    Flap:
+      path: /Audio/Voice/Moth/moth_flap.ogg
+
+
