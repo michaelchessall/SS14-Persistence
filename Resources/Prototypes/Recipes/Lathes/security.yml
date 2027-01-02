@@ -348,14 +348,16 @@
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
-  id: WeaponTemperatureGun
-  result: WeaponTemperatureGun
+  id: WeaponShotgunDoubleBarreled
+  result: WeaponShotgunDoubleBarreled
   materials:
-    Steel: 2000
-    Glass: 500
-    Plastic: 500
-    Gold: 500
+    Steel: 200
+    Wood: 200
   unlockUses: 1
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: Shotgun
 
 # Sidearms
 - type: latheRecipe

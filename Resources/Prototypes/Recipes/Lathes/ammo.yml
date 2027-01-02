@@ -437,7 +437,7 @@
     Plastic: 360
     Uranium: 360
   unlockUses: 6
-  
+
 # .50 Shell
 - type: latheRecipe
   parent: BaseEmptyAmmoRecipe
@@ -485,6 +485,14 @@
   result: BoxLethalshot
   materials:
     Steel: 320
+
+- type: latheRecipe
+  parent: BaseAmmoBoxRecipe
+  id: BoxShotgunFlare
+  result: BoxShotgunFlare
+  materials:
+    Steel: 80
+    Plastic: 80
 
 - type: latheRecipe
   parent: BaseAmmoBoxRecipe
@@ -539,14 +547,6 @@
     Plasma: 160
     Silver: 80
   unlockUses: 6
-
-- type: latheRecipe
-  parent: BaseAmmoBoxRecipe
-  id: BoxShotgunFlare
-  result: BoxShotgunFlare
-  materials:
-    Steel: 80
-    Plastic: 80
 
 # .60 anti-materiel
 - type: latheRecipe

@@ -1,8 +1,8 @@
 - type: entity
-  name: solar legion executive's laser pistol
+  name: solar legion laser pistol
   parent: [BaseWeaponBatterySmall, BaseGrandTheftContraband]
   id: WeaponExecLaser
-  description: A masterfully crafted variant of the NanoTrasen antique laser pistol. Designed to fit the needs and aesthetics of the Solar Legion.
+  description: A masterfully refurbished antique laser pistol. Designed to fit the needs of those loyal to the Solar Legion.
   components:
   - type: Sprite
     sprite: _Persistence14/Objects/Weapons/Guns/Battery/execlasergun.rsi

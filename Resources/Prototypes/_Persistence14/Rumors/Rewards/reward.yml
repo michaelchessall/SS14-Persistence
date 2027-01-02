@@ -119,6 +119,17 @@
     state: syn_jaws_pry
 
 - type: rumorReward
+  id: Ecutlass
+  name: Energy Sword
+  description: "A very dangerous energy sword that can reflect shots. Can be stored in pockets when turned off. Makes a lot of noise when used or turned on."
+  price: 20000
+  product: EnergyCutlass
+  icon:
+    sprite: Objects/Weapons/Melee/e_cutlass.rsi
+    state: icon
+
+
+- type: rumorReward
   id: ESword
   name: Energy Sword
   description: "A very dangerous energy sword that can reflect shots. Can be stored in pockets when turned off. Makes a lot of noise when used or turned on."
