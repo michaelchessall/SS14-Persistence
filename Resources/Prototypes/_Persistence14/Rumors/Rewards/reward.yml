@@ -343,3 +343,13 @@
   icon:
     sprite: Objects/Misc/teleporter_chips.rsi
     state: icon
+
+- type: rumorReward
+  id: SyndicateHolsterReward
+  name: Syndicate holster
+  description: "A large shoulder holster capable of storing a sidearm and two magazines."
+  price: 7500
+  product: ClothingShoulderSyndieHolster
+  icon:
+    sprite: Clothing/Belt/syndieholster.rsi
+    state: icon

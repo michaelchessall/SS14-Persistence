@@ -49,6 +49,7 @@
     - FreedomImplanter
     - PrecursorHardsuitSyndie
     - PrecursorMedHardsuitSyndie
+    - SyndicateHolsterReward
   rewardsToOffer: 2
 
 - type: metaFactionLevel

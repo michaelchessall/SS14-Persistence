@@ -483,6 +483,11 @@
 
 - type: latheRecipe
   parent: BaseBeltsClothingRecipe
+  id: ClothingShoulderHolster
+  result: ClothingShoulderHolster
+
+- type: latheRecipe
+  parent: BaseBeltsClothingRecipe
   id: ClothingBeltBandolier
   result: ClothingBeltBandolier
 
