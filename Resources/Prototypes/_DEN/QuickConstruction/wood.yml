@@ -1,0 +1,53 @@
+- type: quickConstructionCategory
+  id: Wood
+  constructionEntries:
+  - Barricade
+  - WoodDoor
+  categoryEntries:
+#  - WoodFloors # Persistance 14 - Have not ported this with the quick construction PR
+  - WoodFences
+
+# Persistance 14 start - Have not ported this with the quick construction PR
+#
+#- type: quickConstructionCategory
+#  id: WoodFloors
+#  name: quickconstruction-category-wood-floors
+#  icon: { sprite: _DEN/Objects/Tiles/wood.rsi, state: wood}
+#  constructionEntries:
+#  - TileWoodStandardRegular
+#  - TileWoodStandardBlack
+#  - TileWoodStandardDark
+#  - TileWoodStandardLight
+#  - TileWoodStandardRed
+#
+# Peristance 14 end
+
+- type: quickConstructionCategory
+  id: WoodFences
+  name: quickconstruction-category-wood-fences
+  icon: { sprite: Structures/Walls/wooden_fence.rsi, state: door_closed}
+  categoryEntries:
+  - WoodFencesSmall
+  - WoodFencesHigh
+
+- type: quickConstructionCategory
+  id: WoodFencesHigh
+  name: quickconstruction-category-wood-fences-high
+  icon: { sprite: Structures/Walls/wooden_fence.rsi, state: door_closed}
+  constructionEntries:
+  - FenceWood
+  - FenceWoodEnd
+  - FenceWoodCorner
+  - FenceWoodTJunction
+  - FenceWoodGate
+
+- type: quickConstructionCategory
+  id: WoodFencesSmall
+  name: quickconstruction-category-wood-fences-small
+  icon: { sprite: Structures/Walls/wooden_fence.rsi, state: door_closed_small}
+  constructionEntries:
+  - FenceWoodSmall
+  - FenceWoodEndSmall
+  - FenceWoodCornerSmall
+  - FenceWoodTJunctionSmall
+  - FenceWoodGateSmall
